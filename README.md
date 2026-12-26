@@ -1,8 +1,17 @@
 # desktop
 
-Leven Desktop: panel, menu, window frames, lock and sign-in, Settings. Part of [Leven OS](https://github.com/Leven-OS). GPL-3.0-or-later.
+Leven Desktop, running over KWin.
 
-```bash
-cmake -S . -B build -G Ninja && ninja -C build && ctest --test-dir build
-```
-Shared parts are fetched from Leven-OS; `-DPARTS=<folder>` uses local copies.
+| Folder | Contents |
+|---|---|
+| `shell/` | panel, menu, side panel, notifications, widgets |
+| `decoration/` | window frames |
+| `lockscreen/` | lock screen |
+| `greeter/` | sign-in |
+| `authprompt/` | administrator password |
+| `session/` | session start |
+| `settings/` | Settings |
+
+Specifications: [2](https://github.com/Leven-OS/docs/blob/main/docs/specification/02-behaviour.md), 10, 19, 21, 26. Depends on `design` and `platform`.
+
+Part of [Leven OS](https://github.com/Leven-OS). GPL-3.0-or-later.
