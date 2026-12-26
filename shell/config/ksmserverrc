@@ -1,0 +1,3 @@
+# Start clean after login, session restore is opt-in (docs/specification/03-multiple-desktops.md)
+[General]
+loginMode=emptySession

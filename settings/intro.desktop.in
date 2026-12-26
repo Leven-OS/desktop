@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Welcome
+Name[cs]=Vítejte
+Icon=preferences-system
+Exec=leven-settings --intro
+NoDisplay=true
+StartupNotify=true
+X-KDE-Wayland-Interfaces=kde_output_management_v2

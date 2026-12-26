@@ -1,0 +1,3 @@
+# The KDE donation prompt would be confusing in a foreign desktop
+[Module-donationmessage]
+autoload=false

@@ -1,0 +1,8 @@
+# Search inside documents. Photos, music and video are not read, only found by name.
+[Basic Settings]
+Indexing-Enabled=true
+
+[General]
+only basic indexing=false
+index hidden folders=false
+exclude mimetypes=image/jpeg,image/png,image/webp,image/heif,image/avif,image/tiff,image/gif,image/svg+xml,image/x-xcf,audio/mpeg,audio/flac,audio/ogg,audio/x-vorbis+ogg,audio/x-opus+ogg,audio/mp4,audio/x-wav,video/mp4,video/x-matroska,video/webm,video/quicktime,video/x-msvideo,video/mpeg,video/ogg

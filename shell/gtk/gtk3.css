@@ -1,0 +1,51 @@
+/* GTK 3 colors and shapes; shell/src/app-colors.cpp fills the percent placeholders */
+@import url("resource:///org/gtk/libgtk/theme/Adwaita/%base%");
+@define-color theme_bg_color %sidebar%;
+@define-color theme_fg_color %text%;
+@define-color theme_base_color %backdrop%;
+@define-color theme_text_color %text%;
+@define-color theme_selected_bg_color %fill%;
+@define-color theme_selected_fg_color %onFill%;
+@define-color theme_unfocused_bg_color %sidebar%;
+@define-color theme_unfocused_fg_color %text%;
+@define-color theme_unfocused_base_color %backdrop%;
+@define-color theme_unfocused_text_color %text%;
+@define-color insensitive_fg_color %text2%;
+@define-color borders %line%;
+@define-color unfocused_borders %line%;
+@define-color warning_color %warning%;
+@define-color error_color %error%;
+@define-color success_color %success%;
+
+window, .background, dialog, notebook, notebook > stack, notebook > header, toolbar, .toolbar, menubar, .menubar, statusbar, headerbar, .titlebar, .inline-toolbar, actionbar > revealer > box, frame, paned { background-color: %sidebar%; color: %text%; background-image: none; }
+.view, textview text, iconview, treeview.view { background-color: %backdrop%; color: %text%; }
+menubar, .menubar, toolbar, headerbar, .titlebar, notebook > header { border-color: transparent; box-shadow: none; }
+menubar > menuitem:hover { background-image: none; background-color: %hover%; color: %text%; box-shadow: none; }
+
+menu, .menu, .context-menu, popover.background { background-color: %raised%; color: %text%; border: 1px solid %margin%; }
+menu menuitem:hover, .menu menuitem:hover, popover modelbutton:hover { background-image: none; background-color: %hover%; color: %text%; }
+tooltip.background { background-color: %raised%; color: %text%; }
+
+button, entry, spinbutton, combobox button { background-image: none; border: 1px solid transparent; border-radius: %corner%px; box-shadow: none; text-shadow: none; -gtk-icon-shadow: none; color: %text%; }
+button { background-image: none; background-color: %button%; }
+button.flat, toolbar button, headerbar button { background-image: none; background-color: transparent; }
+button:hover, toolbar button:hover, headerbar button:hover { background-image: none; background-color: %hover%; }
+button:active { background-image: none; background-color: %keystroke%; }
+button:checked, button.flat:checked, toolbar button:checked, toolbar button.flat:checked, .toolbar button.flat:checked, toolbar.horizontal button.flat:checked, window toolbar button.flat:checked:not(:disabled) { background-image: none; background-color: %is_active%; color: %text%; }
+button:disabled, entry:disabled, label:disabled { color: %text2%; }
+button.suggested-action { background-image: none; background-color: %fill%; color: %onFill%; }
+button.destructive-action, button.titlebutton.close:hover { background-image: none; background-color: %closeAction%; color: %onFill%; }
+entry, spinbutton { background-image: none; background-color: %lowered%; }
+entry:focus, spinbutton:focus { background-image: none; background-color: %activeField%; }
+entry selection, textview text selection { background-image: none; background-color: %fill%; color: %onFill%; }
+combobox > box.linked > entry.combo, spinbutton entry { border-top-right-radius: 0; border-bottom-right-radius: 0; }
+combobox > box.linked > button.combo { border-top-left-radius: 0; border-bottom-left-radius: 0; background-color: %lowered%; }
+
+check:checked, radio:checked, check:indeterminate, menu menuitem check:checked, menu menuitem radio:checked, .menu menuitem check:checked, window menu menuitem check:checked:not(:disabled), window menu menuitem radio:checked:not(:disabled) { background-color: %fill%; background-image: none; color: %onFill%; border-color: transparent; }
+switch:checked { background-image: none; background-color: %fill%; border-color: transparent; }
+progressbar progress, scale highlight { background-color: %fill%; background-image: none; border-color: transparent; }
+row:selected, treeview.view:selected, iconview:selected, .view:selected { background-image: none; background-color: %is_active%; color: %text%; }
+notebook > header tab { color: %text2%; border-color: transparent; }
+notebook > header tab:checked { background-image: none; color: %text%; background-color: %is_active%; box-shadow: none; border-radius: %corner%px; }
+scrollbar, scrollbar trough { background-color: transparent; border-color: transparent; }
+scrollbar slider { background-color: alpha(%text2%, 0.5); border-radius: %corner%px; }

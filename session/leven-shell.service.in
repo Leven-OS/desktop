@@ -1,0 +1,20 @@
+# SPDX-FileCopyrightText: 2026 Leven OS contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+[Unit]
+Description=Panel, menu a plocha
+After=plasma-ksmserver.service plasma-kcminit.service plasma-kwin_wayland.service
+PartOf=graphical-session.target
+ConditionEnvironment=LEVEN_SESSION=1
+# Three crashes per minute: give up and start the Plasma panel
+StartLimitIntervalSec=60s
+StartLimitBurst=3
+OnFailure=leven-rescue.service
+
+[Service]
+ExecStart=@BIN@/leven-shell
+Restart=on-failure
+RestartSec=300ms
+Type=dbus
+BusName=@PROJECT_ID@.Shell
+Slice=session.slice
+TimeoutSec=20sec

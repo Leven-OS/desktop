@@ -1,0 +1,9 @@
+# Our shell serves Flathub app look and Open/Save dialogs, KDE serves the rest
+[preferred]
+default=kde
+org.freedesktop.impl.portal.Settings=@PROJECT_ID@.shell;kde
+org.freedesktop.impl.portal.FileChooser=@PROJECT_ID@.shell;kde
+org.freedesktop.impl.portal.Access=@PROJECT_ID@.shell;kde
+org.freedesktop.impl.portal.AppChooser=@PROJECT_ID@.shell;kde
+org.freedesktop.impl.portal.ScreenCast=@PROJECT_ID@.shell;kde
+org.freedesktop.impl.portal.Secret=kwallet

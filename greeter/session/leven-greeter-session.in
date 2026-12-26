@@ -1,0 +1,23 @@
+#!/bin/sh
+# SPDX-FileCopyrightText: 2026 Leven OS contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Run by greetd in its own KWin; three quick exits fall back to text login
+export PATH="$PATH:@BIN@"
+TABS=$(@LIBEXEC@/leven-tabs 2>/dev/null); [ -z "$TABS" ] || export KWIN_DRM_DEVICES="$TABS"
+D=$(mktemp -d) || exit 1
+export LEVEN_DONE="$D/done"
+k=
+trap 'rm -rf "$D"' EXIT
+trap '[ -z "$k" ] || kill "$k" 2>/dev/null; exit 143' TERM INT HUP
+attempt=1
+while [ "$attempt" -le 3 ]; do
+    # Third try without GPU, the most common cause of crashes
+    [ "$attempt" -lt 3 ] || export KWIN_COMPOSE=Q LIBGL_ALWAYS_SOFTWARE=1 QT_QUICK_BACKEND=software
+    od=$(date +%s)
+    kwin_wayland --no-lockscreen --no-global-shortcuts --no-kactivities --locale1 --exit-with-session leven-greeter & k=$!
+    wait "$k"; k=
+    [ ! -e "$LEVEN_DONE" ] || exit 0
+    if [ $(($(date +%s) - od)) -ge 20 ]; then attempt=1; else attempt=$((attempt + 1)); fi
+done
+rm -rf "$D"
+exec agreety --cmd "@BIN@/leven-session"

@@ -1,0 +1,13 @@
+# SPDX-FileCopyrightText: 2026 Leven OS contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+[Unit]
+Description=Žádosti o heslo správce
+PartOf=graphical-session.target
+After=plasma-core.target
+ConditionEnvironment=LEVEN_SESSION=1
+
+[Service]
+ExecStart=@LIBEXEC@/leven-authprompt-watcher
+Restart=on-failure
+Slice=background.slice
+TimeoutStopSec=5sec

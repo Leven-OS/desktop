@@ -1,0 +1,4 @@
+{
+    "KPlugin": { "Name": "Window frame", "Name[cs]": "Rám oken" },
+    "org.kde.kdecoration3": { "blur": true, "defaultTheme": "", "recommendedBorderSize": "None" }
+}

@@ -1,0 +1,5 @@
+# The Plasma splash waits for its panel, which we do not run, and would hide our desktop.
+# Locked, or startplasma overwrites it from the Plasma theme (~/.config/kdedefaults).
+[KSplash]
+Engine[$i]=none
+Theme[$i]=None

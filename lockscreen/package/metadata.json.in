@@ -1,0 +1,5 @@
+{
+    "KPackageStructure": "Plasma/Shell",
+    "KPlugin": { "Id": "@PROJECT_ID@", "Name": "Environment", "License": "GPL-3.0-or-later" },
+    "X-Plasma-APIVersion": "2"
+}

@@ -1,0 +1,8 @@
+# Without a GPU KWin turns blur off and window text would show through under the menu
+[Plugins]
+blurEnabled=true
+contrastEnabled=true
+
+[Effect-blur]
+BlurStrength=13
+NoiseStrength=0

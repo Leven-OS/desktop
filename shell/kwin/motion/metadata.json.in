@@ -1,0 +1,7 @@
+{
+    "KPackageStructure": "KWin/Effect",
+    "KPlugin": { "Id": "@PROJECT_ID@.motion", "Name": "Environment", "License": "GPL-3.0-or-later", "Category": "Window Management", "EnabledByDefault": false },
+    "X-KDE-Ordering": 60,
+    "X-KWin-Exclusive-Category": "maximize",
+    "X-Plasma-API": "javascript"
+}

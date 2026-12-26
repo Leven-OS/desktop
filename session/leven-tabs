@@ -1,0 +1,14 @@
+#!/bin/sh
+# SPDX-FileCopyrightText: 2026 Leven OS contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+# GPU order for KWin (KWIN_DRM_DEVICES), only with several cards and all monitors on one.
+# Otherwise KWin may pick a card without a monitor as primary and stutter by copying every frame.
+S=${1:-/sys/class/drm}
+s= without= n=0
+for k in "$S"/card[0-9] "$S"/card[0-9][0-9]; do
+    [ -e "$k/device" ] || continue
+    ma=
+    for v in "$k"/card*-*; do [ "$(cat "$v/status" 2>/dev/null)" != connected ] || ma=1; done
+    if [ "$ma" ]; then n=$((n + 1)); s="$s:/dev/dri/${k##*/}"; else without="$without:/dev/dri/${k##*/}"; fi
+done
+[ "$n" != 1 ] || [ -z "$without" ] || echo "${s#:}$without"

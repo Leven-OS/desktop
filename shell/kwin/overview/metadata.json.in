@@ -1,0 +1,6 @@
+{
+    "KPackageStructure": "KWin/Effect",
+    "KPlugin": { "Id": "@PROJECT_ID@.overview", "Name": "Environment", "License": "GPL-3.0-or-later", "Category": "Window Management", "EnabledByDefault": false },
+    "X-KDE-Ordering": 70,
+    "X-Plasma-API": "declarativescript"
+}

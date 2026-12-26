@@ -1,0 +1,21 @@
+# Terminal defaults in our session, user settings take precedence
+[Desktop Entry]
+DefaultProfile=@PROJECT_ID@.profile
+
+[KonsoleWindow]
+ShowMenuBarByDefault=false
+RememberWindowSize=true
+
+[MainWindow]
+MenuBar=Disabled
+StatusBar=Disabled
+
+[MainWindow][Toolbar mainToolBar]
+Hidden=true
+
+[MainWindow][Toolbar sessionToolbar]
+Hidden=true
+
+[TabBar]
+NewTabButton=true
+TabBarPosition=Top

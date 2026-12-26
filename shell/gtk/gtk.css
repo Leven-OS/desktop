@@ -1,0 +1,48 @@
+/* libadwaita colors and shapes; shell/src/app-colors.cpp fills the percent placeholders */
+:root {
+  --window-bg-color: %backdrop%; --window-fg-color: %text%;
+  --view-bg-color: %backdrop%; --view-fg-color: %text%;
+  --headerbar-bg-color: %backdrop%; --headerbar-fg-color: %text%; --headerbar-backdrop-color: %backdrop%;
+  --headerbar-border-color: %line%; --headerbar-shade-color: transparent; --headerbar-darker-shade-color: transparent;
+  --sidebar-bg-color: %sidebar%; --sidebar-fg-color: %text%; --sidebar-backdrop-color: %sidebar%; --sidebar-border-color: transparent; --sidebar-shade-color: transparent;
+  --secondary-sidebar-bg-color: %sidebar%; --secondary-sidebar-fg-color: %text%; --secondary-sidebar-backdrop-color: %sidebar%;
+  --card-bg-color: %card%; --card-fg-color: %text%; --card-shade-color: %line%;
+  --popover-bg-color: %raised%; --popover-fg-color: %text%; --dialog-bg-color: %sidebar%; --dialog-fg-color: %text%;
+  --overview-bg-color: %sidebar%; --thumbnail-bg-color: %raised%;
+  --accent-bg-color: %fill%; --accent-fg-color: %onFill%; --accent-color: %accent%;
+  --destructive-bg-color: %closeAction%; --destructive-color: %error%; --warning-color: %warning%; --success-color: %success%;
+  --border-opacity: 12%; --window-radius: %corner%px;
+}
+window, popover, dialog { font-family: "%textFont%", "Noto Sans"; }
+.title-1, .title-2, .title-3, .title-4, .large-title, .title { font-family: "%headline%", "%textFont%"; font-weight: 500; }
+
+/* One corner radius, flat controls without borders and shadows */
+button, entry, spinbutton, .card, list.boxed-list, list.boxed-list-separate > row, popover > contents, menubutton > button, dropdown > button, .toast, checkbutton check, progressbar trough, progressbar progress, dialog > sheet, picture, .osd { border-radius: %corner%px; }
+button.pill, button.circular, .linked > button { border-radius: %corner%px; }
+.card, button, entry, list.boxed-list { box-shadow: none; border: none; }
+popover > contents { border: 1px solid %margin%; }
+button:not(.flat):not(.suggested-action):not(.destructive-action):not(.titlebutton) { background-color: %button%; }
+button.flat:hover, .card.activatable:hover, row.activatable:hover { background-color: %hover%; }
+button:active { background-color: %keystroke%; }
+entry, searchbar entry, spinbutton { background-color: %lowered%; outline: none; }
+entry:focus-within { background-color: %activeField%; outline: none; }
+
+row:selected, .navigation-sidebar > row:selected, viewswitcher button:checked, button:checked { background-color: %is_active%; color: %text%; }
+switch { border-radius: 14px; }
+switch:checked { background-color: %fill%; }
+
+windowcontrols > button { min-width: 36px; min-height: 32px; padding: 0; margin: 0; border-radius: %corner%px; }
+windowcontrols > button > image { background: none; box-shadow: none; padding: 0; }
+windowcontrols > button:hover { background-color: %hover%; }
+windowcontrols > button.close:hover { background-color: %closeAction%; color: %onFill%; }
+
+toggle-group, toggle-group > toggle, viewswitcher button, tabbar tab, .view-switcher > button, scrolledwindow, .frame, .screenshot, .featured-carousel, .featured-carousel > *, .carousel-box, .context-tile, button.context-tile, .search-box, .banner > revealer > widget, flowboxchild { border-radius: %corner%px; }
+toggle-group { background-color: %card%; }
+toggle-group > toggle:checked { background-color: %is_active%; color: %text%; box-shadow: none; }
+banner > revealer > widget { background-color: %card%; color: %text%; }
+button.suggested-action { background-color: %fill%; color: %onFill%; }
+button.suggested-action:hover { filter: brightness(1.1); }
+scrollbar > range > trough > slider { min-width: 5px; min-height: 5px; background-color: %text2%; opacity: 0.6; }
+button.support, button.favorite, .support > button, .favorite > button, .support button, .favorite button { background-color: %button%; color: %text%; }
+/* Store's custom home page sits directly on the window */
+curated-list-view list, curated-list-view row, curated-list-view row.activatable:hover, curated-list-view row.activatable:active { background: none; }

@@ -1,0 +1,5 @@
+{
+    "KPackageStructure": "KWin/WindowSwitcher",
+    "KPlugin": { "Id": "@PROJECT_ID@.switcher", "Name": "Environment", "License": "GPL-3.0-or-later" },
+    "X-Plasma-API": "declarativeappletscript"
+}

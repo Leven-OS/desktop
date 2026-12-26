@@ -1,0 +1,12 @@
+#!/bin/sh
+# SPDX-FileCopyrightText: 2026 Leven OS contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Started by the login screen; LEVEN_SESSION makes services use our panel
+export LEVEN_SESSION=1 PLASMA_DEFAULT_SHELL=@PROJECT_ID@
+export XDG_DATA_DIRS="@DATA@/@PROJECT_ID@:${XDG_DATA_DIRS:-/usr/local/share:/usr/share}"
+export XDG_CONFIG_DIRS="@DATA@/@PROJECT_ID@/config:${XDG_CONFIG_DIRS:-/etc/xdg}"
+export PLASMA_INTEGRATION_USE_PORTAL=1 GTK_USE_PORTAL=1
+# A leftover variable would disable the panel in plain Plasma too
+TABS=$(@LIBEXEC@/leven-tabs 2>/dev/null); [ -z "$TABS" ] || export KWIN_DRM_DEVICES="$TABS"
+trap 'systemctl --user unset-environment LEVEN_SESSION PLASMA_DEFAULT_SHELL KWIN_DRM_DEVICES PLASMA_INTEGRATION_USE_PORTAL GTK_USE_PORTAL' EXIT
+startplasma-wayland

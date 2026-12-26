@@ -1,0 +1,5 @@
+# Custom login screen looks, changed by admin only
+d /var/lib/@PROJECT_ID@ 0755 root root
+d /var/lib/@PROJECT_ID@/vzhledy-greeter 0755 root root
+# Each user's wallpaper and colors, self-written; others' files are not accepted
+d /var/lib/@PROJECT_ID@/people 1777 root root

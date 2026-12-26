@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=Settings
+Name[cs]=Nastavení
+Comment=Look, internet, account, language and devices
+Comment[cs]=Vzhled, internet, účet, jazyk a zařízení
+Keywords=theme;colour;color;wallpaper;transparency;blur;dark;light;gaps;corners;dock;clock;sound;volume;headphones;display;screen;scale;size;zoom;internet;wifi;network;vpn;proxy;firewall;port;bluetooth;account;user;password;language;keyboard;time;date;default;autostart;about;
+Keywords[cs]=vzhled;motiv;barvy;tapeta;pozadí;průhlednost;rozmazání;tmavý;světlý;mezery;rohy;okna;panel;dok;hodiny;zvuk;hlasitost;sluchátka;obrazovka;monitor;měřítko;velikost;zvětšení;písmo;internet;wifi;síť;vpn;proxy;firewall;port;bluetooth;účet;uživatel;heslo;jazyk;klávesnice;čas;datum;výchozí;počítač;
+Icon=preferences-system
+Exec=leven-settings
+Categories=Qt;Settings;System;
+StartupNotify=true
+X-KDE-Wayland-Interfaces=kde_output_management_v2
