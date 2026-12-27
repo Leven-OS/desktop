@@ -46,7 +46,7 @@ Item {
         Row {
             anchors.horizontalCenter: parent.horizontalCenter; spacing: Tokens.space4
             IconButton { tooltip: false; width: 56; height: 56; character: "previous"; extent: 24; hintLabel: qsTr("Previous"); enabled: cast.p !== null && cast.p.canGoPrevious; onTapped: cast.p.Previous() }
-            PushButton { width: 56; height: 56; main: true; hintLabel: cast.media && cast.media.isPlaying ? qsTr("Pause") : qsTr("Play"); onTapped: cast.p.PlayPause(); Character { anchors.centerIn: parent; extent: 26; name: cast.media && cast.media.isPlaying ? "paused" : "play"; tint: Tokens.onFill } }
+            PushButton { width: 56; height: 56; main: true; hintLabel: cast.media && cast.media.isPlaying ? qsTr("Pause") : qsTr("Play"); onTapped: cast.p.PlayPause(); Character { anchors.centerIn: parent; extent: 26; name: cast.media && cast.media.isPlaying ? "paused" : "play"; tint: Tokens.fillText } }
             IconButton { tooltip: false; width: 56; height: 56; character: "followingSong"; extent: 24; hintLabel: qsTr("Next"); enabled: cast.p !== null && cast.p.canGoNext; onTapped: cast.p.Next() }
         }
         Item {

@@ -76,10 +76,10 @@ Item {
             Text {
                 anchors.horizontalCenter: parent.horizontalCenter
                 height: Math.round(time.digit * 1.02); verticalAlignment: Text.AlignVCenter
-                text: lockscreen.ted.toLocaleTimeString(Qt.locale(), "H:mm"); color: Tokens.onFill
+                text: lockscreen.ted.toLocaleTimeString(Qt.locale(), "H:mm"); color: Tokens.fillText
                 font { family: Tokens.strongFont; pixelSize: time.digit; weight: Tokens.weightClock; letterSpacing: -time.digit * 0.04 }
             }
-            Text { anchors.horizontalCenter: parent.horizontalCenter; topPadding: Math.round(lockscreen.height * 0.022); readonly property string den: lockscreen.ted.toLocaleDateString(Qt.locale(), "dddd d. MMMM"); text: den.charAt(0).toUpperCase() + den.slice(1); color: Tokens.onFill; font { family: Tokens.strongFont; pixelSize: Math.round(lockscreen.height * 0.0315); weight: Tokens.weightStrong } }
+            Text { anchors.horizontalCenter: parent.horizontalCenter; topPadding: Math.round(lockscreen.height * 0.022); readonly property string den: lockscreen.ted.toLocaleDateString(Qt.locale(), "dddd d. MMMM"); text: den.charAt(0).toUpperCase() + den.slice(1); color: Tokens.fillText; font { family: Tokens.strongFont; pixelSize: Math.round(lockscreen.height * 0.0315); weight: Tokens.weightStrong } }
         }
     }
     // Blur a downscaled image, cheap at any screen size

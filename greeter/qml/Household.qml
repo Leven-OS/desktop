@@ -44,7 +44,7 @@ Item {
                         readonly property bool beside: d.ja && r.o.isLow
                         width: beside ? parent.width * 0.4 : parent.width; height: beside ? parent.height : parent.height - description.height
                         color: Tokens.accent
-                        TextLabel { anchors.centerIn: parent; visible: photo.status !== Image.Ready; styleName: "docTitle"; font.pixelSize: Math.round(Tokens.fontDisplay * r.o.u); color: Tokens.dark ? Tokens.shadow : Tokens.onFill; text: d.who.name.charAt(0).toUpperCase() }
+                        TextLabel { anchors.centerIn: parent; visible: photo.status !== Image.Ready; styleName: "docTitle"; font.pixelSize: Math.round(Tokens.fontDisplay * r.o.u); color: Tokens.dark ? Tokens.shadow : Tokens.fillText; text: d.who.name.charAt(0).toUpperCase() }
                         Image { id: photo; anchors.fill: parent; source: d.who.picture; fillMode: Image.PreserveAspectCrop; sourceSize.height: 1200; asynchronous: true; clip: true }
                         Rectangle { anchors.bottom: parent.bottom; height: 4; color: Tokens.accent; visible: d.ja && r.o.success; width: visible ? parent.width : 0; Behavior on width { NumberAnimation { duration: Tokens.reduceMotion ? 0 : 360; easing.type: Easing.InOutCubic } } }
                     }

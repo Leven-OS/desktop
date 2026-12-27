@@ -81,7 +81,7 @@ Item {
                 width: popupWindow.width; height: Math.max(popupWindow.height, contentHeight)
                 Component.onCompleted: text.text = data_.text
                 wrapMode: TextEdit.Wrap; textFormat: TextEdit.PlainText; selectByMouse: true
-                color: Tokens.text; selectionColor: Tokens.fill; selectedTextColor: Tokens.onFill
+                color: Tokens.text; selectionColor: Tokens.fill; selectedTextColor: Tokens.fillText
                 font { family: Tokens.fontFamily; pixelSize: Tokens.fontText; weight: Tokens.weightText }
                 Accessible.name: qsTr("Note")
                 onTextChanged: saveOption.restart()
@@ -100,7 +100,7 @@ Item {
             id: series
             anchors.centerIn: parent; spacing: Tokens.space3
             TextLabel { anchors.verticalCenter: parent.verticalCenter; text: qsTr("Drag the widgets where you want them.") }
-            PushButton { width: done.width + 2 * Tokens.space4; height: 36; main: true; hintLabel: qsTr("Done"); onTapped: overlay.edits = false; TextLabel { id: done; anchors.centerIn: parent; styleName: "emphasis"; text: qsTr("Done"); color: Tokens.onFill } }
+            PushButton { width: done.width + 2 * Tokens.space4; height: 36; main: true; hintLabel: qsTr("Done"); onTapped: overlay.edits = false; TextLabel { id: done; anchors.centerIn: parent; styleName: "emphasis"; text: qsTr("Done"); color: Tokens.fillText } }
         }
     }
 }

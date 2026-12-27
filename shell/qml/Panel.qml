@@ -349,7 +349,7 @@ Window {
                     visible: parent.parent.newCount > 0
                     anchors { right: parent.right; rightMargin: Tokens.space3; verticalCenter: parent.verticalCenter }
                     width: Math.max(18, count.width + 8); height: 18; radius: Tokens.radiusM; color: Settings.doNotDisturb ? Tokens.is_active : Tokens.fill
-                    TextLabel { id: count; anchors.centerIn: parent; styleName: "male"; color: Settings.doNotDisturb ? Tokens.text : Tokens.onFill; text: Math.min(99, parent.parent.parent.newCount) }
+                    TextLabel { id: count; anchors.centerIn: parent; styleName: "male"; color: Settings.doNotDisturb ? Tokens.text : Tokens.fillText; text: Math.min(99, parent.parent.parent.newCount) }
                 }
                 Column {
                     id: clock

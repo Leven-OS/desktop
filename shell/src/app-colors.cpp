@@ -92,7 +92,7 @@ static void passGtkCss(const Settings &n, bool dark, const QString &path, const 
     };
     tint("backdrop", b.backdrop); tint("sidebar", b.sidebar); tint("raised", b.raised); tint("text", b.text); tint("text2", b.text2);
     tint("card", b.card); tint("button", b.button); tint("hover", b.hover); tint("keystroke", b.keystroke); tint("is_active", b.is_active);
-    tint("fill", b.fill); tint("onFill", b.onFill); tint("accent", b.accent); tint("line", b.line); tint("margin", b.margin);
+    tint("fill", b.fill); tint("fillText", b.fillText); tint("accent", b.accent); tint("line", b.line); tint("margin", b.margin);
     tint("lowered", b.lowered); tint("activeField", b.activeField); tint("closeAction", b.closeAction); tint("error", b.error); tint("warning", b.warning); tint("success", b.success);
     css.replace("%corner%", QByteArray::number(n.corners()));
     css.replace("%textFont%", fontSet(n.textFont())->text);
@@ -184,7 +184,7 @@ static void passColors(const Settings &n, const KSharedConfigPtr &k, Messaging &
         group(s, b.sidebar, b.text, b.text2, b.accent);
     for (const auto &s : {u"Button"_s, u"Tooltip"_s})
         group(s, b.raised, b.text, b.text2, b.accent);
-    group(u"Selection"_s, b.fill, b.onFill, b.onFill, b.onFill);
+    group(u"Selection"_s, b.fill, b.fillText, b.fillText, b.fillText);
     KConfigGroup wm = k->group(u"WM"_s);
     wm.writeEntry("activeBackground", QColor::fromRgb(b.sidebar));
     wm.writeEntry("activeForeground", QColor::fromRgb(b.text));

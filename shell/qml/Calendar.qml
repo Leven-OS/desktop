@@ -25,7 +25,7 @@ Item {
     function open_up() { month.goToToday() }
 
     Column {
-        id: onTop
+        id: upper
         width: parent.width
         Item {
             width: parent.width; height: 92
@@ -43,7 +43,7 @@ Item {
                 id: calendarEvent
                 required property int index
                 readonly property var r: cast.lines[index] || ({})
-                x: Tokens.space2; width: onTop.width - 2 * x; height: 36
+                x: Tokens.space2; width: upper.width - 2 * x; height: 36
                 hintLabel: (r.when || "") + " " + (r.label || "")
                 onTapped: { Computer.closeUp(); Reminders.open_up(r.den) }
                 TextLabel { id: when; x: Tokens.space2; width: Math.max(64, implicitWidth); anchors.verticalCenter: parent.verticalCenter; color: Tokens.text2; text: calendarEvent.r.when || ""; font.features: ({ "tnum": 1 }) }
@@ -68,7 +68,7 @@ Item {
     }
     ListView {
         id: list
-        anchors { left: parent.left; right: parent.right; top: onTop.bottom; bottom: parent.bottom; bottomMargin: Tokens.space1 }
+        anchors { left: parent.left; right: parent.right; top: upper.bottom; bottom: parent.bottom; bottomMargin: Tokens.space1 }
         topMargin: Tokens.space3; clip: true; boundsBehavior: Flickable.StopAtBounds
         model: cast.management ? cast.management.history : null
         delegate: NotificationRow {

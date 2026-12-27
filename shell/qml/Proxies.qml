@@ -153,7 +153,7 @@ FocusScope {
                     visible: !icon_.isEditing
                     anchors { top: parent.top; topMargin: 64; horizontalCenter: parent.horizontalCenter }
                     width: parent.width - 12; horizontalAlignment: Text.AlignHCenter; wrapMode: Text.Wrap; maximumLineCount: 2; elide: Text.ElideRight; textFormat: Text.PlainText
-                    text: icon_.label; color: Tokens.onFill; font { family: Tokens.fontFamily; pixelSize: Tokens.fontSmall; weight: Tokens.weightStrong }
+                    text: icon_.label; color: Tokens.fillText; font { family: Tokens.fontFamily; pixelSize: Tokens.fontSmall; weight: Tokens.weightStrong }
                     layer.enabled: true
                     layer.effect: MultiEffect { shadowEnabled: true; shadowColor: Tokens.shadow; shadowBlur: 0.35; shadowOpacity: 1; shadowVerticalOffset: 1; shadowScale: 1.02 }
                 }

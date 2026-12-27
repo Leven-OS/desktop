@@ -117,9 +117,9 @@ Window {
         Rectangle {
             id: backdrop
             readonly property int below: Math.min(Tokens.radiusL, height / 2)
-            readonly property int onTop: window.stuck ? 0 : below
+            readonly property int topRadius: window.stuck ? 0 : below
             anchors.fill: parent; color: window.colors.island; clip: true
-            topLeftRadius: onTop; topRightRadius: onTop; bottomLeftRadius: below; bottomRightRadius: below
+            topLeftRadius: topRadius; topRightRadius: topRadius; bottomLeftRadius: below; bottomRightRadius: below
             border { width: Tokens.frame; color: window.colors.margin }
 
             Indicator {
@@ -186,7 +186,7 @@ Window {
             property var co: ({ text: "" })
             property var colors
             height: Tokens.sizeTargetMin; text: co.text; hintLabel: co.description || co.text; main: co.main === true
-            backdrop: colors.button; tint: main ? Tokens.onFill : colors.text
+            backdrop: colors.button; tint: main ? Tokens.fillText : colors.text
         }
         component Dots: Grid {
             property bool verticalBar: false
