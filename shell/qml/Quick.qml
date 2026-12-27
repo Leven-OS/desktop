@@ -31,6 +31,7 @@ Window {
     onPanelHeightChanged: settle()
     function settle() { Frame.size(window, -1, panelHeight, 0, dock ? fromEdge - shadow : 0) }
     onOpenedChanged: {
+        if (modeMenu.visible) modeMenu.closeUp()
         if (opened) { end.stop(); outputs = false; tile.side = 0; tile.contentY = 0; Frame.onActivation(window); visible = true; requestActivate(); area.forceActiveFocus() }
         else end.restart()
         Qt.callLater(blur)
@@ -82,6 +83,16 @@ Window {
                 Chooser { character: "month"; label: qsTr("Dark theme"); is_on: Settings.dark; onTapped: Settings.apply("dark", !is_on) }
                 Chooser { character: "sun"; label: qsTr("Night light"); is_on: Settings.nightMode; onTapped: Settings.apply("nightMode", !is_on) }
                 Chooser { character: "noBell"; label: qsTr("Do not disturb"); is_on: Settings.doNotDisturb; onTapped: Settings.apply("doNotDisturb", !is_on) }
+                Chooser {
+                    id: powerTile
+                    visible: PowerModes.choices.length > 0
+                    character: PowerModes.icon; label: qsTr("Power"); status: PowerModes.title
+                    is_on: PowerModes.profile !== "balanced"; opensList: true
+                    onTapped: {
+                        modeMenu.entries = PowerModes.choices.map(c => ({ text: c.title, icon: c.icon, isChecked: c.id === PowerModes.profile, action: () => PowerModes.choose(c.id) }))
+                        modeMenu.reveal(powerTile, 0, powerTile.height + Tokens.space1, "")
+                    }
+                }
                 Chooser {
                     character: "phone"; label: qsTr("Phone")
                     is_on: Sharing.somebody && Sharing.is_on
@@ -168,23 +179,26 @@ Window {
             }
         }
     }
+    PopupMenu { id: modeMenu; z: 10 }
     component Chooser: PushButton {
         id: chooser
         property string character
         property string label
         property bool is_on
+        property bool opensList
         property string status: is_on ? qsTr("On") : qsTr("Off")
         width: (Tokens.sizeQuickWidth - 2 * window.kraj - 10) / 2; height: Tokens.sizeToggle
         main: is_on; backdrop: Tokens.button
         hintLabel: label
-        Accessible.role: Accessible.CheckBox
-        Accessible.checkable: true
+        Accessible.role: opensList ? Accessible.ButtonMenu : Accessible.CheckBox
+        Accessible.checkable: !opensList
         Accessible.checked: is_on
         Character { id: iconGlyph; x: Tokens.space4; anchors.verticalCenter: parent.verticalCenter; name: chooser.character; tint: chooser.is_on ? Tokens.fillText : Tokens.text }
         Column {
-            anchors { left: iconGlyph.right; leftMargin: Tokens.space3; right: parent.right; rightMargin: Tokens.space2; verticalCenter: parent.verticalCenter }
+            anchors { left: iconGlyph.right; leftMargin: Tokens.space3; right: parent.right; rightMargin: chooser.opensList ? Tokens.space6 : Tokens.space2; verticalCenter: parent.verticalCenter }
             TextLabel { width: parent.width; elide: Text.ElideRight; styleName: "emphasis"; text: chooser.label; color: chooser.is_on ? Tokens.fillText : Tokens.text }
-            TextLabel { styleName: "male"; text: chooser.status; color: chooser.is_on ? Tokens.fillText : Tokens.text2 }
+            TextLabel { width: parent.width; elide: Text.ElideRight; styleName: "male"; text: chooser.status; color: chooser.is_on ? Tokens.fillText : Tokens.text2 }
         }
+        Character { visible: chooser.opensList; anchors { right: parent.right; rightMargin: Tokens.space2; verticalCenter: parent.verticalCenter } name: "down"; extent: 14; tint: chooser.is_on ? Tokens.fillText : Tokens.text2 }
     }
 }

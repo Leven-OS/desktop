@@ -239,6 +239,10 @@
   <message><source>Settings</source><translation>Nastavení</translation></message>
   <message><source>On</source><translation>Zapnuto</translation></message>
   <message><source>Off</source><translation>Vypnuto</translation></message>
+    <message>
+        <source>Power</source>
+        <translation>Napájení</translation>
+    </message>
 </context>
 <context><name>Sidebar</name>
   <message><source>Calendar</source><translation>Kalendář</translation></message>

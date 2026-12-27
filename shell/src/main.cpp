@@ -1,5 +1,6 @@
 // SPDX-FileCopyrightText: 2026 Leven OS contributors
 // SPDX-License-Identifier: GPL-3.0-or-later
+#include "power-modes.h"
 #include "for-look.h"
 #include "chars.h"
 #include "by-clock.h"
@@ -105,6 +106,8 @@ int main(int argc, char **argv)
     FileManager fileManager;
     Receiving receiving;
     qmlRegisterSingletonInstance("Shell.Core", 1, 0, "Sharing", receiving.sharing());
+    PowerModes powerModes;
+    qmlRegisterSingletonInstance("Shell.Core", 1, 0, "PowerModes", &powerModes);
     Camera camera;
     qmlRegisterSingletonInstance("Shell.Core", 1, 0, "Camera", &camera);
 
