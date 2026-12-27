@@ -20,5 +20,5 @@ Item {
         Component.onCompleted: takeFocus()
     }
     Connections { target: h.o; function onReject() { pole.reject() } function onTakeFocus() { if (h.o.withoutPassword) button.forceActiveFocus(); else pole.takeFocus() } function onChosenOneChanged() { pole.text = "" } }
-    PushButton { id: button; visible: h.o.withoutPassword; anchors.fill: parent; main: true; onVisibleChanged: if (visible) forceActiveFocus(); hintLabel: qsTr("Sign in"); onTapped: h.o.input(); TextLabel { anchors.centerIn: parent; styleName: "emphasis"; font.pixelSize: h.o.textFont; color: Tokens.onFill; text: button.hintLabel } }
+    PushButton { id: button; visible: h.o.withoutPassword; anchors.fill: parent; main: true; onVisibleChanged: if (visible) forceActiveFocus(); hintLabel: qsTr("Sign in"); onTapped: h.o.input(); TextLabel { anchors.centerIn: parent; styleName: "emphasis"; font.pixelSize: h.o.textFont; color: Tokens.fillText; text: button.hintLabel } }
 }

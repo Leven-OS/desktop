@@ -204,7 +204,7 @@ void WheelTurn::paint(QPainter *p, const QRectF &)
     const qreal corner = std::min(frame->settings().corners(), Colors::WheelTurn / 2);
     p->drawRoundedRect(QRectF(s.x() - Colors::WheelTurn / 2., s.y() - Colors::WheelTurn / 2., Colors::WheelTurn, Colors::WheelTurn), corner, corner);
     p->setBrush(Qt::NoBrush);
-    p->setPen(QPen(QColor::fromRgba(red ? b.onFill : b.onWheel), 1.3, Qt::SolidLine, Qt::RoundCap, Qt::RoundJoin));
+    p->setPen(QPen(QColor::fromRgba(red ? b.fillText : b.wheelText), 1.3, Qt::SolidLine, Qt::RoundCap, Qt::RoundJoin));
     if (closeAction) {
         p->drawLine(s + QPointF(-2.75, -2.75), s + QPointF(2.75, 2.75));
         p->drawLine(s + QPointF(2.75, -2.75), s + QPointF(-2.75, 2.75));

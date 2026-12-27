@@ -9,7 +9,7 @@
   --card-bg-color: %card%; --card-fg-color: %text%; --card-shade-color: %line%;
   --popover-bg-color: %raised%; --popover-fg-color: %text%; --dialog-bg-color: %sidebar%; --dialog-fg-color: %text%;
   --overview-bg-color: %sidebar%; --thumbnail-bg-color: %raised%;
-  --accent-bg-color: %fill%; --accent-fg-color: %onFill%; --accent-color: %accent%;
+  --accent-bg-color: %fill%; --accent-fg-color: %fillText%; --accent-color: %accent%;
   --destructive-bg-color: %closeAction%; --destructive-color: %error%; --warning-color: %warning%; --success-color: %success%;
   --border-opacity: 12%; --window-radius: %corner%px;
 }
@@ -34,13 +34,13 @@ switch:checked { background-color: %fill%; }
 windowcontrols > button { min-width: 36px; min-height: 32px; padding: 0; margin: 0; border-radius: %corner%px; }
 windowcontrols > button > image { background: none; box-shadow: none; padding: 0; }
 windowcontrols > button:hover { background-color: %hover%; }
-windowcontrols > button.close:hover { background-color: %closeAction%; color: %onFill%; }
+windowcontrols > button.close:hover { background-color: %closeAction%; color: %fillText%; }
 
 toggle-group, toggle-group > toggle, viewswitcher button, tabbar tab, .view-switcher > button, scrolledwindow, .frame, .screenshot, .featured-carousel, .featured-carousel > *, .carousel-box, .context-tile, button.context-tile, .search-box, .banner > revealer > widget, flowboxchild { border-radius: %corner%px; }
 toggle-group { background-color: %card%; }
 toggle-group > toggle:checked { background-color: %is_active%; color: %text%; box-shadow: none; }
 banner > revealer > widget { background-color: %card%; color: %text%; }
-button.suggested-action { background-color: %fill%; color: %onFill%; }
+button.suggested-action { background-color: %fill%; color: %fillText%; }
 button.suggested-action:hover { filter: brightness(1.1); }
 scrollbar > range > trough > slider { min-width: 5px; min-height: 5px; background-color: %text2%; opacity: 0.6; }
 button.support, button.favorite, .support > button, .favorite > button, .support button, .favorite button { background-color: %button%; color: %text%; }

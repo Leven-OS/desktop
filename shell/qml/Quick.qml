@@ -180,11 +180,11 @@ Window {
         Accessible.role: Accessible.CheckBox
         Accessible.checkable: true
         Accessible.checked: is_on
-        Character { id: iconGlyph; x: Tokens.space4; anchors.verticalCenter: parent.verticalCenter; name: chooser.character; tint: chooser.is_on ? Tokens.onFill : Tokens.text }
+        Character { id: iconGlyph; x: Tokens.space4; anchors.verticalCenter: parent.verticalCenter; name: chooser.character; tint: chooser.is_on ? Tokens.fillText : Tokens.text }
         Column {
             anchors { left: iconGlyph.right; leftMargin: Tokens.space3; right: parent.right; rightMargin: Tokens.space2; verticalCenter: parent.verticalCenter }
-            TextLabel { width: parent.width; elide: Text.ElideRight; styleName: "emphasis"; text: chooser.label; color: chooser.is_on ? Tokens.onFill : Tokens.text }
-            TextLabel { styleName: "male"; text: chooser.status; color: chooser.is_on ? Tokens.onFill : Tokens.text2 }
+            TextLabel { width: parent.width; elide: Text.ElideRight; styleName: "emphasis"; text: chooser.label; color: chooser.is_on ? Tokens.fillText : Tokens.text }
+            TextLabel { styleName: "male"; text: chooser.status; color: chooser.is_on ? Tokens.fillText : Tokens.text2 }
         }
     }
 }

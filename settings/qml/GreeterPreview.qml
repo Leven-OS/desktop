@@ -19,7 +19,7 @@ Item {
     component Field: Rectangle { height: 9; radius: 2; color: n.segments.text; opacity: 0.22 }
     component Individual: Rectangle { radius: 2; color: n.segments.accent }
 
-    Text { visible: !n.household; anchors.horizontalCenter: parent.horizontalCenter; y: n.height * 0.09; text: "10:24"; color: Tokens.onFill; font { family: Tokens.strongFont; pixelSize: Math.round(n.height * 0.19); weight: Tokens.weightClock } }
+    Text { visible: !n.household; anchors.horizontalCenter: parent.horizontalCenter; y: n.height * 0.09; text: "10:24"; color: Tokens.fillText; font { family: Tokens.strongFont; pixelSize: Math.round(n.height * 0.19); weight: Tokens.weightClock } }
     Rectangle {
         visible: !n.household
         anchors.horizontalCenter: parent.horizontalCenter; y: n.height * 0.39; width: 84; height: n.height * 0.38; radius: 4; color: n.sheetColor
@@ -28,7 +28,7 @@ Item {
     }
     Row { visible: !n.household; anchors.horizontalCenter: parent.horizontalCenter; y: n.height * 0.84; spacing: 4; Repeater { model: 3; Rectangle { width: 24; height: 11; radius: 2; color: n.sheetColor; Individual { x: 2; y: 2; width: 7; height: 7; radius: 1 } } } }
 
-    Text { visible: n.household; x: 12; y: 6; text: "10:24"; color: Tokens.onFill; font { family: Tokens.strongFont; pixelSize: Math.round(n.height * 0.12); weight: Tokens.weightClock } }
+    Text { visible: n.household; x: 12; y: 6; text: "10:24"; color: Tokens.fillText; font { family: Tokens.strongFont; pixelSize: Math.round(n.height * 0.12); weight: Tokens.weightClock } }
     Row {
         visible: n.household
         anchors.horizontalCenter: parent.horizontalCenter; y: n.height * 0.24; height: n.height * 0.62; spacing: 5

@@ -5,7 +5,7 @@
 @define-color theme_base_color %backdrop%;
 @define-color theme_text_color %text%;
 @define-color theme_selected_bg_color %fill%;
-@define-color theme_selected_fg_color %onFill%;
+@define-color theme_selected_fg_color %fillText%;
 @define-color theme_unfocused_bg_color %sidebar%;
 @define-color theme_unfocused_fg_color %text%;
 @define-color theme_unfocused_base_color %backdrop%;
@@ -33,15 +33,15 @@ button:hover, toolbar button:hover, headerbar button:hover { background-image: n
 button:active { background-image: none; background-color: %keystroke%; }
 button:checked, button.flat:checked, toolbar button:checked, toolbar button.flat:checked, .toolbar button.flat:checked, toolbar.horizontal button.flat:checked, window toolbar button.flat:checked:not(:disabled) { background-image: none; background-color: %is_active%; color: %text%; }
 button:disabled, entry:disabled, label:disabled { color: %text2%; }
-button.suggested-action { background-image: none; background-color: %fill%; color: %onFill%; }
-button.destructive-action, button.titlebutton.close:hover { background-image: none; background-color: %closeAction%; color: %onFill%; }
+button.suggested-action { background-image: none; background-color: %fill%; color: %fillText%; }
+button.destructive-action, button.titlebutton.close:hover { background-image: none; background-color: %closeAction%; color: %fillText%; }
 entry, spinbutton { background-image: none; background-color: %lowered%; }
 entry:focus, spinbutton:focus { background-image: none; background-color: %activeField%; }
-entry selection, textview text selection { background-image: none; background-color: %fill%; color: %onFill%; }
+entry selection, textview text selection { background-image: none; background-color: %fill%; color: %fillText%; }
 combobox > box.linked > entry.combo, spinbutton entry { border-top-right-radius: 0; border-bottom-right-radius: 0; }
 combobox > box.linked > button.combo { border-top-left-radius: 0; border-bottom-left-radius: 0; background-color: %lowered%; }
 
-check:checked, radio:checked, check:indeterminate, menu menuitem check:checked, menu menuitem radio:checked, .menu menuitem check:checked, window menu menuitem check:checked:not(:disabled), window menu menuitem radio:checked:not(:disabled) { background-color: %fill%; background-image: none; color: %onFill%; border-color: transparent; }
+check:checked, radio:checked, check:indeterminate, menu menuitem check:checked, menu menuitem radio:checked, .menu menuitem check:checked, window menu menuitem check:checked:not(:disabled), window menu menuitem radio:checked:not(:disabled) { background-color: %fill%; background-image: none; color: %fillText%; border-color: transparent; }
 switch:checked { background-image: none; background-color: %fill%; border-color: transparent; }
 progressbar progress, scale highlight { background-color: %fill%; background-image: none; border-color: transparent; }
 row:selected, treeview.view:selected, iconview:selected, .view:selected { background-image: none; background-color: %is_active%; color: %text%; }
