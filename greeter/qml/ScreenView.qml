@@ -73,7 +73,7 @@ Item {
         id: leaving
         ParallelAnimation {
             NumberAnimation { target: contents; property: "opacity"; to: 0; duration: Tokens.durationLarge }
-            NumberAnimation { target: scene; property: "scale"; to: Tokens.reduceMotion ? 1 : 1.05; duration: Tokens.durationLarge; easing.type: Easing.OutCubic }
+            NumberAnimation { target: scene; property: "scale"; to: Tokens.reduceMotion ? 1 : 1.05; duration: Tokens.durationLarge; easing.type: Easing.BezierSpline; easing.bezierCurve: Tokens.moveCurve }
             NumberAnimation { target: dark; property: "opacity"; to: 0.35; duration: Tokens.durationLarge }
         }
         ScriptAction { script: Greetd.launch(Environment.command(), Environment.variables()) }
@@ -81,7 +81,7 @@ Item {
     ParallelAnimation {
         id: entrance
         NumberAnimation { target: contents; property: "opacity"; from: 0; to: 1; duration: Tokens.durationLarge }
-        NumberAnimation { target: lift; property: "y"; from: Tokens.entranceOffset * 2; to: 0; duration: Tokens.durationLarge * 2; easing.type: Easing.OutCubic }
+        NumberAnimation { target: lift; property: "y"; from: Tokens.entranceOffset * 2; to: 0; duration: Tokens.durationLarge * 2; easing.type: Easing.BezierSpline; easing.bezierCurve: Tokens.moveCurve }
     }
 
     Rectangle { anchors.fill: parent; color: Tokens.underWallpaper }

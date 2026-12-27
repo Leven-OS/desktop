@@ -133,8 +133,8 @@ FocusScope {
             readonly property bool isEditing: area.beingEdited === file
             x: Tokens.space3 + column * area.breadth; y: Tokens.space3 + line * area.tallness
             width: area.breadth; height: area.tallness; z: mouse.drag.active || isEditing ? 2 : 1
-            Behavior on x { enabled: !Tokens.reduceMotion; NumberAnimation { duration: Tokens.durationMedium; easing.type: Easing.OutCubic } }
-            Behavior on y { enabled: !Tokens.reduceMotion; NumberAnimation { duration: Tokens.durationMedium; easing.type: Easing.OutCubic } }
+            Behavior on x { enabled: !Tokens.reduceMotion; NumberAnimation { duration: Tokens.durationMedium; easing.type: Easing.BezierSpline; easing.bezierCurve: Tokens.moveCurve } }
+            Behavior on y { enabled: !Tokens.reduceMotion; NumberAnimation { duration: Tokens.durationMedium; easing.type: Easing.BezierSpline; easing.bezierCurve: Tokens.moveCurve } }
             Accessible.role: Accessible.ListItem
             Accessible.name: label
             Accessible.selected: chosenItem

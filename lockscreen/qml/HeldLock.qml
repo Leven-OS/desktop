@@ -56,7 +56,7 @@ Item {
         id: scene
         anchors.fill: parent
         scale: lockscreen.uncovered && !Tokens.reduceMotion ? 1.05 : 1
-        Behavior on scale { NumberAnimation { duration: Tokens.durationLarge; easing.type: Easing.OutCubic } }
+        Behavior on scale { NumberAnimation { duration: Tokens.durationLarge; easing.type: Easing.BezierSpline; easing.bezierCurve: Tokens.moveCurve } }
         readonly property bool ours: custom.status !== Image.Ready
         Image { id: custom; anchors.fill: parent; source: Settings.wallpaper; fillMode: Image.PreserveAspectCrop; sourceSize.width: 3840; asynchronous: true }
         Image { id: defaults; anchors.fill: parent; visible: scene.ours; source: Tokens.wallpaper; fillMode: Image.PreserveAspectCrop; asynchronous: true }
@@ -70,7 +70,7 @@ Item {
             y: Math.round(lockscreen.height * 0.27) - (lockscreen.uncovered && !Tokens.reduceMotion ? 48 : 0)
             opacity: lockscreen.uncovered ? 0 : 1; visible: opacity > 0
             Behavior on opacity { NumberAnimation { duration: Tokens.durationMedium } }
-            Behavior on y { NumberAnimation { duration: Tokens.durationLarge; easing.type: Easing.OutCubic } }
+            Behavior on y { NumberAnimation { duration: Tokens.durationLarge; easing.type: Easing.BezierSpline; easing.bezierCurve: Tokens.moveCurve } }
             layer.enabled: true
             layer.effect: MultiEffect { autoPaddingEnabled: true; shadowEnabled: true; shadowColor: Tokens.shadow; shadowOpacity: 0.22; shadowBlur: 1; shadowVerticalOffset: 4 }
             Text {
@@ -86,7 +86,7 @@ Item {
     Item {
         anchors.fill: parent; clip: true
         opacity: lockscreen.uncovered ? 1 : 0; visible: opacity > 0
-        Behavior on opacity { NumberAnimation { duration: Tokens.durationLarge; easing.type: Easing.OutCubic } }
+        Behavior on opacity { NumberAnimation { duration: Tokens.durationLarge; easing.type: Easing.BezierSpline; easing.bezierCurve: Tokens.moveCurve } }
         Image { id: small; anchors.fill: parent; visible: false; source: scene.ours ? Tokens.wallpaper : Settings.wallpaper; fillMode: Image.PreserveAspectCrop; sourceSize.width: 480; asynchronous: true }
         MultiEffect { anchors { fill: parent; margins: -72 } source: small; autoPaddingEnabled: false; blurEnabled: true; blur: 1; blurMax: 64; blurMultiplier: 1; saturation: 0.12 }
         Rectangle { anchors.fill: parent; color: Tokens.shadow; opacity: 0.18 }
@@ -114,8 +114,8 @@ Item {
         anchors { centerIn: parent; verticalCenterOffset: lockscreen.uncovered ? 0 : Tokens.entranceOffset * 2 }
         opacity: lockscreen.uncovered ? 1 : 0
         Behavior on opacity { NumberAnimation { duration: Tokens.durationMedium } }
-        Behavior on scale { NumberAnimation { duration: Tokens.durationLarge; easing.type: Easing.OutCubic } }
-        Behavior on anchors.verticalCenterOffset { NumberAnimation { duration: Tokens.durationLarge; easing.type: Easing.OutCubic } }
+        Behavior on scale { NumberAnimation { duration: Tokens.durationLarge; easing.type: Easing.BezierSpline; easing.bezierCurve: Tokens.moveCurve } }
+        Behavior on anchors.verticalCenterOffset { NumberAnimation { duration: Tokens.durationLarge; easing.type: Easing.BezierSpline; easing.bezierCurve: Tokens.moveCurve } }
         RectangularShadow { anchors.fill: parent; radius: Tokens.radiusL; offset.y: 24; blur: 64; spread: -8; color: Qt.alpha(Tokens.shadow, 0.6) }
         Rectangle { anchors.fill: parent; radius: Tokens.radiusL; color: lockscreen.sheetColor }
         // Hidden card must not catch clicks; not enabled, the field must keep the keyboard

@@ -20,7 +20,7 @@ KWin.SceneEffect {
     property bool opened: false
     // 0 = windows in place, 1 = spread in the overview
     property real procedure: opened ? 1 : 0
-    Behavior on procedure { NumberAnimation { duration: Kirigami.Units.longDuration; easing.type: Easing.OutCubic } }
+    Behavior on procedure { NumberAnimation { duration: Kirigami.Units.longDuration; easing.type: Easing.BezierSpline; easing.bezierCurve: [0.3, 0, 0.1, 1, 1, 1] } }
     onProcedureChanged: if (procedure === 0 && !opened) visible = false
 
     function toggle() { if (opened) opened = false; else { takeColors(); visible = true; opened = true } }

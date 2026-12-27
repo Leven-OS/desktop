@@ -3,7 +3,8 @@
 // KWin effect: animates windows to their new place on maximize, tiling and layouts
 "use strict";
 
-const LEN = 220, LEAST = 40;
+// Tokens.durationMedium; OutQuad is the closest KWin curve to Tokens.moveCurve
+const LEN = 260, LEAST = 40;
 const difference = (a, b) => Math.max(Math.abs(a.x - b.x), Math.abs(a.y - b.y), Math.abs(a.width - b.width), Math.abs(a.height - b.height));
 const duplicate = g => ({ x: g.x, y: g.y, width: g.width, height: g.height });
 
@@ -31,7 +32,7 @@ class Motion {
         let origin = duplicate(former), remaining = len;
         if (w.motion) {
             // A new change mid-animation continues from the currently visible position
-            const t = Math.min(1, (Date.now() - w.motion.when) / w.motion.len), k = 1 - Math.pow(1 - t, 3), a = w.motion.origin, b = w.motion.destination;
+            const t = Math.min(1, (Date.now() - w.motion.when) / w.motion.len), k = 1 - Math.pow(1 - t, 2), a = w.motion.origin, b = w.motion.destination;
             origin = { x: a.x + (b.x - a.x) * k, y: a.y + (b.y - a.y) * k, width: a.width + (b.width - a.width) * k, height: a.height + (b.height - a.height) * k };
             // A small gap adjustment does not extend the animation
             if (difference(b, freshOne) < LEAST) remaining = Math.max(60, w.motion.len * (1 - t));
@@ -41,8 +42,8 @@ class Motion {
         const id = animate({
             window: w, duration: remaining,
             animations: [
-                { type: Effect.Size, curve: QEasingCurve.OutCubic, from: { value1: origin.width, value2: origin.height }, to: { value1: freshOne.width, value2: freshOne.height } },
-                { type: Effect.Translation, curve: QEasingCurve.OutCubic, to: { value1: 0, value2: 0 },
+                { type: Effect.Size, curve: QEasingCurve.OutQuad, from: { value1: origin.width, value2: origin.height }, to: { value1: freshOne.width, value2: freshOne.height } },
+                { type: Effect.Translation, curve: QEasingCurve.OutQuad, to: { value1: 0, value2: 0 },
                   from: { value1: origin.x - freshOne.x - (freshOne.width - origin.width) / 2, value2: origin.y - freshOne.y - (freshOne.height - origin.height) / 2 } }
             ]
         });

@@ -158,7 +158,7 @@ Window {
                         anchors { bottom: parent.bottom; horizontalCenter: parent.horizontalCenter }
                         width: job.is_active ? parent.width : 16; height: 2
                         color: job.is_active ? Tokens.accent : Tokens.text2
-                        Behavior on width { NumberAnimation { duration: Tokens.durationSmall; easing.type: Easing.OutCubic } }
+                        Behavior on width { NumberAnimation { duration: Tokens.durationSmall; easing.type: Easing.BezierSpline; easing.bezierCurve: Tokens.moveCurve } }
                     }
                 }
             }

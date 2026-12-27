@@ -68,7 +68,7 @@ Window {
                 // Keyboard focus shows the page with the selected tile
                 readonly property Item chosenItem: Window.activeFocusItem && Window.activeFocusItem.parent === grid ? Window.activeFocusItem : null
                 onChosenItemChanged: if (chosenItem) { const s = Math.floor(chosenItem.y / pageStep); if (s !== side) go(s) }
-                NumberAnimation { id: offset; target: tile; property: "contentY"; duration: Tokens.durationSmall; easing.type: Easing.OutCubic }
+                NumberAnimation { id: offset; target: tile; property: "contentY"; duration: Tokens.durationSmall; easing.type: Easing.BezierSpline; easing.bezierCurve: Tokens.moveCurve }
                 WheelHandler {
                     enabled: tile.pageCount > 1
                     property real total: 0

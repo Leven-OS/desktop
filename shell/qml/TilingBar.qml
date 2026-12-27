@@ -49,7 +49,7 @@ Window {
         y: window.status === 2 ? Tokens.space2 : window.status === 1 ? Tokens.space3 - height : -height - 2
         width: 6 * window.cell + 5 * Tokens.space3 + 2 * margin; height: window.cellHeight + 2 * margin
         onYChanged: window.blur()
-        Behavior on y { NumberAnimation { duration: Tokens.durationMedium; easing.type: Easing.BezierSpline; easing.bezierCurve: Tokens.entranceCurve } }
+        Behavior on y { NumberAnimation { duration: Tokens.durationMedium; easing.type: Easing.BezierSpline; easing.bezierCurve: Tokens.moveCurve } }
         Row {
             x: card.margin; y: card.margin; spacing: Tokens.space3
             opacity: window.status === 2 ? 1 : 0
