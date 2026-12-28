@@ -1093,6 +1093,22 @@
         <source>Paper size</source>
         <translation>Formát papíru</translation>
     </message>
+    <message>
+        <source>Edit keyboard shortcuts</source>
+        <translation>Upravit klávesové zkratky</translation>
+    </message>
+    <message>
+        <source>Overview of the main shortcuts in the system.</source>
+        <translation>Přehled hlavních klávesových zkratek v systému.</translation>
+    </message>
+    <message>
+        <source>Shortcuts</source>
+        <translation>Klávesové zkratky</translation>
+    </message>
+    <message>
+        <source>Change system shortcuts or add a shortcut to launch a program.</source>
+        <translation>Změna systémových zkratek nebo přidání vlastní zkratky na spuštění programu.</translation>
+    </message>
 </context>
 <context><name>TimePage</name>
   <message><source>Time zone</source><translation>Časové pásmo</translation></message>
@@ -1654,6 +1670,14 @@
     <message>
         <source>lc_paper a4 letter</source>
         <translation>formát papíru a4 tisk lc_paper</translation>
+    </message>
+    <message>
+        <source>hotkeys keybindings shortcuts list</source>
+        <translation>klávesové zkratky přehled seznam</translation>
+    </message>
+    <message>
+        <source>custom shortcut launch command hotkey</source>
+        <translation>vlastní zkratka spustit program příkaz</translation>
     </message>
 </context>
 <context><name>AfterStartup</name>
@@ -2589,6 +2613,160 @@ Hesla a programy přenést nejdou. Pokud máte v prohlížeči ve Windows zapnut
     <message>
         <source>The change couldn't be saved. The disk may be full.</source>
         <translation>Změnu se nepodařilo uložit. Možná je plný disk.</translation>
+    </message>
+</context>
+<context>
+    <name>Shortcuts</name>
+    <message>
+        <source>Open main menu</source>
+        <translation>Otevřít hlavní nabídku</translation>
+    </message>
+    <message>
+        <source>Overview of windows and desktops</source>
+        <translation>Přehled oken a ploch</translation>
+    </message>
+    <message>
+        <source>Switch window</source>
+        <translation>Přepnout okno</translation>
+    </message>
+    <message>
+        <source>Open Files</source>
+        <translation>Otevřít Soubory</translation>
+    </message>
+    <message>
+        <source>Open Settings</source>
+        <translation>Otevřít Nastavení</translation>
+    </message>
+    <message>
+        <source>Lock screen</source>
+        <translation>Zamknout obrazovku</translation>
+    </message>
+    <message>
+        <source>Quick settings</source>
+        <translation>Rychlé nastavení</translation>
+    </message>
+    <message>
+        <source>Calendar and notifications</source>
+        <translation>Kalendář a oznámení</translation>
+    </message>
+    <message>
+        <source>Clipboard history</source>
+        <translation>Historie schránky</translation>
+    </message>
+    <message>
+        <source>Emoji and characters</source>
+        <translation>Emoji a znaky</translation>
+    </message>
+    <message>
+        <source>Screenshot of the whole screen</source>
+        <translation>Snímek celé obrazovky</translation>
+    </message>
+    <message>
+        <source>Screenshot of a selected area</source>
+        <translation>Snímek vybrané oblasti</translation>
+    </message>
+    <message>
+        <source>Screenshot of the active window</source>
+        <translation>Snímek aktivního okna</translation>
+    </message>
+    <message>
+        <source>Task Manager</source>
+        <translation>Správce úloh</translation>
+    </message>
+    <message>
+        <source>Shut down menu</source>
+        <translation>Nabídka vypnutí</translation>
+    </message>
+    <message>
+        <source>The shortcut couldn't be saved. The disk may be full.</source>
+        <translation>Zkratku se nepodařilo uložit. Možná je plný disk.</translation>
+    </message>
+    <message>
+        <source>The custom shortcut couldn't be saved.</source>
+        <translation>Vlastní zkratku se nepodařilo uložit.</translation>
+    </message>
+</context>
+<context>
+    <name>ShortcutsView</name>
+    <message>
+        <source>Main shortcuts</source>
+        <translation>Hlavní zkratky</translation>
+    </message>
+    <message>
+        <source>Not set</source>
+        <translation>Nenastaveno</translation>
+    </message>
+    <message>
+        <source>Set…</source>
+        <translation>Nastavit…</translation>
+    </message>
+    <message>
+        <source>Restore default for %1</source>
+        <translation>Obnovit výchozí pro %1</translation>
+    </message>
+    <message>
+        <source>Custom shortcuts</source>
+        <translation>Vlastní zkratky</translation>
+    </message>
+    <message>
+        <source>Remove %1</source>
+        <translation>Odebrat %1</translation>
+    </message>
+    <message>
+        <source>Run a program with a shortcut</source>
+        <translation>Spustit program zkratkou</translation>
+    </message>
+    <message>
+        <source>Assign a key combination to launch any app or command.</source>
+        <translation>Přiřadí kombinaci kláves pro spuštění libovolné aplikace nebo příkazu.</translation>
+    </message>
+    <message>
+        <source>Add shortcut…</source>
+        <translation>Přidat zkratku…</translation>
+    </message>
+    <message>
+        <source>Restore default shortcuts</source>
+        <translation>Obnovit výchozí zkratky</translation>
+    </message>
+    <message>
+        <source>Already used by %1. Saving will move it here.</source>
+        <translation>Už ji používá %1. Uložením se přesune sem.</translation>
+    </message>
+    <message>
+        <source>Type a key combination such as Ctrl+Alt+T or Meta+G.</source>
+        <translation>Napište kombinaci kláves, například Ctrl+Alt+T nebo Meta+G.</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Uložit</translation>
+    </message>
+    <message>
+        <source>For example Ctrl+Alt+T</source>
+        <translation>Například Ctrl+Alt+T</translation>
+    </message>
+    <message>
+        <source>New custom shortcut</source>
+        <translation>Nová vlastní zkratka</translation>
+    </message>
+    <message>
+        <source>Choose a name, the command to run and the key combination.</source>
+        <translation>Zvolte název, příkaz ke spuštění a kombinaci kláves.</translation>
+    </message>
+    <message>
+        <source>Add</source>
+        <translation>Přidat</translation>
+    </message>
+    <message>
+        <source>Name, for example Terminal</source>
+        <translation>Název, například Terminál</translation>
+    </message>
+    <message>
+        <source>Command, for example konsole</source>
+        <translation>Příkaz, například konsole</translation>
+    </message>
+    <message>
+        <source>Shortcut, for example Ctrl+Alt+T</source>
+        <translation>Zkratka, například Ctrl+Alt+T</translation>
     </message>
 </context>
 </TS>

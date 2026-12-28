@@ -15,7 +15,7 @@ using namespace Qt::StringLiterals;
 
 // Only vetted KDE modules that do not conflict with Leven OS shell or look
 static const QSet<QString> AllowedKdeModules = {
-    u"kcm_kwinoptions"_s, u"kcm_kwinrules"_s, u"kcm_keys"_s,
+    u"kcm_kwinoptions"_s, u"kcm_kwinrules"_s,
     u"kcm_tablet"_s, u"kcm_touchscreen"_s, u"kcm_gamecontroller"_s,
     u"kcm_kwin_virtualdesktops"_s, u"kcm_desktoppaths"_s,
     u"kcmspellchecking"_s, u"kcm_kwinxwayland"_s, u"kcm_pulseaudio"_s,
