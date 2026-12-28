@@ -1317,6 +1317,13 @@
   <message><source>Aa</source><translation>Aa</translation></message>
 </context>
 <context><name>Intro</name>
+  <message><source>Keep the computer up to date by itself?</source><translation>Má se počítač aktualizovat sám?</translation></message>
+  <message><source>It is switched on. You can change it in Settings.</source><translation>Je to zapnuté. Změnit to jde v Nastavení.</translation></message>
+  <message><source>The system updates only while the computer is being turned on, never while you work. If the new version didn't work, it returns to this one. You will be asked for your password.</source><translation>Systém se aktualizuje jen při zapínání počítače, nikdy při práci. Kdyby nová verze nefungovala, vrátí se k téhle. Zeptá se vás na heslo.</translation></message>
+  <message><source>Bring files from the old computer?</source><translation>Přenést soubory ze starého počítače?</translation></message>
+  <message><source>Documents, photos and music from Windows. Now or any time later in Settings, under Backups.</source><translation>Dokumenty, fotky a hudbu z Windows. Teď, nebo kdykoli později v Nastavení v Zálohách.</translation></message>
+  <message><source>It couldn't be switched on. You can do it later in Settings.</source><translation>Zapnout se to nepovedlo. Jde to i později v Nastavení.</translation></message>
+  <message><source>Switch it on</source><translation>Zapnout</translation></message>
   <message><source>Welcome</source><translation>Vítejte</translation></message>
   <message><source>What size is easy to read?</source><translation>Jaká velikost se vám dobře čte?</translation></message>
   <message><source>Dark or light?</source><translation>Tmavý, nebo světlý?</translation></message>
@@ -1342,39 +1349,6 @@
 </context>
 <context><name>BackupPage</name>
   <message><source>Your events are always backed up</source><translation>Vaše události se zálohují vždycky</translation></message>
-  <message><source>There are no files in this folder.</source><translation>V téhle složce žádné soubory nejsou.</translation></message>
-  <message><source>From an old computer</source><translation>Ze starého počítače</translation></message>
-  <message><source>Take over files from Windows</source><translation>Převzít soubory z Windows</translation></message>
-  <message><source>Looking what is in the folder…</source><translation>Zjišťuje se, co ve složce je…</translation></message>
-  <message><source>Copy your folder to an external drive in Windows and choose it here.</source><translation>Ve Windows zkopírujte svou složku na vnější disk a tady ji vyberte.</translation></message>
-  <message><source>How to do it</source><translation>Jak na to</translation></message>
-  <message><source>Choose a folder…</source><translation>Vybrat složku…</translation></message>
-  <message><source>There isn't enough space on this computer, about %1 more is needed. Choose fewer folders or free some space.</source><translation>V počítači není dost místa, chybí asi %1. Vyberte méně složek, nebo místo uvolněte.</translation></message>
-  <message><source>Stopped. Choose the same folder again to continue.</source><translation>Zastaveno. Pokračovat můžete, když vyberete stejnou složku znovu.</translation></message>
-  <message><source>%1 of %2 files are here.</source><translation>Převzaté soubory: %1 z %2.</translation></message>
-  <message numerus="yes"><source>%n file(s) had a different file of the same name here, the one from the old computer is next to it.</source><translation><numerusform>U %n souboru tu byl jiný stejného jména, ten ze starého počítače leží vedle něj.</numerusform><numerusform>U %n souborů tu byl jiný stejného jména, ten ze starého počítače leží vedle něj.</numerusform><numerusform>U %n souborů tu byl jiný stejného jména, ten ze starého počítače leží vedle něj.</numerusform></translation></message>
-  <message><source>Don't erase the old computer yet, something is missing.</source><translation>Starý počítač zatím nemažte, něco chybí.</translation></message>
-  <message><source>What is missing</source><translation>Co chybí</translation></message>
-  <message><source>Choose the folder from the old computer</source><translation>Vyberte složku ze starého počítače</translation></message>
-  <message><source>How to bring files from Windows</source><translation>Jak přenést soubory z Windows</translation></message>
-  <message><source>Got it</source><translation>Rozumím</translation></message>
-  <message><source>1. In Windows, plug in an external drive.
-2. If you use OneDrive, right-click its folders and choose Always keep on this device. Wait until everything is downloaded.
-3. Open drive C, the folder Users, and copy the folder with your name to the external drive.
-4. Plug the drive in here and choose that folder.
-
-Passwords and programs can't be brought over. If your browser in Windows is signed in with sync turned on, sign in here too and your bookmarks and passwords will come by themselves.</source><translation>1. Ve Windows zapojte vnější disk.
-2. Pokud používáte OneDrive, klikněte pravým tlačítkem na jeho složky a zvolte Vždy zachovat na tomto zařízení. Počkejte, až se všechno stáhne.
-3. Otevřete disk C, složku Uživatelé (Users) a složku se svým jménem zkopírujte na vnější disk.
-4. Disk zapojte sem a tu složku vyberte.
-
-Hesla a programy přenést nejdou. Pokud máte v prohlížeči ve Windows zapnutou synchronizaci, přihlaste se ke stejnému účtu i tady a záložky s hesly přijdou samy.</translation></message>
-  <message><source>What to take over?</source><translation>Co převzít?</translation></message>
-  <message><source>Files you have here now stay as they are.</source><translation>Soubory, které tu máte teď, se nezmění.</translation></message>
-  <message><source>The folder AppData is left out, it only has the insides of programs.</source><translation>Složka AppData se vynechá, jsou v ní jen vnitřnosti programů.</translation></message>
-  <message><source>Something in the folder can't be read, you'll get a list at the end.</source><translation>Něco ve složce nejde přečíst, na konci dostanete seznam.</translation></message>
-  <message><source>Take over %1</source><translation>Převzít %1</translation></message>
-  <message numerus="yes"><source>%n file(s), %1, to %2</source><translation><numerusform>%n soubor, %1, do: %2</numerusform><numerusform>%n soubory, %1, do: %2</numerusform><numerusform>%n souborů, %1, do: %2</numerusform></translation></message>
   <message><source>It can't be read.</source><translation>Nejde přečíst.</translation></message>
   <message><source>A program was just writing to it.</source><translation>Zrovna do něj zapisoval nějaký program.</translation></message>
   <message><source>A link to another place, only the place itself can be backed up.</source><translation>Je to odkaz jinam, zálohovat jde jen místo samo.</translation></message>
@@ -1385,16 +1359,6 @@ Hesla a programy přenést nejdou. Pokud máte v prohlížeči ve Windows zapnut
   <message><source>Too big for the drive.</source><translation>Na tenhle disk je moc velký.</translation></message>
   <message><source>The copy on the drive is damaged.</source><translation>Kopie na disku je poškozená.</translation></message>
   <message><source>It couldn't be saved.</source><translation>Nepodařilo se ho uložit.</translation></message>
-  <message><source>The drive is full. Nothing on it was deleted. You can make room in the folder Starší verze on the drive.</source><translation>Disk je plný. Nic se z něj nesmazalo. Místo uděláte ve složce Starší verze na disku.</translation></message>
-  <message><source>The drive is open for reading only. If you use it with Windows, plug it in there and remove it safely.</source><translation>Disk jde jen číst. Pokud ho používáte s Windows, zapojte ho tam a bezpečně odeberte.</translation></message>
-  <message><source>The drive got disconnected. Plug it in again.</source><translation>Disk se odpojil. Zapojte ho znovu.</translation></message>
-  <message><source>Your backup isn't on the drive any more. Choose the drive again and a new one will be made.</source><translation>Vaše záloha už na disku není. Vypněte zálohování, vyberte disk znovu a vznikne nová.</translation></message>
-  <message><source>Another backup is running. Try again in a moment.</source><translation>Právě běží jiná záloha. Zkuste to za chvíli.</translation></message>
-  <message><source>This computer isn't allowed to write to the drive.</source><translation>Tenhle počítač nesmí na disk zapisovat.</translation></message>
-  <message><source>There is no backup on this drive.</source><translation>Na tomhle disku žádná záloha není.</translation></message>
-  <message><source>This folder overlaps with one that is already in the list.</source><translation>Tahle složka se překrývá s jinou, která už v seznamu je.</translation></message>
-  <message><source>The settings couldn't be saved. The disk may be full.</source><translation>Nastavení se nepodařilo uložit. Možná je plný disk.</translation></message>
-  <message><source>The drive reported an error. Plug it in again and try once more.</source><translation>Disk ohlásil chybu. Zapojte ho znovu a zkuste to ještě jednou.</translation></message>
   <message><source>Backing up…</source><translation>Zálohuje se…</translation></message>
   <message><source>The first backup isn't finished yet</source><translation>První záloha ještě není hotová</translation></message>
   <message><source>The backup is old</source><translation>Záloha je stará</translation></message>
@@ -1540,5 +1504,53 @@ Hesla a programy přenést nejdou. Pokud máte v prohlížeči ve Windows zapnut
   <message><source>%1 × %2 (recommended)</source><translation>%1 × %2 (doporučené)</translation></message>
   <message><source>%1 × %2</source><translation>%1 × %2</translation></message>
   <message><source>%1 Hz</source><translation>%1 Hz</translation></message>
+</context>
+<context>
+<name>TakeOver</name>
+  <message><source>There are no files in this folder.</source><translation>V téhle složce žádné soubory nejsou.</translation></message>
+  <message><source>From an old computer</source><translation>Ze starého počítače</translation></message>
+  <message><source>Take over files from Windows</source><translation>Převzít soubory z Windows</translation></message>
+  <message><source>Looking what is in the folder…</source><translation>Zjišťuje se, co ve složce je…</translation></message>
+  <message><source>Copy your folder to an external drive in Windows and choose it here.</source><translation>Ve Windows zkopírujte svou složku na vnější disk a tady ji vyberte.</translation></message>
+  <message><source>How to do it</source><translation>Jak na to</translation></message>
+  <message><source>Choose a folder…</source><translation>Vybrat složku…</translation></message>
+  <message><source>There isn't enough space on this computer, about %1 more is needed. Choose fewer folders or free some space.</source><translation>V počítači není dost místa, chybí asi %1. Vyberte méně složek, nebo místo uvolněte.</translation></message>
+  <message><source>Stopped. Choose the same folder again to continue.</source><translation>Zastaveno. Pokračovat můžete, když vyberete stejnou složku znovu.</translation></message>
+  <message><source>%1 of %2 files are here.</source><translation>Převzaté soubory: %1 z %2.</translation></message>
+  <message numerus="yes"><source>%n file(s) had a different file of the same name here, the one from the old computer is next to it.</source><translation><numerusform>U %n souboru tu byl jiný stejného jména, ten ze starého počítače leží vedle něj.</numerusform><numerusform>U %n souborů tu byl jiný stejného jména, ten ze starého počítače leží vedle něj.</numerusform><numerusform>U %n souborů tu byl jiný stejného jména, ten ze starého počítače leží vedle něj.</numerusform></translation></message>
+  <message><source>Don't erase the old computer yet, something is missing.</source><translation>Starý počítač zatím nemažte, něco chybí.</translation></message>
+  <message><source>What is missing</source><translation>Co chybí</translation></message>
+  <message><source>Choose the folder from the old computer</source><translation>Vyberte složku ze starého počítače</translation></message>
+  <message><source>How to bring files from Windows</source><translation>Jak přenést soubory z Windows</translation></message>
+  <message><source>Got it</source><translation>Rozumím</translation></message>
+  <message><source>1. In Windows, plug in an external drive.
+2. If you use OneDrive, right-click its folders and choose Always keep on this device. Wait until everything is downloaded.
+3. Open drive C, the folder Users, and copy the folder with your name to the external drive.
+4. Plug the drive in here and choose that folder.
+
+Passwords and programs can't be brought over. If your browser in Windows is signed in with sync turned on, sign in here too and your bookmarks and passwords will come by themselves.</source><translation>1. Ve Windows zapojte vnější disk.
+2. Pokud používáte OneDrive, klikněte pravým tlačítkem na jeho složky a zvolte Vždy zachovat na tomto zařízení. Počkejte, až se všechno stáhne.
+3. Otevřete disk C, složku Uživatelé (Users) a složku se svým jménem zkopírujte na vnější disk.
+4. Disk zapojte sem a tu složku vyberte.
+
+Hesla a programy přenést nejdou. Pokud máte v prohlížeči ve Windows zapnutou synchronizaci, přihlaste se ke stejnému účtu i tady a záložky s hesly přijdou samy.</translation></message>
+  <message><source>What to take over?</source><translation>Co převzít?</translation></message>
+  <message><source>Files you have here now stay as they are.</source><translation>Soubory, které tu máte teď, se nezmění.</translation></message>
+  <message><source>The folder AppData is left out, it only has the insides of programs.</source><translation>Složka AppData se vynechá, jsou v ní jen vnitřnosti programů.</translation></message>
+  <message><source>Something in the folder can't be read, you'll get a list at the end.</source><translation>Něco ve složce nejde přečíst, na konci dostanete seznam.</translation></message>
+  <message><source>Take over %1</source><translation>Převzít %1</translation></message>
+  <message numerus="yes"><source>%n file(s), %1, to %2</source><translation><numerusform>%n soubor, %1, do: %2</numerusform><numerusform>%n soubory, %1, do: %2</numerusform><numerusform>%n souborů, %1, do: %2</numerusform></translation></message>
+  <message><source>The drive is full. Nothing on it was deleted. You can make room in the folder Starší verze on the drive.</source><translation>Disk je plný. Nic se z něj nesmazalo. Místo uděláte ve složce Starší verze na disku.</translation></message>
+  <message><source>The drive is open for reading only. If you use it with Windows, plug it in there and remove it safely.</source><translation>Disk jde jen číst. Pokud ho používáte s Windows, zapojte ho tam a bezpečně odeberte.</translation></message>
+  <message><source>The drive got disconnected. Plug it in again.</source><translation>Disk se odpojil. Zapojte ho znovu.</translation></message>
+  <message><source>Your backup isn't on the drive any more. Choose the drive again and a new one will be made.</source><translation>Vaše záloha už na disku není. Vypněte zálohování, vyberte disk znovu a vznikne nová.</translation></message>
+  <message><source>Another backup is running. Try again in a moment.</source><translation>Právě běží jiná záloha. Zkuste to za chvíli.</translation></message>
+  <message><source>This computer isn't allowed to write to the drive.</source><translation>Tenhle počítač nesmí na disk zapisovat.</translation></message>
+  <message><source>There is no backup on this drive.</source><translation>Na tomhle disku žádná záloha není.</translation></message>
+  <message><source>This folder overlaps with one that is already in the list.</source><translation>Tahle složka se překrývá s jinou, která už v seznamu je.</translation></message>
+  <message><source>The settings couldn't be saved. The disk may be full.</source><translation>Nastavení se nepodařilo uložit. Možná je plný disk.</translation></message>
+  <message><source>The drive reported an error. Plug it in again and try once more.</source><translation>Disk ohlásil chybu. Zapojte ho znovu a zkuste to ještě jednou.</translation></message>
+  <message><source>Stop</source><translation>Zastavit</translation></message>
+  <message><source>%1 of %2 files</source><translation>%1 z %2 souborů</translation></message>
 </context>
 </TS>
