@@ -862,6 +862,26 @@
         <source>visibility readable</source>
         <translation>viditelnost čitelnost</translation>
     </message>
+    <message>
+        <source>touchpad two fingers</source>
+        <translation>touchpad dva prsty</translation>
+    </message>
+    <message>
+        <source>middle button emulation</source>
+        <translation>prostřední tlačítko</translation>
+    </message>
+    <message>
+        <source>autoscroll</source>
+        <translation>automatické posouvání</translation>
+    </message>
+    <message>
+        <source>drag lock touchpad</source>
+        <translation>přetahování touchpad</translation>
+    </message>
+    <message>
+        <source>edge scrolling touchpad</source>
+        <translation>posouvání okraj touchpad</translation>
+    </message>
 </context>
 <context><name>AfterStartup</name>
   <message><source>The change couldn't be saved to the disk.</source><translation>Změnu se nepodařilo uložit na disk.</translation></message>
@@ -1128,6 +1148,78 @@
     <message>
         <source>Scrolling speed</source>
         <translation>Rychlost posouvání</translation>
+    </message>
+    <message>
+        <source>More options</source>
+        <translation>Další možnosti</translation>
+    </message>
+    <message>
+        <source>Middle click with both buttons</source>
+        <translation>Prostřední tlačítko oběma tlačítky</translation>
+    </message>
+    <message>
+        <source>Scroll while holding the middle button</source>
+        <translation>Posouvat se stisknutým kolečkem</translation>
+    </message>
+    <message>
+        <source>Left-handed touchpad</source>
+        <translation>Touchpad pro leváky</translation>
+    </message>
+    <message>
+        <source>Tap and drag</source>
+        <translation>Přetahovat klepnutím</translation>
+    </message>
+    <message>
+        <source>Keep dragging after lifting the finger</source>
+        <translation>Držet přetažení i po zvednutí prstu</translation>
+    </message>
+    <message>
+        <source>Scroll along the edge</source>
+        <translation>Posouvat po okraji</translation>
+    </message>
+    <message>
+        <source>Right click in the bottom corner</source>
+        <translation>Pravé tlačítko v dolním rohu</translation>
+    </message>
+    <message>
+        <source>Otherwise press the touchpad with two fingers.</source>
+        <translation>Jinak se stiskne touchpad dvěma prsty.</translation>
+    </message>
+    <message>
+        <source>Middle click, dragging and scrolling</source>
+        <translation>Prostřední tlačítko, přetahování a posouvání</translation>
+    </message>
+    <message>
+        <source>Changed: %1</source>
+        <translation>Změněno: %1</translation>
+    </message>
+    <message>
+        <source>Default</source>
+        <translation>Výchozí</translation>
+    </message>
+    <message>
+        <source>Press left and right at once.</source>
+        <translation>Stiskněte levé i pravé najednou.</translation>
+    </message>
+    <message>
+        <source>Move the mouse to scroll, for mice without a good wheel.</source>
+        <translation>Posouvá se pohybem myši, pro myši bez dobrého kolečka.</translation>
+    </message>
+    <message>
+        <source>Swaps the left and right click.</source>
+        <translation>Prohodí levé a pravé kliknutí.</translation>
+    </message>
+    <message>
+        <source>Tap, then tap again and move to drag.</source>
+        <translation>Klepněte, klepněte znovu a tahejte.</translation>
+    </message>
+    <message>
+        <source>One finger at the right edge instead of two fingers anywhere.</source>
+        <translation>Jedním prstem u pravého okraje místo dvěma kdekoli.</translation>
+    </message>
+    <message>
+        <source>Restore defaults</source>
+        <translation>Obnovit výchozí</translation>
     </message>
 </context>
 <context><name>Mice</name>
