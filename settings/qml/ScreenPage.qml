@@ -54,6 +54,23 @@ SettingsPage {
         }
     }
     Group {
+        visible: Backlight.displays.length > 0
+        label: qsTr("Brightness")
+        Repeater {
+            model: Backlight.displays.length
+            delegate: SliderRow {
+                id: light
+                required property int index
+                readonly property var display: Backlight.displays[index] ?? ({ id: "", label: "", percent: 0 })
+                width: page.contentBreadth
+                character: "sun"; label: Backlight.displays.length > 1 ? display.label : qsTr("This display")
+                sliderBar.withoutDefault: true; sliderBar.step: 5; sliderBar.value: display.percent
+                valueText: qsTr("%1 %").arg(display.percent)
+                onChange: h => Backlight.set(light.display.id, h)
+            }
+        }
+    }
+    Group {
         label: qsTr("Colors in the evening")
         SwitcherRow {
             width: page.contentBreadth

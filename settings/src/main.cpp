@@ -15,6 +15,7 @@
 #include "network/proxy.h"
 #include "network/vpn.h"
 #include "sharing.h"
+#include "backlight.h"
 #include "connection.h"
 #include "account/accounts.h"
 #include "devices/bluetooth.h"
@@ -100,6 +101,7 @@ int main(int argc, char **argv)
     expose<Cas>("Cas");
     expose<Bluetooth>("Bluetooth");
     expose<Sharing>("Sharing");
+    expose<Backlight>("Backlight");
     expose<Defaults>("Defaults");
     expose<Programs>("Programs");
     expose<AfterStartup>("AfterStartup");

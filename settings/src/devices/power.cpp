@@ -15,6 +15,7 @@ static const Bus::Goal PowerDevil{u"org.kde.Solid.PowerManagement"_s, u"/org/kde
     Login1{u"org.freedesktop.login1"_s, u"/org/freedesktop/login1"_s, u"org.freedesktop.login1.Manager"_s};
 static const QString Properties = u"org.freedesktop.DBus.Properties"_s;
 
+static KSharedConfig::Ptr locker() { return KSharedConfig::openConfig(u"kscreenlockerrc"_s, KConfig::NoGlobals); }
 static KSharedConfig::Ptr file() { return KSharedConfig::openConfig(u"powerdevilrc"_s, KConfig::NoGlobals); }
 static KConfigGroup group(const QString &profile, const QString &cast) { return file()->group(profile).group(cast); }
 
@@ -65,10 +66,26 @@ void Power::loadOptions()
     const auto u = group(u"AC"_s, u"SuspendAndShutdown"_s);
     m_options[u"lid"_s] = u.readEntry("LidAction", int(Suspend));
     m_options[u"button"_s] = u.readEntry("PowerButtonAction", int(Ask));
+    // Screen locker defaults: on, after 5 minutes
+    locker()->reparseConfiguration();
+    const auto l = locker()->group(u"Daemon"_s);
+    m_options[u"lock"_s] = l.readEntry("Autolock", true) ? qRound(l.readEntry("Timeout", 5.0) * 60) : 0;
 }
 
 void Power::apply(const QString &option, int value)
 {
+    if (option == u"lock"_s) {
+        auto l = locker()->group(u"Daemon"_s);
+        l.writeEntry("Autolock", value > 0);
+        if (value > 0)
+            l.writeEntry("Timeout", value / 60);
+        if (!locker()->sync())
+            m_error = tr("The change couldn't be saved. The disk may be full.");
+        loadOptions();
+        Q_EMIT changed();
+        Bus::call(this, {u"org.freedesktop.ScreenSaver"_s, u"/ScreenSaver"_s, u"org.kde.screensaver"_s}, u"configure"_s, {}, {}, QDBusConnection::sessionBus());
+        return;
+    }
     const QString profile = option.section(u'/', 0, 0), co = option.section(u'/', 1);
     if (co == u"screen"_s) {
         auto d = group(profile, u"Display"_s);

@@ -208,6 +208,14 @@
   <message><source>Aa</source><translation>Aa</translation></message>
   <message><source>The display size can't be changed here.</source><translation>Velikost tady nejde změnit.</translation></message>
   <message><source>The size couldn't be changed. Try another one.</source><translation>Velikost se nepodařilo změnit. Zkuste jinou.</translation></message>
+    <message>
+        <source>Brightness</source>
+        <translation>Jas</translation>
+    </message>
+    <message>
+        <source>This display</source>
+        <translation>Tato obrazovka</translation>
+    </message>
 </context>
 <context><name>PanelPage</name>
   <message><source>Panel shape</source><translation>Tvar panelu</translation></message>
@@ -814,6 +822,10 @@
   <message><source>autostart startup</source><translation>po startu po spuštění po přihlášení automaticky spouštět</translation></message>
   <message><source>processor memory ram graphics</source><translation>procesor paměť ram grafika grafická karta</translation></message>
   <message><source>free full</source><translation>volné místo plný disk</translation></message>
+    <message>
+        <source>password automatic lock timeout</source>
+        <translation>heslo automatické zamykání uzamknutí</translation>
+    </message>
 </context>
 <context><name>AfterStartup</name>
   <message><source>The change couldn't be saved to the disk.</source><translation>Změnu se nepodařilo uložit na disk.</translation></message>
@@ -1268,6 +1280,14 @@
   <message><source>Do nothing</source><translation>Nedělat nic</translation></message>
   <message><source>Closing the lid</source><translation>Zavření víka</translation></message>
   <message><source>Lock</source><translation>Zamknout</translation></message>
+    <message>
+        <source>Security</source>
+        <translation>Zabezpečení</translation>
+    </message>
+    <message>
+        <source>Lock the screen when not in use</source>
+        <translation>Zamknout obrazovku při nečinnosti</translation>
+    </message>
 </context>
 <context><name>Power</name>
   <message><source>The change couldn't be saved. The disk may be full.</source><translation>Změnu se nepodařilo uložit. Možná je plný disk.</translation></message>

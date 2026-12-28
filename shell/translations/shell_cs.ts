@@ -243,6 +243,10 @@
         <source>Power</source>
         <translation>Napájení</translation>
     </message>
+    <message>
+        <source>Brightness</source>
+        <translation>Jas</translation>
+    </message>
 </context>
 <context><name>Sidebar</name>
   <message><source>Calendar</source><translation>Kalendář</translation></message>

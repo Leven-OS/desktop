@@ -74,6 +74,7 @@ QtObject {
         { page: "power", label: qsTranslate("PowerPage", "Turn off the display"), words: qsTr("screen black") },
         { page: "power", label: qsTranslate("PowerPage", "Put the computer to sleep"), words: qsTr("suspend standby") },
         { page: "power", label: qsTranslate("PowerPage", "Power button"), words: qsTr("shutdown lid notebook") },
+        { page: "power", label: qsTranslate("PowerPage", "Lock the screen when not in use"), words: qsTr("password automatic lock timeout") },
         { page: "power", label: qsTranslate("PowerPage", "Performance"), words: qsTr("battery saving fast quiet fan") },
         { page: "printers", label: qsTranslate("PrintersPage", "Print on"), words: qsTr("default printer paper") },
         { page: "printers", label: qsTranslate("PrintersPage", "Print a test page"), words: "" },
