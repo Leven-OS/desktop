@@ -608,6 +608,114 @@
   <message><source>Has the same layouts.</source><translation>Má stejná rozložení.</translation></message>
   <message><source>Has different layouts. The password could come out differently there.</source><translation>Má jiná rozložení. Heslo by se tam mohlo napsat jinak.</translation></message>
   <message><source>Use the same layouts</source><translation>Použít stejná rozložení</translation></message>
+    <message>
+        <source>More options</source>
+        <translation>Další možnosti</translation>
+    </message>
+    <message>
+        <source>Held keys, Caps Lock and special characters</source>
+        <translation>Podržené klávesy, Caps Lock a zvláštní znaky</translation>
+    </message>
+    <message>
+        <source>Changed: %1</source>
+        <translation>Změněno: %1</translation>
+    </message>
+    <message>
+        <source>Default</source>
+        <translation>Výchozí</translation>
+    </message>
+    <message>
+        <source>Held keys</source>
+        <translation>Podržené klávesy</translation>
+    </message>
+    <message>
+        <source>Repeat a held key</source>
+        <translation>Opakovat podrženou klávesu</translation>
+    </message>
+    <message>
+        <source>Wait before repeating</source>
+        <translation>Prodleva před opakováním</translation>
+    </message>
+    <message>
+        <source>%1 ms</source>
+        <translation>%1 ms</translation>
+    </message>
+    <message>
+        <source>Repeat speed</source>
+        <translation>Rychlost opakování</translation>
+    </message>
+    <message>
+        <source>%1 / s</source>
+        <translation>%1 za s</translation>
+    </message>
+    <message>
+        <source>Keys</source>
+        <translation>Klávesy</translation>
+    </message>
+    <message>
+        <source>Num Lock after starting</source>
+        <translation>Num Lock po spuštění</translation>
+    </message>
+    <message>
+        <source>For keyboards with a number pad.</source>
+        <translation>Pro klávesnice s číselným blokem.</translation>
+    </message>
+    <message>
+        <source>Leave as it is</source>
+        <translation>Ponechat</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>Zapnutý</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Vypnutý</translation>
+    </message>
+    <message>
+        <source>Caps Lock key</source>
+        <translation>Klávesa Caps Lock</translation>
+    </message>
+    <message>
+        <source>It switches the keyboard layout now.</source>
+        <translation>Teď přepíná rozložení klávesnice.</translation>
+    </message>
+    <message>
+        <source>Another Ctrl</source>
+        <translation>Další Ctrl</translation>
+    </message>
+    <message>
+        <source>Escape</source>
+        <translation>Escape</translation>
+    </message>
+    <message>
+        <source>Does nothing</source>
+        <translation>Nedělá nic</translation>
+    </message>
+    <message>
+        <source>Key for special characters</source>
+        <translation>Klávesa pro zvláštní znaky</translation>
+    </message>
+    <message>
+        <source>Press it, then two characters: o and c gives ©.</source>
+        <translation>Stiskněte ji a pak dva znaky: o a c udělají ©.</translation>
+    </message>
+    <message>
+        <source>Right Ctrl</source>
+        <translation>Pravý Ctrl</translation>
+    </message>
+    <message>
+        <source>Menu key</source>
+        <translation>Klávesa Menu</translation>
+    </message>
+    <message>
+        <source>Each window keeps its layout</source>
+        <translation>Každé okno si pamatuje rozložení</translation>
+    </message>
+    <message>
+        <source>Restore defaults</source>
+        <translation>Obnovit výchozí</translation>
+    </message>
 </context>
 <context><name>TimePage</name>
   <message><source>Time zone</source><translation>Časové pásmo</translation></message>
@@ -881,6 +989,22 @@
     <message>
         <source>edge scrolling touchpad</source>
         <translation>posouvání okraj touchpad</translation>
+    </message>
+    <message>
+        <source>key repeat delay speed</source>
+        <translation>opakování kláves prodleva rychlost</translation>
+    </message>
+    <message>
+        <source>numlock numeric keypad</source>
+        <translation>numlock číselná klávesnice</translation>
+    </message>
+    <message>
+        <source>capslock ctrl escape</source>
+        <translation>capslock ctrl escape</translation>
+    </message>
+    <message>
+        <source>compose symbols</source>
+        <translation>compose symboly znaky</translation>
     </message>
 </context>
 <context><name>AfterStartup</name>
