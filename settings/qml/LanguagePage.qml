@@ -125,6 +125,12 @@ SettingsPage {
             visible: Keyboard.typingChanges > 0; width: parent.width; height: restoreButton.height + Tokens.space3
             TextButton { id: restoreButton; anchors.bottom: parent.bottom; character: "back"; text: qsTr("Restore defaults"); onTapped: Keyboard.restoreTyping() }
         }
+        KdeLinks {
+            links: [
+                { id: "kcm_keys", label: qsTr("Keyboard shortcuts"), description: qsTr("View and change system shortcuts.") },
+                { id: "kcmspellchecking", label: qsTr("Spell checking"), description: qsTr("Languages and dictionary options.") },
+            ]
+        }
     }
     SelectionList { id: layoutList; headline: qsTr("Add a layout"); entries: Keyboard.allLayouts; onChosenCount: id => Keyboard.add(id) }
 }

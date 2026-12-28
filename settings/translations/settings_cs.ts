@@ -179,6 +179,50 @@
   <message><source>%1 px</source><translation>%1 px</translation></message>
   <message><source>Reduce motion</source><translation>Omezit pohyb</translation></message>
   <message><source>Shorter animations, nothing slides.</source><translation>Animace budou kratší a nic nepřejíždí.</translation></message>
+    <message>
+        <source>More options</source>
+        <translation>Další možnosti</translation>
+    </message>
+    <message>
+        <source>Default</source>
+        <translation>Výchozí</translation>
+    </message>
+    <message>
+        <source>Window behavior, rules and virtual desktops</source>
+        <translation>Chování oken, pravidla a virtuální plochy</translation>
+    </message>
+    <message>
+        <source>Window behavior</source>
+        <translation>Chování oken</translation>
+    </message>
+    <message>
+        <source>Focus, placement and titlebar actions.</source>
+        <translation>Zaměření, umístění a klikání na lištu okna.</translation>
+    </message>
+    <message>
+        <source>Window rules</source>
+        <translation>Pravidla oken</translation>
+    </message>
+    <message>
+        <source>Special size or position rules for individual apps.</source>
+        <translation>Vlastní velikost nebo poloha pro vybrané programy.</translation>
+    </message>
+    <message>
+        <source>Virtual desktops</source>
+        <translation>Virtuální plochy</translation>
+    </message>
+    <message>
+        <source>Names and arrangement of virtual desktops.</source>
+        <translation>Názvy a rozvržení virtuálních ploch.</translation>
+    </message>
+    <message>
+        <source>Legacy X11 apps</source>
+        <translation>Starší aplikace X11</translation>
+    </message>
+    <message>
+        <source>Scaling and keyboard access for older X11 apps.</source>
+        <translation>Zvětšení a přístup ke klávesnici pro starší programy X11.</translation>
+    </message>
 </context>
 <context><name>ScreenPage</name>
   <message><source>Picture</source><translation>Obraz</translation></message>
@@ -264,6 +308,22 @@
     <message>
         <source>Speak into the microphone to test it.</source>
         <translation>Promluvte do mikrofonu, abyste ho vyzkoušeli.</translation>
+    </message>
+    <message>
+        <source>More options</source>
+        <translation>Další možnosti</translation>
+    </message>
+    <message>
+        <source>Default</source>
+        <translation>Výchozí</translation>
+    </message>
+    <message>
+        <source>Audio profiles and ports</source>
+        <translation>Zvukové profily a porty</translation>
+    </message>
+    <message>
+        <source>Switch HDMI, headset and speaker profiles.</source>
+        <translation>Přepínání profilů pro HDMI, sluchátka a reproduktory.</translation>
     </message>
 </context>
 <context><name>SoundOutputs</name>
@@ -765,6 +825,22 @@
         <source>Restore defaults</source>
         <translation>Obnovit výchozí</translation>
     </message>
+    <message>
+        <source>Keyboard shortcuts</source>
+        <translation>Klávesové zkratky</translation>
+    </message>
+    <message>
+        <source>View and change system shortcuts.</source>
+        <translation>Zobrazení a úprava klávesových zkratek systému.</translation>
+    </message>
+    <message>
+        <source>Spell checking</source>
+        <translation>Kontrola pravopisu</translation>
+    </message>
+    <message>
+        <source>Languages and dictionary options.</source>
+        <translation>Jazyky a nastavení slovníku.</translation>
+    </message>
 </context>
 <context><name>TimePage</name>
   <message><source>Time zone</source><translation>Časové pásmo</translation></message>
@@ -925,6 +1001,22 @@
   <message><source>Others will see it in the network and over Bluetooth.</source><translation>Ostatní ho uvidí v síti a přes Bluetooth.</translation></message>
   <message><source>For example Living room PC</source><translation>Například Počítač v obýváku</translation></message>
   <message><source>The name needs at least one letter without accents or a digit.</source><translation>V názvu musí být aspoň jedno písmeno bez háčku a čárky nebo číslice.</translation></message>
+    <message>
+        <source>More options</source>
+        <translation>Další možnosti</translation>
+    </message>
+    <message>
+        <source>Default</source>
+        <translation>Výchozí</translation>
+    </message>
+    <message>
+        <source>User folder locations</source>
+        <translation>Umístění složek</translation>
+    </message>
+    <message>
+        <source>Change where Documents, Downloads and Pictures are stored.</source>
+        <translation>Změna umístění složek Dokumenty, Stažené a Obrázky.</translation>
+    </message>
 </context>
 <context><name>TextLookup</name>
   <message><source>permissions access internet files folders camera microphone block</source><translation>práva oprávnění přístupy povolení zakázat internet soubory složky kamera mikrofon</translation></message>
@@ -1582,6 +1674,30 @@
         <source>Pastes the last selected text when you click the middle button.</source>
         <translation>Po kliknutí prostředním tlačítkem vloží naposledy označený text.</translation>
     </message>
+    <message>
+        <source>Drawing tablet</source>
+        <translation>Grafický tablet</translation>
+    </message>
+    <message>
+        <source>Pen pressure, mapping and buttons.</source>
+        <translation>Přítlak pera, mapování a tlačítka.</translation>
+    </message>
+    <message>
+        <source>Touchscreen</source>
+        <translation>Dotyková obrazovka</translation>
+    </message>
+    <message>
+        <source>Enable or assign to a display.</source>
+        <translation>Zapnutí nebo přiřazení k obrazovce.</translation>
+    </message>
+    <message>
+        <source>Game controllers</source>
+        <translation>Herní ovladače</translation>
+    </message>
+    <message>
+        <source>Test buttons and sticks.</source>
+        <translation>Vyzkoušení tlačítek a páček.</translation>
+    </message>
 </context>
 <context><name>Mice</name>
   <message><source>The change didn't work. Try unplugging the device and plugging it in again.</source><translation>Změna se nepovedla. Zkuste zařízení odpojit a znovu připojit.</translation></message>
@@ -2063,6 +2179,13 @@ Hesla a programy přenést nejdou. Pokud máte v prohlížeči ve Windows zapnut
     <message>
         <source>%1 %</source>
         <translation>%1 %</translation>
+    </message>
+</context>
+<context>
+    <name>KdeLinks</name>
+    <message>
+        <source>More in KDE settings</source>
+        <translation>Další v nastavení KDE</translation>
     </message>
 </context>
 </TS>

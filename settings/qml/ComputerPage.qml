@@ -7,10 +7,20 @@ import SettingsApp.Core
 SettingsPage {
     id: page
     canRestoreLook: false
-    parts: ({ spot: qsTr("What takes up space"), message: qsTr("Report for a helper") })
+    parts: ({ spot: qsTr("What takes up space"), message: qsTr("Report for a helper"), more: qsTr("More options") })
     whereToSearch: ({ [qsTranslate("DiskSpace", "Can be cleaned up")]: "spot", [qsTr("Report for a helper")]: "message", spot: "spot" })
     Loader { width: parent.width; active: page.cast === "message"; visible: active; sourceComponent: MessageToHelper { width: page.contentBreadth } }
     Loader { width: parent.width; active: page.cast === "spot"; visible: active; sourceComponent: DiskSpace { width: page.contentBreadth } }
+    Column {
+        visible: page.cast === "more"; width: parent.width
+        KdeLinks {
+            id: kdeMore
+            first: true
+            links: [
+                { id: "kcm_desktoppaths", label: qsTr("User folder locations"), description: qsTr("Change where Documents, Downloads and Pictures are stored.") },
+            ]
+        }
+    }
     Column {
         visible: page.cast === ""; width: parent.width
         StatusCard {
@@ -47,8 +57,8 @@ SettingsPage {
             CardRow { further: true; character: "info"; label: qsTr("Asking for help?"); description: qsTr("A readable report about the computer and its errors, for whoever helps you."); onTapped: page.cast = "message" }
         }
         Group {
-            visible: Connection.hasAdvanced
-            CardRow { further: true; character: "advanced"; label: qsTr("Advanced system settings"); description: qsTr("Everything the system can do, for experts."); onTapped: Connection.openAdvanced() }
+            visible: kdeMore.shown.length > 0
+            CardRow { further: true; label: qsTr("More options"); description: qsTr("User folder locations"); value: qsTr("Default"); onTapped: page.cast = "more" }
         }
     }
 
