@@ -54,6 +54,7 @@ QtObject {
         { page: "sound", label: qsTranslate("SoundPage", "Microphone"), words: qsTr("input level recording calls") },
         { page: "sound", label: qsTranslate("SoundPage", "Apps playing now"), words: qsTr("application volume mixer") },
         { page: "internet", label: qsTranslate("Wifi", "Wi-Fi"), words: qsTr("wireless network connect") },
+        { page: "internet", label: qsTranslate("NetworkDetails", "Password"), words: qsTr("wifi password show share") },
         { page: "internet", label: qsTranslate("InternetPage", "Hidden network"), words: "ssid" },
         { page: "internet", label: qsTranslate("InternetPage", "Other connections"), words: qsTr("ethernet lan ip address dns metered") },
         { page: "internet", label: qsTranslate("InternetPage", "Add a VPN"), words: "wireguard openvpn" },

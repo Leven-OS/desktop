@@ -329,6 +329,30 @@
   <message><source>Forget %1?</source><translation>Zapomenout %1?</translation></message>
   <message><source>The password and settings of this network will be deleted. To connect again, you'll have to enter them.</source><translation>Heslo a nastavení této sítě se smažou. Při dalším připojení je budete muset zadat znovu.</translation></message>
   <message><source>Forget</source><translation>Zapomenout</translation></message>
+    <message>
+        <source>Password</source>
+        <translation>Heslo</translation>
+    </message>
+    <message>
+        <source>To tell a visitor.</source>
+        <translation>Abyste ho mohli říct návštěvě.</translation>
+    </message>
+    <message>
+        <source>Show</source>
+        <translation>Zobrazit</translation>
+    </message>
+    <message>
+        <source>Hide</source>
+        <translation>Skrýt</translation>
+    </message>
+    <message>
+        <source>Show the password</source>
+        <translation>Zobrazit heslo</translation>
+    </message>
+    <message>
+        <source>Hide the password</source>
+        <translation>Skrýt heslo</translation>
+    </message>
 </context>
 <context><name>Wifi</name>
         <message>
@@ -1031,6 +1055,10 @@
         <source>application volume mixer</source>
         <translation>hlasitost aplikace mixér</translation>
     </message>
+    <message>
+        <source>wifi password show share</source>
+        <translation>heslo wifi zobrazit sdílet</translation>
+    </message>
 </context>
 <context><name>AfterStartup</name>
   <message><source>The change couldn't be saved to the disk.</source><translation>Změnu se nepodařilo uložit na disk.</translation></message>
@@ -1099,6 +1127,10 @@
   <message><source>The address couldn't be saved.</source><translation>Adresu se nepodařilo uložit.</translation></message>
   <message><source>The previous settings couldn't be restored.</source><translation>Předchozí nastavení se nepodařilo obnovit.</translation></message>
   <message><source>The change couldn't be saved.</source><translation>Změnu se nepodařilo uložit.</translation></message>
+    <message>
+        <source>The password couldn&apos;t be read.</source>
+        <translation>Heslo se nepodařilo přečíst.</translation>
+    </message>
 </context>
 <context><name>Proxy</name>
   <message><source>A name or an address without http://, for example proxy.company.com.</source><translation>Název nebo adresa bez http://, například proxy.firma.cz.</translation></message>
