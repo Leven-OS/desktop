@@ -826,6 +826,10 @@
         <source>password automatic lock timeout</source>
         <translation>heslo automatické zamykání uzamknutí</translation>
     </message>
+    <message>
+        <source>wheel scroll faster slower</source>
+        <translation>kolečko rolování rychleji pomaleji</translation>
+    </message>
 </context>
 <context><name>AfterStartup</name>
   <message><source>The change couldn't be saved to the disk.</source><translation>Změnu se nepodařilo uložit na disk.</translation></message>
@@ -1089,6 +1093,10 @@
   <message><source>Ignore while typing</source><translation>Nereagovat při psaní</translation></message>
   <message><source>The palm won't move the pointer by accident.</source><translation>Dlaň omylem nepohne ukazatelem.</translation></message>
   <message><source>Turn off when a mouse is connected</source><translation>Vypnout, když je připojená myš</translation></message>
+    <message>
+        <source>Scrolling speed</source>
+        <translation>Rychlost posouvání</translation>
+    </message>
 </context>
 <context><name>Mice</name>
   <message><source>The change didn't work. Try unplugging the device and plugging it in again.</source><translation>Změna se nepovedla. Zkuste zařízení odpojit a znovu připojit.</translation></message>

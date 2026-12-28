@@ -71,6 +71,7 @@ QtObject {
         { page: "mouse", label: qsTranslate("MousePage", "Left-handed mouse"), words: qsTr("swap buttons") },
         { page: "mouse", label: qsTranslate("MousePage", "Reverse wheel direction"), words: qsTr("scrolling") },
         { page: "mouse", label: qsTranslate("MousePage", "Tap to click"), words: "" },
+        { page: "mouse", label: qsTranslate("MousePage", "Scrolling speed"), words: qsTr("wheel scroll faster slower") },
         { page: "power", label: qsTranslate("PowerPage", "Turn off the display"), words: qsTr("screen black") },
         { page: "power", label: qsTranslate("PowerPage", "Put the computer to sleep"), words: qsTr("suspend standby") },
         { page: "power", label: qsTranslate("PowerPage", "Power button"), words: qsTr("shutdown lid notebook") },

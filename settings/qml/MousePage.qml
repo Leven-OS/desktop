@@ -19,6 +19,16 @@ SettingsPage {
         valueText: qsTr("%1 %").arg(sliderBar.value)
         onChange: h => Mice.apply(touch, "pointerAcceleration", h / 50 - 1)
     }
+    component ScrollSpeed: SliderRow {
+        property bool touch
+        property var details
+        visible: details.scrollFactor !== undefined
+        width: page.contentBreadth
+        label: qsTr("Scrolling speed")
+        sliderBar { least: 20; most: 300; step: 10; defaults: 100; value: Math.round((details.scrollFactor ?? 1) * 100) }
+        valueText: qsTr("%1 %").arg(sliderBar.value)
+        onChange: h => Mice.apply(touch, "scrollFactor", h / 100)
+    }
     component ChoiceRow: SwitcherRow {
         property bool touch
         property string propertyValue
@@ -40,6 +50,7 @@ SettingsPage {
         ChoiceRow { label: qsTr("Pointer acceleration"); description: qsTr("A quick move takes the pointer further. Some players turn this off."); propertyValue: "pointerAccelerationProfileAdaptive"; onChange: yes => { if (!yes) Mice.apply(false, "pointerAccelerationProfileFlat", true) } }
         ChoiceRow { label: qsTr("Left-handed mouse"); description: qsTr("Swaps the left and right button."); propertyValue: "leftHanded" }
         ChoiceRow { label: qsTr("Reverse wheel direction"); description: qsTr("The page follows the wheel like on a phone."); propertyValue: "naturalScroll" }
+        ScrollSpeed { details: page.mouse }
     }
     Group {
         visible: !!page.touchpad.name
@@ -52,6 +63,7 @@ SettingsPage {
             ChoiceRow { touch: true; label: qsTr("Page follows the fingers"); description: qsTr("Scrolling works like on a phone."); propertyValue: "naturalScroll" }
             ChoiceRow { touch: true; label: qsTr("Ignore while typing"); description: qsTr("The palm won't move the pointer by accident."); propertyValue: "disableWhileTyping" }
             ChoiceRow { touch: true; label: qsTr("Turn off when a mouse is connected"); propertyValue: "disableEventsOnExternalMouse" }
+            ScrollSpeed { touch: true; details: page.touchpad }
         }
     }
 }
