@@ -47,6 +47,15 @@ SettingsPage {
                 label: qsTr("Sign in without a password"); description: Accounts.canBeAutomatic ? qsTr("The computer starts straight to your desktop. Anyone who turns it on gets to your files.") : qsTr("This sign-in screen can't be set to skip the password.")
                 is_on: !!page.ja.automatic; onChange: yes => { if (yes) withoutPassword.open_up(); else Accounts.setAutomatic(page.ja.path, false) }
             }
+            CardRow {
+                visible: Fingerprint.hasReader
+                label: qsTr("Fingerprint sign-in")
+                description: Fingerprint.enrolling ? Fingerprint.status : Fingerprint.enrolled.length ? qsTr("Saved fingerprints: %1").arg(Fingerprint.enrolled.length) : qsTr("Sign in and unlock with your finger.")
+                TextButton { visible: !Fingerprint.enrolling; text: qsTr("Add fingerprint…"); onTapped: Fingerprint.enroll() }
+                TextButton { visible: Fingerprint.enrolling; text: qsTr("Cancel"); onTapped: Fingerprint.cancelEnroll() }
+                IconButton { visible: !Fingerprint.enrolling && Fingerprint.enrolled.length > 0; character: "trash"; hintLabel: qsTr("Remove saved fingerprints"); onTapped: Fingerprint.clearAll() }
+            }
+            Notice { text: Fingerprint.error; onClosed: Fingerprint.closeError() }
         }
         Group {
             label: qsTr("Other people")

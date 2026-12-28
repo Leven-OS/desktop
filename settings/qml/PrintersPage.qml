@@ -62,4 +62,25 @@ SettingsPage {
             }
         }
     }
+    Group {
+        visible: Printers.is_running
+        label: qsTr("Add a printer")
+        CardRow {
+            label: qsTr("Add a printer by address"); description: qsTr("For network or older printers that don't appear on their own.")
+            TextButton { text: qsTr("Add…"); onTapped: addPrinterForm.open_up() }
+        }
+    }
+    Form {
+        id: addPrinterForm
+        headline: qsTr("Add a printer")
+        text: qsTr("Enter a name and the printer's network address (for example ipp://192.168.1.50/ipp/print).")
+        confirmButton: qsTr("Add"); canConfirm: pName.text.trim() !== "" && pUri.text.trim() !== ""
+        onOpened: { pName.text = ""; pUri.text = ""; pName.takeFocus() }
+        onConfirmed: Printers.addManual(pName.text, pUri.text)
+        Column {
+            x: Tokens.space5; width: parent.width - 2 * x; spacing: Tokens.space2
+            Field { id: pName; width: parent.width; hint: qsTr("Name, for example Office printer"); onConfirmed: pUri.takeFocus(); onCancelled: addPrinterForm.closeUp() }
+            Field { id: pUri; width: parent.width; hint: qsTr("Address, for example ipp://192.168.1.50/ipp/print"); onConfirmed: if (addPrinterForm.canConfirm) addPrinterForm.confirm(); onCancelled: addPrinterForm.closeUp() }
+        }
+    }
 }

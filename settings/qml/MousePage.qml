@@ -111,6 +111,14 @@ SettingsPage {
             ChoiceRow { visible: page.mouse.supportsMiddleEmulation === true; label: qsTr("Middle click with both buttons"); description: qsTr("Press left and right at once."); propertyValue: "middleEmulation" }
             ChoiceRow { visible: page.mouse.supportsScrollOnButtonDown === true; label: qsTr("Scroll while holding the middle button"); description: qsTr("Move the mouse to scroll, for mice without a good wheel."); propertyValue: "scrollOnButtonDown" }
             SwitcherRow { width: page.contentBreadth; label: qsTr("Paste with middle click"); description: qsTr("Pastes the last selected text when you click the middle button."); is_on: Mice.middleClickPaste; onChange: yes => Mice.middleClickPaste = yes }
+            SliderRow {
+                width: page.contentBreadth
+                label: qsTr("Double-click speed"); description: qsTr("How quickly two clicks count as a double-click.")
+                sliderBar { least: 200; most: 1000; step: 50; defaults: 400; value: Mice.doubleClickInterval }
+                valueText: qsTr("%1 ms").arg(sliderBar.value)
+                onChange: h => Mice.doubleClickInterval = h
+            }
+            SwitcherRow { width: page.contentBreadth; label: qsTr("Open files with a single click"); description: qsTr("Instead of double-clicking.") ; is_on: Mice.singleClick; onChange: yes => Mice.singleClick = yes }
         }
         Group {
             visible: !!page.touchpad.name

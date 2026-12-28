@@ -58,6 +58,7 @@ SettingsPage {
             valueText: sliderBar.value === 0 ? qsTr("Center") : sliderBar.value < 0 ? qsTr("Left %1 %").arg(-sliderBar.value) : qsTr("Right %1 %").arg(sliderBar.value)
             onChange: h => Accessibility.apply("audioBalance", h)
         }
+        ChoiceRow { option: "visualBell"; label: qsTr("Visual alert instead of sound"); description: qsTr("Flashes the screen when a program beeps.") }
     }
     Group {
         label: qsTr("Pointer")
@@ -70,5 +71,6 @@ SettingsPage {
         ChoiceRow { option: "stickyKeys"; label: qsTr("Press shortcuts one key at a time"); description: qsTr("Press Shift, Ctrl or Alt first, let go, then press the other key.") }
         ChoiceRow { option: "slowKeys"; label: qsTr("Ignore short presses"); description: qsTr("A key works only when you hold it for a moment. Helps with shaky hands.") }
         ChoiceRow { option: "bounceKeys"; label: qsTr("Ignore repeated presses"); description: qsTr("Pressing the same key twice in a row by accident counts once.") }
+        ChoiceRow { option: "virtualKeyboard"; label: qsTr("On-screen keyboard"); description: qsTr("Shows a keyboard on the screen for touch or mouse typing.") }
     }
 }

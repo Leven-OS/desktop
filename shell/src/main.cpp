@@ -134,7 +134,7 @@ int main(int argc, char **argv)
         portal.restore();
         windows.setBlur(settings->blurring());
         windows.setSnapping(settings->snapping());
-        windows.setNight(settings->nightMode());
+        windows.setNight(settings->nightMode(), settings->nightTemperature());
         windows.setMotion(settings->reduceMotion());
         AppColors::handOver(*settings);
     };

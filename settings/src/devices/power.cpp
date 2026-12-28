@@ -38,6 +38,34 @@ Power::Power(QObject *parent) : QObject(parent)
     });
     loadOptions();
     loadChargeLimit();
+    loadKeyboardBacklight();
+}
+
+void Power::loadKeyboardBacklight()
+{
+    static const Bus::Goal Kbd{PowerDevil.service, u"/org/kde/Solid/PowerManagement/Actions/KeyboardBrightnessControl"_s, u"org.kde.Solid.PowerManagement.Actions.KeyboardBrightnessControl"_s};
+    Bus::call(this, Kbd, u"keyboardBrightnessMax"_s, {}, [this](const QDBusMessage &o) {
+        if (Bus::failed(o) || o.arguments().value(0).toInt() <= 0)
+            return;
+        m_keyboardBacklightMax = o.arguments().value(0).toInt();
+        m_hasKeyboardBacklight = true;
+        Bus::call(this, Kbd, u"keyboardBrightness"_s, {}, [this](const QDBusMessage &o2) {
+            if (!Bus::failed(o2) && m_keyboardBacklightMax > 0)
+                m_keyboardBacklight = qRound(o2.arguments().value(0).toInt() * 100.0 / m_keyboardBacklightMax);
+            Q_EMIT changed();
+        }, QDBusConnection::sessionBus());
+    }, QDBusConnection::sessionBus());
+}
+
+void Power::setKeyboardBacklight(int percent)
+{
+    if (!m_hasKeyboardBacklight || m_keyboardBacklightMax <= 0)
+        return;
+    m_keyboardBacklight = qBound(0, percent, 100);
+    const int raw = qRound(m_keyboardBacklight * m_keyboardBacklightMax / 100.0);
+    Q_EMIT changed();
+    Bus::call(this, {PowerDevil.service, u"/org/kde/Solid/PowerManagement/Actions/KeyboardBrightnessControl"_s, u"org.kde.Solid.PowerManagement.Actions.KeyboardBrightnessControl"_s},
+              u"setKeyboardBrightness"_s, {raw}, {}, QDBusConnection::sessionBus());
 }
 
 void Power::loadChargeLimit()
@@ -118,20 +146,39 @@ void Power::loadOptions()
     locker()->reparseConfiguration();
     const auto l = locker()->group(u"Daemon"_s);
     m_options[u"lock"_s] = l.readEntry("Autolock", true) ? qRound(l.readEntry("Timeout", 5.0) * 60) : 0;
+    m_options[u"lockOnResume"_s] = l.readEntry("LockOnResume", true) ? 1 : 0;
+    m_options[u"lockGrace"_s] = l.readEntry("LockGrace", 5);
+    m_options[u"dimIdle"_s] = group(u"AC"_s, u"Display"_s).readEntry("DimDisplayWhenIdle", true) ? 1 : 0;
 }
 
 void Power::apply(const QString &option, int value)
 {
-    if (option == u"lock"_s) {
+    if (option == u"lock"_s || option == u"lockOnResume"_s || option == u"lockGrace"_s) {
         auto l = locker()->group(u"Daemon"_s);
-        l.writeEntry("Autolock", value > 0);
-        if (value > 0)
-            l.writeEntry("Timeout", value / 60);
+        if (option == u"lock"_s) {
+            l.writeEntry("Autolock", value > 0);
+            if (value > 0)
+                l.writeEntry("Timeout", value / 60);
+        } else if (option == u"lockOnResume"_s) {
+            l.writeEntry("LockOnResume", value != 0);
+        } else {
+            l.writeEntry("LockGrace", qBound(0, value, 300));
+        }
         if (!locker()->sync())
             m_error = tr("The change couldn't be saved. The disk may be full.");
         loadOptions();
         Q_EMIT changed();
         Bus::call(this, {u"org.freedesktop.ScreenSaver"_s, u"/ScreenSaver"_s, u"org.kde.screensaver"_s}, u"configure"_s, {}, {}, QDBusConnection::sessionBus());
+        return;
+    }
+    if (option == u"dimIdle"_s) {
+        for (const auto &p : {u"AC"_s, u"Battery"_s, u"LowBattery"_s})
+            group(p, u"Display"_s).writeEntry("DimDisplayWhenIdle", value != 0);
+        if (!file()->sync())
+            m_error = tr("The change couldn't be saved. The disk may be full.");
+        loadOptions();
+        Q_EMIT changed();
+        Bus::call(this, PowerDevil, u"refreshStatus"_s, {}, {}, QDBusConnection::sessionBus());
         return;
     }
     const QString profile = option.section(u'/', 0, 0), co = option.section(u'/', 1);

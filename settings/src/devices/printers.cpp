@@ -106,6 +106,22 @@ void Printers::setDefault(const QString &id)
     });
 }
 
+void Printers::addManual(const QString &name, const QString &uri)
+{
+    QString clean;
+    for (const QChar c : name.trimmed())
+        clean += c.isLetterOrNumber() || c == u'-' || c == u'_' ? c : u'_';
+    if (clean.isEmpty() || uri.trimmed().isEmpty())
+        return;
+    m_error.clear();
+    Q_EMIT changed();
+    launch(u"lpadmin"_s, {u"-p"_s, clean, u"-E"_s, u"-v"_s, uri.trimmed(), u"-m"_s, u"everywhere"_s}, [this](bool ok, const QString &out) {
+        if (!ok)
+            m_error = tr("The printer couldn't be added.") + (out.trimmed().isEmpty() ? QString() : u' ' + out.trimmed());
+        load();
+    });
+}
+
 void Printers::tryOut(const QString &id)
 {
     if (!m_beingTested.isEmpty())

@@ -37,6 +37,9 @@ public:
     Q_INVOKABLE void setFrequency(uint id, int mhz);
     Q_INVOKABLE void setRotation(uint id, int transform);
     Q_INVOKABLE void setMirror(uint id, const QString &sourceUuid);
+    Q_INVOKABLE void setVrrPolicy(uint id, int policy);
+    Q_INVOKABLE void setHdr(uint id, bool yes);
+    Q_INVOKABLE void setIccProfile(uint id, const QString &path);
     Q_INVOKABLE void setMain(uint id);
     Q_INVOKABLE void setSpot(uint id, const QString &kde);
     Q_INVOKABLE void turn_on(uint id, bool yes);

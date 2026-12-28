@@ -231,7 +231,10 @@ QVariantList Screens::list() const
                          {u"breadth"_s, v.width()}, {u"tallness"_s, v.height()}, {u"scaleFactor"_s, ted}, {u"options"_s, options}, {u"resolution"_s, resolution}, {u"frequency"_s, allFrequencies},
                          {u"hz"_s, QString::number(qRound(frequency / 1000.0))}, {u"spot"_s, spot}, {u"turn"_s, ob->turn_angle},
                          {u"mirrorOf"_s, ob->replicationSource}, {u"canMirror"_s, kde_output_management_v2_get_version(m_management) >= 13 && first && !first->uuid.isEmpty()},
-                         {u"mainUuid"_s, first ? first->uuid : QString()}, {u"mainLabel"_s, first ? (first->label.isEmpty() ? first->connector : first->label) : QString()}};
+                         {u"mainUuid"_s, first ? first->uuid : QString()}, {u"mainLabel"_s, first ? (first->label.isEmpty() ? first->connector : first->label) : QString()},
+                         {u"supportsVrr"_s, (ob->capabilities & 2u) != 0}, {u"vrrPolicy"_s, int(ob->vrrPolicy)},
+                         {u"supportsHdr"_s, (ob->capabilities & 8u) != 0 && kde_output_management_v2_get_version(m_management) >= 4}, {u"hdr"_s, ob->hdr},
+                         {u"supportsIcc"_s, (ob->capabilities & 64u) != 0 && kde_output_management_v2_get_version(m_management) >= 6}, {u"iccProfile"_s, ob->iccProfilePath}};
     }
     return s;
 }
@@ -308,6 +311,30 @@ void Screens::setMirror(uint id, const QString &sourceUuid)
     proved(true, [&](auto *k) {
         kde_output_configuration_v2_set_replication_source(k, o->devices, sourceUuid.toUtf8().constData());
     });
+}
+
+void Screens::setVrrPolicy(uint id, int policy)
+{
+    const auto *o = find(id);
+    if (!o || policy < 0 || policy > 2 || int(o->vrrPolicy) == policy)
+        return;
+    proved(false, [&](auto *k) { kde_output_configuration_v2_set_vrr_policy(k, o->devices, uint32_t(policy)); });
+}
+
+void Screens::setHdr(uint id, bool yes)
+{
+    const auto *o = find(id);
+    if (!o || !m_management || kde_output_management_v2_get_version(m_management) < 4 || o->hdr == yes)
+        return;
+    proved(true, [&](auto *k) { kde_output_configuration_v2_set_high_dynamic_range(k, o->devices, yes ? 1u : 0u); });
+}
+
+void Screens::setIccProfile(uint id, const QString &path)
+{
+    const auto *o = find(id);
+    if (!o || !m_management || kde_output_management_v2_get_version(m_management) < 6 || o->iccProfilePath == path)
+        return;
+    proved(false, [&](auto *k) { kde_output_configuration_v2_set_icc_profile_path(k, o->devices, path.toUtf8().constData()); });
 }
 
 void Screens::setMain(uint id)

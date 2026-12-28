@@ -162,6 +162,30 @@
   <message><source>The picture can't be opened. Choose another one.</source><translation>Obrázek nejde otevřít. Vyberte jiný.</translation></message>
   <message><source>Choose a wallpaper</source><translation>Vyberte tapetu</translation></message>
   <message><source>Pictures</source><translation>Obrázky</translation></message>
+    <message>
+        <source>Wallpaper placement</source>
+        <translation>Umístění tapety</translation>
+    </message>
+    <message>
+        <source>How your picture fits on the screen.</source>
+        <translation>Jak se váš obrázek přizpůsobí obrazovce.</translation>
+    </message>
+    <message>
+        <source>Fill screen</source>
+        <translation>Vyplnit obrazovku</translation>
+    </message>
+    <message>
+        <source>Fit whole picture</source>
+        <translation>Přizpůsobit celý obrázek</translation>
+    </message>
+    <message>
+        <source>Center</source>
+        <translation>Na střed</translation>
+    </message>
+    <message>
+        <source>Tile</source>
+        <translation>Dlaždice</translation>
+    </message>
 </context>
 <context><name>WindowsPage</name>
   <message><source>Arranging windows</source><translation>Rozmístění oken</translation></message>
@@ -391,6 +415,54 @@
     <message>
         <source>Shows the same picture as %1.</source>
         <translation>Ukazuje stejný obraz jako %1.</translation>
+    </message>
+    <message>
+        <source>Night light warmth</source>
+        <translation>Teplota nočního světla</translation>
+    </message>
+    <message>
+        <source>Lower values make the screen warmer.</source>
+        <translation>Nižší hodnota udělá obraz teplejší.</translation>
+    </message>
+    <message>
+        <source>%1 K</source>
+        <translation>%1 K</translation>
+    </message>
+    <message>
+        <source>Adaptive sync (VRR)</source>
+        <translation>Proměnlivá frekvence (VRR)</translation>
+    </message>
+    <message>
+        <source>Matches the refresh rate to games to reduce tearing.</source>
+        <translation>Přizpůsobí frekvenci hrám, aby se obraz netrhal.</translation>
+    </message>
+    <message>
+        <source>Never</source>
+        <translation>Nikdy</translation>
+    </message>
+    <message>
+        <source>Automatic</source>
+        <translation>Automaticky</translation>
+    </message>
+    <message>
+        <source>Always</source>
+        <translation>Vždy</translation>
+    </message>
+    <message>
+        <source>HDR</source>
+        <translation>HDR</translation>
+    </message>
+    <message>
+        <source>Wider brightness and color range on supported displays.</source>
+        <translation>Širší rozsah jasu a barev na podporovaných monitorech.</translation>
+    </message>
+    <message>
+        <source>Color profile (ICC)</source>
+        <translation>Barevný profil (ICC)</translation>
+    </message>
+    <message>
+        <source>Path to an .icc color profile file, empty for default.</source>
+        <translation>Cesta k souboru .icc, prázdné pro výchozí.</translation>
     </message>
 </context>
 <context><name>PanelPage</name>
@@ -776,6 +848,50 @@
   <message><source>Number or range, for example 25565</source><translation>Číslo nebo rozsah, například 25565</translation></message>
   <message><source>Until restart</source><translation>Do restartu</translation></message>
   <message><source>Permanently</source><translation>Trvale</translation></message>
+    <message>
+        <source>Sharing and remote access</source>
+        <translation>Sdílení a vzdálený přístup</translation>
+    </message>
+    <message>
+        <source>Remote desktop</source>
+        <translation>Vzdálená plocha</translation>
+    </message>
+    <message>
+        <source>Allow another computer to see and control this screen over the network.</source>
+        <translation>Umožní jinému počítači v síti vidět a ovládat tuto obrazovku.</translation>
+    </message>
+    <message>
+        <source>Stop sharing %1</source>
+        <translation>Přestat sdílet %1</translation>
+    </message>
+    <message>
+        <source>Share a folder with Windows</source>
+        <translation>Sdílet složku s Windows</translation>
+    </message>
+    <message>
+        <source>Makes a folder reachable from Windows computers in the same network.</source>
+        <translation>Zpřístupní složku počítačům s Windows ve stejné síti.</translation>
+    </message>
+    <message>
+        <source>Share folder…</source>
+        <translation>Sdílet složku…</translation>
+    </message>
+    <message>
+        <source>Enter a share name and the folder path.</source>
+        <translation>Zadejte název sdílení a cestu ke složce.</translation>
+    </message>
+    <message>
+        <source>Share</source>
+        <translation>Sdílet</translation>
+    </message>
+    <message>
+        <source>Share name, for example Public</source>
+        <translation>Název sdílení, například Veřejné</translation>
+    </message>
+    <message>
+        <source>Folder path, for example /home/user/Public</source>
+        <translation>Cesta ke složce, například /home/uzivatel/Verejne</translation>
+    </message>
 </context>
 <context><name>BluetoothPage</name>
   <message><source>Add a device</source><translation>Přidat zařízení</translation></message>
@@ -866,6 +982,30 @@
     <message>
         <source>This sign-in screen can&apos;t be set to skip the password.</source>
         <translation>U téhle přihlašovací obrazovky nejde heslo vypnout.</translation>
+    </message>
+    <message>
+        <source>Fingerprint sign-in</source>
+        <translation>Přihlášení otiskem prstu</translation>
+    </message>
+    <message>
+        <source>Saved fingerprints: %1</source>
+        <translation>Uložené otisky: %1</translation>
+    </message>
+    <message>
+        <source>Sign in and unlock with your finger.</source>
+        <translation>Přihlašování a odemykání pomocí otisku prstu.</translation>
+    </message>
+    <message>
+        <source>Add fingerprint…</source>
+        <translation>Přidat otisk…</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Zrušit</translation>
+    </message>
+    <message>
+        <source>Remove saved fingerprints</source>
+        <translation>Odebrat uložené otisky</translation>
     </message>
 </context>
 <context><name>LanguagePage</name>
@@ -1285,6 +1425,58 @@
         <source>Change where Documents, Downloads and Pictures are stored.</source>
         <translation>Změna umístění složek Dokumenty, Stažené a Obrázky.</translation>
     </message>
+    <message>
+        <source>Devices and startup</source>
+        <translation>Zařízení a spuštění</translation>
+    </message>
+    <message>
+        <source>When a drive is plugged in</source>
+        <translation>Po připojení disku</translation>
+    </message>
+    <message>
+        <source>What happens when you plug in a USB stick or memory card.</source>
+        <translation>Co se stane po připojení flashky nebo paměťové karty.</translation>
+    </message>
+    <message>
+        <source>Ask what to do</source>
+        <translation>Zeptat se</translation>
+    </message>
+    <message>
+        <source>Open in Files</source>
+        <translation>Otevřít v Souborech</translation>
+    </message>
+    <message>
+        <source>Do nothing</source>
+        <translation>Nedělat nic</translation>
+    </message>
+    <message>
+        <source>Restart into firmware setup (UEFI)</source>
+        <translation>Restartovat do nastavení UEFI (BIOS)</translation>
+    </message>
+    <message>
+        <source>Restarts the computer directly into the BIOS / UEFI menu.</source>
+        <translation>Restartuje počítač přímo do nabídky BIOS / UEFI.</translation>
+    </message>
+    <message>
+        <source>Restart…</source>
+        <translation>Restartovat…</translation>
+    </message>
+    <message>
+        <source>Thunderbolt devices</source>
+        <translation>Zařízení Thunderbolt</translation>
+    </message>
+    <message>
+        <source>Authorize</source>
+        <translation>Schválit</translation>
+    </message>
+    <message>
+        <source>Plugged-in drives, firmware setup and folder locations</source>
+        <translation>Připojené disky, nastavení UEFI a umístění složek</translation>
+    </message>
+    <message>
+        <source>Changed: %1</source>
+        <translation>Změněno: %1</translation>
+    </message>
 </context>
 <context><name>TextLookup</name>
   <message><source>permissions access internet files folders camera microphone block</source><translation>práva oprávnění přístupy povolení zakázat internet soubory složky kamera mikrofon</translation></message>
@@ -1679,6 +1871,78 @@
         <source>custom shortcut launch command hotkey</source>
         <translation>vlastní zkratka spustit program příkaz</translation>
     </message>
+    <message>
+        <source>wallpaper fit fill center tile stretch</source>
+        <translation>umístění tapety vyplnit přizpůsobit střed dlaždice</translation>
+    </message>
+    <message>
+        <source>vrr freesync gsync variable refresh rate</source>
+        <translation>vrr freesync gsync proměnlivá frekvence</translation>
+    </message>
+    <message>
+        <source>high dynamic range hdr</source>
+        <translation>hdr vysoký dynamický rozsah</translation>
+    </message>
+    <message>
+        <source>icc color profile calibration</source>
+        <translation>icc barevný profil kalibrace</translation>
+    </message>
+    <message>
+        <source>night temperature kelvin warm</source>
+        <translation>teplota nočního světla kelvin teplé barvy</translation>
+    </message>
+    <message>
+        <source>rdp krdp remote help control</source>
+        <translation>vzdálená plocha rdp krdp pomoc</translation>
+    </message>
+    <message>
+        <source>samba smb network share folder</source>
+        <translation>sdílení složky windows samba smb</translation>
+    </message>
+    <message>
+        <source>double click interval mouse</source>
+        <translation>rychlost dvojkliku myš</translation>
+    </message>
+    <message>
+        <source>single click double click</source>
+        <translation>jedno kliknutí dvojklik otevírání</translation>
+    </message>
+    <message>
+        <source>lock resume suspend password</source>
+        <translation>zamknout probuzení spánek heslo</translation>
+    </message>
+    <message>
+        <source>dim idle screen power</source>
+        <translation>ztlumit obrazovku zhasnutí napájení</translation>
+    </message>
+    <message>
+        <source>keyboard light backlight brightness</source>
+        <translation>podsvícení klávesnice jas</translation>
+    </message>
+    <message>
+        <source>add printer ipp network manual</source>
+        <translation>přidat tiskárnu síťová ručně ipp</translation>
+    </message>
+    <message>
+        <source>visual bell flash deaf</source>
+        <translation>vizuální zvonek probliknutí upozornění</translation>
+    </message>
+    <message>
+        <source>virtual keyboard touch</source>
+        <translation>klávesnice na obrazovce virtuální dotyk</translation>
+    </message>
+    <message>
+        <source>fingerprint fprintd biometric</source>
+        <translation>otisk prstu fprintd biometrie</translation>
+    </message>
+    <message>
+        <source>usb drive flash automount open</source>
+        <translation>připojení disku flashka karta otevřít</translation>
+    </message>
+    <message>
+        <source>bios uefi firmware setup</source>
+        <translation>bios uefi firmware restart</translation>
+    </message>
 </context>
 <context><name>AfterStartup</name>
   <message><source>The change couldn't be saved to the disk.</source><translation>Změnu se nepodařilo uložit na disk.</translation></message>
@@ -2058,6 +2322,26 @@
         <source>Test buttons and sticks.</source>
         <translation>Vyzkoušení tlačítek a páček.</translation>
     </message>
+    <message>
+        <source>Double-click speed</source>
+        <translation>Rychlost dvojkliku</translation>
+    </message>
+    <message>
+        <source>How quickly two clicks count as a double-click.</source>
+        <translation>Jak rychle po sobě musí přijít dvě kliknutí.</translation>
+    </message>
+    <message>
+        <source>%1 ms</source>
+        <translation>%1 ms</translation>
+    </message>
+    <message>
+        <source>Open files with a single click</source>
+        <translation>Otevírat soubory jedním kliknutím</translation>
+    </message>
+    <message>
+        <source>Instead of double-clicking.</source>
+        <translation>Místo dvojkliku.</translation>
+    </message>
 </context>
 <context><name>Mice</name>
   <message><source>The change didn't work. Try unplugging the device and plugging it in again.</source><translation>Změna se nepovedla. Zkuste zařízení odpojit a znovu připojit.</translation></message>
@@ -2132,6 +2416,22 @@
         <source>Right %1 %</source>
         <translation>Vpravo %1 %</translation>
     </message>
+    <message>
+        <source>Visual alert instead of sound</source>
+        <translation>Vizuální upozornění místo zvuku</translation>
+    </message>
+    <message>
+        <source>Flashes the screen when a program beeps.</source>
+        <translation>Při zvukovém signálu problikne obrazovka.</translation>
+    </message>
+    <message>
+        <source>On-screen keyboard</source>
+        <translation>Klávesnice na obrazovce</translation>
+    </message>
+    <message>
+        <source>Shows a keyboard on the screen for touch or mouse typing.</source>
+        <translation>Zobrazí klávesnici na obrazovce pro dotyk nebo myš.</translation>
+    </message>
 </context>
 <context><name>PrintersPage</name>
   <message><source>Ready</source><translation>Připravená</translation></message>
@@ -2159,6 +2459,38 @@
   <message><source>Waiting to print</source><translation>Čeká na vytištění</translation></message>
   <message><source>Document %1</source><translation>Dokument %1</translation></message>
   <message><source>Cancel printing</source><translation>Zrušit tisk</translation></message>
+    <message>
+        <source>Add a printer</source>
+        <translation>Přidat tiskárnu</translation>
+    </message>
+    <message>
+        <source>Add a printer by address</source>
+        <translation>Přidat tiskárnu podle adresy</translation>
+    </message>
+    <message>
+        <source>For network or older printers that don't appear on their own.</source>
+        <translation>Pro síťové nebo starší tiskárny, které se neobjeví samy.</translation>
+    </message>
+    <message>
+        <source>Add…</source>
+        <translation>Přidat…</translation>
+    </message>
+    <message>
+        <source>Enter a name and the printer's network address (for example ipp://192.168.1.50/ipp/print).</source>
+        <translation>Zadejte název a síťovou adresu tiskárny (například ipp://192.168.1.50/ipp/print).</translation>
+    </message>
+    <message>
+        <source>Add</source>
+        <translation>Přidat</translation>
+    </message>
+    <message>
+        <source>Name, for example Office printer</source>
+        <translation>Název, například Kancelářská tiskárna</translation>
+    </message>
+    <message>
+        <source>Address, for example ipp://192.168.1.50/ipp/print</source>
+        <translation>Adresa, například ipp://192.168.1.50/ipp/print</translation>
+    </message>
 </context>
 <context><name>Printers</name>
   <message><source>The printer couldn't be chosen. Check that it's turned on and try again.</source><translation>Tiskárnu se nepodařilo vybrat. Zkontrolujte, že je zapnutá, a zkuste to znovu.</translation></message>
@@ -2168,6 +2500,10 @@
   <message><source>The strips below should be even and without gaps. If a color is missing, check the ink or toner.</source><translation>Pruhy níž mají být rovnoměrné a bez mezer. Když některá barva chybí, zkontrolujte náplň.</translation></message>
   <message><source>The test page wasn't sent. Check that the printer is turned on and connected.</source><translation>Zkušební stránka se neodeslala. Zkontrolujte, že je tiskárna zapnutá a připojená.</translation></message>
   <message><source>The document couldn't be canceled. It may already be printed.</source><translation>Dokument nešel zrušit. Možná už je vytištěný.</translation></message>
+    <message>
+        <source>The printer couldn't be added.</source>
+        <translation>Tiskárnu se nepodařilo přidat.</translation>
+    </message>
 </context>
 <context><name>PrivacyPage</name>
   <message><source>Camera</source><translation>Kamera</translation></message>
@@ -2316,6 +2652,18 @@
     <message>
         <source>Closing the lid does nothing while another screen is plugged in.</source>
         <translation>Zavření víka nic neudělá, dokud je připojený jiný monitor.</translation>
+    </message>
+    <message>
+        <source>Keyboard backlight</source>
+        <translation>Podsvícení klávesnice</translation>
+    </message>
+    <message>
+        <source>Lock after waking from sleep</source>
+        <translation>Zamknout po probuzení ze spánku</translation>
+    </message>
+    <message>
+        <source>Dim display before turning off</source>
+        <translation>Ztlumit obrazovku před zhasnutím</translation>
     </message>
 </context>
 <context><name>Power</name>
@@ -2767,6 +3115,52 @@ Hesla a programy přenést nejdou. Pokud máte v prohlížeči ve Windows zapnut
     <message>
         <source>Shortcut, for example Ctrl+Alt+T</source>
         <translation>Zkratka, například Ctrl+Alt+T</translation>
+    </message>
+</context>
+<context>
+    <name>Fingerprint</name>
+    <message>
+        <source>Touch the fingerprint sensor repeatedly…</source>
+        <translation>Opakovaně přikládejte prst na čtečku…</translation>
+    </message>
+    <message>
+        <source>Couldn't start fingerprint enrollment.</source>
+        <translation>Nepodařilo se spustit záznam otisku.</translation>
+    </message>
+    <message>
+        <source>Fingerprint saved.</source>
+        <translation>Otisk prstu byl uložen.</translation>
+    </message>
+    <message>
+        <source>Good, touch the sensor again…</source>
+        <translation>Dobře, přiložte prst znovu…</translation>
+    </message>
+    <message>
+        <source>Try touching the sensor again.</source>
+        <translation>Zkuste prst přiložit znovu.</translation>
+    </message>
+    <message>
+        <source>Fingerprint enrollment failed (%1).</source>
+        <translation>Záznam otisku selhal (%1).</translation>
+    </message>
+    <message>
+        <source>Couldn't remove fingerprints.</source>
+        <translation>Nepodařilo se odebrat otisky.</translation>
+    </message>
+</context>
+<context>
+    <name>SystemExtras</name>
+    <message>
+        <source>Couldn't share the folder.</source>
+        <translation>Složku se nepodařilo nasdílet.</translation>
+    </message>
+    <message>
+        <source>Couldn't authorize the Thunderbolt device.</source>
+        <translation>Zařízení Thunderbolt se nepodařilo schválit.</translation>
+    </message>
+    <message>
+        <source>Couldn't schedule firmware setup on next restart.</source>
+        <translation>Nepodařilo se nastavit restart do UEFI.</translation>
     </message>
 </context>
 </TS>
