@@ -59,6 +59,13 @@ SettingsPage {
                 }
             }
             CardRow { further: true; character: "shield"; label: qsTr("VPN"); value: page.activeVpn ? qsTr("%1, on").arg(page.activeVpn.label) : Vpn.list.length ? qsTr("Off") : qsTr("Not set up"); onTapped: page.cast = "vpn" }
+            CardRow {
+                visible: Internet.hasWifi && Internet.wifi
+                character: "wifi"; label: qsTr("Wi-Fi hotspot")
+                description: Internet.hotspotActive ? qsTr("Sharing internet as %1").arg(Internet.hotspotName) : qsTr("Share this computer's internet over Wi-Fi.")
+                TextButton { visible: !Internet.hotspotActive; text: qsTr("Start…"); onTapped: hotspotForm.open_up() }
+                TextButton { visible: Internet.hotspotActive; text: qsTr("Stop"); onTapped: Internet.stopHotspot() }
+            }
             CardRow { further: true; character: "info"; label: qsTr("Advanced"); description: qsTr("Hidden network, proxy server"); onTapped: page.cast = "advanced" }
         }
     }
@@ -100,6 +107,19 @@ SettingsPage {
     }
 
     FileDialog { id: file; title: qsTr("Choose a VPN file"); nameFilters: [qsTr("VPN configuration") + " (*.conf *.ovpn)"]; onAccepted: Vpn.add(selectedFile) }
+    Form {
+        id: hotspotForm
+        headline: qsTr("Wi-Fi hotspot")
+        text: qsTr("Other devices can connect to this computer using the name and password below.")
+        confirmButton: qsTr("Start hotspot"); canConfirm: hsName.text.trim() !== "" && hsPass.text.length >= 8
+        onOpened: { hsName.text = Internet.hotspotName || "Leven OS"; hsPass.text = Internet.hotspotPassword || ""; hsPass.revealed = false; hsPass.takeFocus() }
+        onConfirmed: Internet.startHotspot(hsName.text.trim(), hsPass.text)
+        Column {
+            x: Tokens.space5; width: parent.width - 2 * x; spacing: Tokens.space2
+            Field { id: hsName; width: parent.width; hint: qsTr("Hotspot name"); onConfirmed: hsPass.takeFocus(); onCancelled: hotspotForm.closeUp() }
+            PasswordField { id: hsPass; width: parent.width; hint: qsTr("Password, at least 8 characters"); onConfirmed: if (hotspotForm.canConfirm) hotspotForm.confirm(); onCancelled: hotspotForm.closeUp() }
+        }
+    }
     Form {
         id: removeButton
         property var vpn: ({})

@@ -36,7 +36,7 @@ struct Screens::Listeners {
         // KWin 6.6 sends it even to older versions, the app would crash without a listener
         .flags = [](void *, kde_output_device_mode_v2 *, uint32_t) {},
     };
-    // Bound to version 2, KWin sends no newer events
+    // Bound up to version 13 (rotation, mirroring, VRR, HDR, ICC)
     static constexpr kde_output_device_v2_listener devices = {
         .geometry = [](void *d, kde_output_device_v2 *, int32_t x, int32_t y, int32_t, int32_t, int32_t, const char *vendor, const char *model, int32_t turn_angle) {
             o(d)->spot = {x, y};
@@ -52,14 +52,27 @@ struct Screens::Listeners {
         .scale = [](void *d, kde_output_device_v2 *, wl_fixed_t f) { o(d)->scaleFactor = wl_fixed_to_double(f); },
         .edid = nothing,
         .enabled = [](void *d, kde_output_device_v2 *, int32_t yes) { o(d)->isOn = yes; },
-        .uuid = nothing,
+        .uuid = [](void *d, kde_output_device_v2 *, const char *u) { o(d)->uuid = QString::fromUtf8(u); },
         .serial_number = nothing,
         .eisa_id = nothing,
-        .capabilities = nothing,
+        .capabilities = [](void *d, kde_output_device_v2 *, uint32_t c) { o(d)->capabilities = c; },
         .overscan = nothing,
-        .vrr_policy = nothing,
+        .vrr_policy = [](void *d, kde_output_device_v2 *, uint32_t p) { o(d)->vrrPolicy = p; },
         .rgb_range = nothing,
         .name = [](void *d, kde_output_device_v2 *, const char *j) { o(d)->connector = QString::fromUtf8(j); },
+        .high_dynamic_range = [](void *d, kde_output_device_v2 *, uint32_t h) { o(d)->hdr = h != 0; },
+        .sdr_brightness = nothing,
+        .wide_color_gamut = nothing,
+        .auto_rotate_policy = nothing,
+        .icc_profile_path = [](void *d, kde_output_device_v2 *, const char *p) { o(d)->iccProfilePath = QString::fromUtf8(p); },
+        .brightness_metadata = nothing,
+        .brightness_overrides = nothing,
+        .sdr_gamut_wideness = nothing,
+        .color_profile_source = nothing,
+        .brightness = nothing,
+        .color_power_tradeoff = nothing,
+        .dimming = nothing,
+        .replication_source = [](void *d, kde_output_device_v2 *, const char *s) { o(d)->replicationSource = QString::fromUtf8(s); },
     };
     static constexpr kde_output_order_v1_listener order = {
         .output = [](void *d, kde_output_order_v1 *, const char *j) { static_cast<Screens *>(d)->m_newNames << QString::fromUtf8(j); },
@@ -73,12 +86,12 @@ struct Screens::Listeners {
         .global = [](void *d, wl_registry *r, uint32_t id, const char *j, uint32_t version) {
             auto *ja = static_cast<Screens *>(d);
             if (!strcmp(j, kde_output_management_v2_interface.name)) {
-                ja->m_management = static_cast<kde_output_management_v2 *>(wl_registry_bind(r, id, &kde_output_management_v2_interface, std::min(version, 2u)));
+                ja->m_management = static_cast<kde_output_management_v2 *>(wl_registry_bind(r, id, &kde_output_management_v2_interface, std::min(version, 13u)));
             } else if (!strcmp(j, kde_output_order_v1_interface.name)) {
                 ja->m_order = static_cast<kde_output_order_v1 *>(wl_registry_bind(r, id, &kde_output_order_v1_interface, 1));
                 kde_output_order_v1_add_listener(ja->m_order, &order, ja);
             } else if (!strcmp(j, kde_output_device_v2_interface.name)) {
-                auto *z = static_cast<kde_output_device_v2 *>(wl_registry_bind(r, id, &kde_output_device_v2_interface, std::min(version, 2u)));
+                auto *z = static_cast<kde_output_device_v2 *>(wl_registry_bind(r, id, &kde_output_device_v2_interface, std::min(version, 13u)));
                 auto &freshOne = ja->m_screens.emplace_back(new ScreenView{.ja = ja, .id = id, .devices = z});
                 kde_output_device_v2_add_listener(z, &devices, freshOne.get());
             }
@@ -107,6 +120,7 @@ struct Screens::Listeners {
     static constexpr kde_output_configuration_v2_listener change = {
         .applied = [](void *d, kde_output_configuration_v2 *k) { done(d, k, false); },
         .failed = [](void *d, kde_output_configuration_v2 *k) { done(d, k, true); },
+        .failure_reason = [](void *, kde_output_configuration_v2 *, const char *) {},
     };
 };
 
@@ -213,9 +227,11 @@ QVariantList Screens::list() const
             const QRect a(first->spot, first->onDesktopArea()), b(ob->spot, ob->onDesktopArea());
             spot = b.right() < a.left() + 1 ? u"toLeft"_s : b.left() > a.right() - 1 ? u"toRight"_s : b.center().y() < a.center().y() ? u"onTop"_s : u"below"_s;
         }
-        s << QVariantMap{{u"id"_s, ob->id}, {u"label"_s, ob->label.isEmpty() ? ob->connector : ob->label}, {u"isOn"_s, ob->isOn}, {u"main"_s, first == ob.get()},
+        s << QVariantMap{{u"id"_s, ob->id}, {u"label"_s, ob->label.isEmpty() ? ob->connector : ob->label}, {u"uuid"_s, ob->uuid}, {u"isOn"_s, ob->isOn}, {u"main"_s, first == ob.get()},
                          {u"breadth"_s, v.width()}, {u"tallness"_s, v.height()}, {u"scaleFactor"_s, ted}, {u"options"_s, options}, {u"resolution"_s, resolution}, {u"frequency"_s, allFrequencies},
-                         {u"hz"_s, QString::number(qRound(frequency / 1000.0))}, {u"spot"_s, spot}};
+                         {u"hz"_s, QString::number(qRound(frequency / 1000.0))}, {u"spot"_s, spot}, {u"turn"_s, ob->turn_angle},
+                         {u"mirrorOf"_s, ob->replicationSource}, {u"canMirror"_s, kde_output_management_v2_get_version(m_management) >= 13 && first && !first->uuid.isEmpty()},
+                         {u"mainUuid"_s, first ? first->uuid : QString()}, {u"mainLabel"_s, first ? (first->label.isEmpty() ? first->connector : first->label) : QString()}};
     }
     return s;
 }
@@ -227,7 +243,7 @@ void Screens::proved(bool confirmButton, const std::function<void(kde_output_con
     if (confirmButton && m_back.empty())
         for (const auto &o : m_screens) {
             const auto r = std::ranges::find(o->modes, o->mode, [](const auto &r) { return r->mode; });
-            m_back.push_back({o->id, o->extent(), r == o->modes.end() ? 0 : (*r)->frequency, o->isOn, o->spot});
+            m_back.push_back({o->id, o->extent(), r == o->modes.end() ? 0 : (*r)->frequency, o->isOn, o->spot, o->turn_angle, o->replicationSource});
         }
     auto *k = kde_output_management_v2_create_configuration(m_management);
     kde_output_configuration_v2_add_listener(k, &Listeners::change, this);
@@ -270,6 +286,28 @@ void Screens::setFrequency(uint id, int mhz)
     auto *r = o ? mode(*o, o->extent(), mhz) : nullptr;
     if (r && r->mode != o->mode)
         proved(true, [&](auto *k) { kde_output_configuration_v2_mode(k, o->devices, r->mode); });
+}
+
+void Screens::setRotation(uint id, int transform)
+{
+    const auto *o = find(id);
+    if (!o || o->turn_angle == transform || transform < 0 || transform > 3)
+        return;
+    const QSize v = o->extent();
+    proved(true, [&](auto *k) {
+        kde_output_configuration_v2_transform(k, o->devices, transform);
+        align(k, o, (transform % 2 ? v.transposed() : v) / o->scaleFactor);
+    });
+}
+
+void Screens::setMirror(uint id, const QString &sourceUuid)
+{
+    const auto *o = find(id);
+    if (!o || !m_management || kde_output_management_v2_get_version(m_management) < 13 || o->replicationSource == sourceUuid)
+        return;
+    proved(true, [&](auto *k) {
+        kde_output_configuration_v2_set_replication_source(k, o->devices, sourceUuid.toUtf8().constData());
+    });
 }
 
 void Screens::setMain(uint id)
@@ -328,6 +366,9 @@ void Screens::undoButton()
                 if (auto *r = mode(*o, p.extent, p.frequency))
                     kde_output_configuration_v2_mode(k, o->devices, r->mode);
                 kde_output_configuration_v2_position(k, o->devices, p.spot.x(), p.spot.y());
+                kde_output_configuration_v2_transform(k, o->devices, p.turn_angle);
+                if (m_management && kde_output_management_v2_get_version(m_management) >= 13)
+                    kde_output_configuration_v2_set_replication_source(k, o->devices, p.replicationSource.toUtf8().constData());
             }
     });
     Q_EMIT changed();

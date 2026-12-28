@@ -34,6 +34,19 @@ SettingsPage {
                     label: qsTr("Refresh rate"); description: qsTr("Higher makes movement smoother."); picked: single.details.hz ?? ""
                     entries: single.details.frequency; onChosenCount: id => Screens.setFrequency(single.details.id, single.details.frequency.find(f => f.id === id).mhz)
                 }
+                SelectionRow {
+                    visible: single.details.isOn; width: page.contentBreadth
+                    label: qsTr("Orientation"); description: qsTr("Rotate the picture for a vertical monitor or projector.")
+                    picked: String(single.details.turn ?? 0)
+                    entries: [{ id: "0", label: qsTr("Landscape") }, { id: "1", label: qsTr("Portrait (90°)") }, { id: "2", label: qsTr("Landscape (flipped)") }, { id: "3", label: qsTr("Portrait (270°)") }]
+                    onChosenCount: id => Screens.setRotation(single.details.id, Number(id))
+                }
+                SwitcherRow {
+                    visible: single.more && !single.details.main && single.details.isOn && single.details.canMirror === true; width: page.contentBreadth
+                    label: qsTr("Mirror main display"); description: qsTr("Shows the same picture as %1.").arg(single.details.mainLabel ?? "")
+                    is_on: (single.details.mirrorOf ?? "") !== ""
+                    onChange: yes => Screens.setMirror(single.details.id, yes ? (single.details.mainUuid ?? "") : "")
+                }
                 SwitcherRow {
                     visible: single.more && single.details.isOn; width: page.contentBreadth; enabled: !single.details.main
                     label: qsTr("Main display"); description: qsTr("New windows and sign-in appear here."); is_on: single.details.main; onChange: yes => { if (yes) Screens.setMain(single.details.id) }

@@ -260,6 +260,38 @@
         <source>This display</source>
         <translation>Tato obrazovka</translation>
     </message>
+    <message>
+        <source>Orientation</source>
+        <translation>Otočení obrazovky</translation>
+    </message>
+    <message>
+        <source>Rotate the picture for a vertical monitor or projector.</source>
+        <translation>Otočí obraz pro svislý monitor nebo projektor.</translation>
+    </message>
+    <message>
+        <source>Landscape</source>
+        <translation>Na šířku</translation>
+    </message>
+    <message>
+        <source>Portrait (90°)</source>
+        <translation>Na výšku (90°)</translation>
+    </message>
+    <message>
+        <source>Landscape (flipped)</source>
+        <translation>Na šířku (vzhůru nohama)</translation>
+    </message>
+    <message>
+        <source>Portrait (270°)</source>
+        <translation>Na výšku (270°)</translation>
+    </message>
+    <message>
+        <source>Mirror main display</source>
+        <translation>Zrcadlit hlavní obrazovku</translation>
+    </message>
+    <message>
+        <source>Shows the same picture as %1.</source>
+        <translation>Ukazuje stejný obraz jako %1.</translation>
+    </message>
 </context>
 <context><name>PanelPage</name>
   <message><source>Panel shape</source><translation>Tvar panelu</translation></message>
@@ -476,6 +508,26 @@
         <source>This network asks for a company or school account. It can&apos;t be set up here yet.</source>
         <translation>Tahle síť chce firemní nebo školní účet. Tady ji zatím nastavit nejde.</translation>
     </message>
+    <message>
+        <source>Sign in with your company or school account (802.1X / eduroam).</source>
+        <translation>Přihlaste se firemním nebo školním účtem (802.1X / eduroam).</translation>
+    </message>
+    <message>
+        <source>Username or school e-mail</source>
+        <translation>Uživatelské jméno nebo školní e-mail</translation>
+    </message>
+    <message>
+        <source>Password</source>
+        <translation>Heslo</translation>
+    </message>
+    <message>
+        <source>Anonymous identity (optional)</source>
+        <translation>Anonymní identita (nepovinné)</translation>
+    </message>
+    <message>
+        <source>Server domain (optional, e.g. radius.school.cz)</source>
+        <translation>Doména serveru (nepovinné, např. radius.skola.cz)</translation>
+    </message>
 </context>
 <context><name>InternetPage</name>
         <message>
@@ -546,6 +598,42 @@
   <message><source>Remove %1?</source><translation>Odebrat %1?</translation></message>
   <message><source>You'll need its file to add it again.</source><translation>Pro opětovné přidání budete potřebovat její soubor.</translation></message>
   <message><source>Remove</source><translation>Odebrat</translation></message>
+    <message>
+        <source>Wi-Fi hotspot</source>
+        <translation>Wi-Fi hotspot</translation>
+    </message>
+    <message>
+        <source>Sharing internet as %1</source>
+        <translation>Sdílí internet jako %1</translation>
+    </message>
+    <message>
+        <source>Share this computer's internet over Wi-Fi.</source>
+        <translation>Nasdílí internet z tohoto počítače přes Wi-Fi.</translation>
+    </message>
+    <message>
+        <source>Start…</source>
+        <translation>Spustit…</translation>
+    </message>
+    <message>
+        <source>Stop</source>
+        <translation>Zastavit</translation>
+    </message>
+    <message>
+        <source>Other devices can connect to this computer using the name and password below.</source>
+        <translation>Ostatní zařízení se připojí k tomuto počítači pomocí jména a hesla níže.</translation>
+    </message>
+    <message>
+        <source>Start hotspot</source>
+        <translation>Spustit hotspot</translation>
+    </message>
+    <message>
+        <source>Hotspot name</source>
+        <translation>Název hotspotu</translation>
+    </message>
+    <message>
+        <source>Password, at least 8 characters</source>
+        <translation>Heslo, alespoň 8 znaků</translation>
+    </message>
 </context>
 <context><name>PortsPage</name>
   <message><source>Who can get in</source><translation>Kdo se může připojit</translation></message>
@@ -1323,6 +1411,34 @@
         <source>session restore startup</source>
         <translation>obnovení relace spuštění okna</translation>
     </message>
+    <message>
+        <source>rotate portrait landscape vertical monitor</source>
+        <translation>otočení na výšku na šířku svislý monitor</translation>
+    </message>
+    <message>
+        <source>duplicate clone projector mirror</source>
+        <translation>zrcadlit duplikovat projektor stejný obraz</translation>
+    </message>
+    <message>
+        <source>hotspot tethering share internet access point</source>
+        <translation>hotspot sdílení internetu přístupový bod</translation>
+    </message>
+    <message>
+        <source>lid external monitor dock clamshell</source>
+        <translation>víko externí monitor dokovací stanice</translation>
+    </message>
+    <message>
+        <source>battery threshold health 80 limit</source>
+        <translation>limit nabíjení baterie ochrana 80</translation>
+    </message>
+    <message>
+        <source>mono sound hearing one ear</source>
+        <translation>mono zvuk sluch jedno ucho</translation>
+    </message>
+    <message>
+        <source>left right balance audio hearing</source>
+        <translation>vyvážení levý pravý zvuk sluch</translation>
+    </message>
 </context>
 <context><name>AfterStartup</name>
   <message><source>The change couldn't be saved to the disk.</source><translation>Změnu se nepodařilo uložit na disk.</translation></message>
@@ -1354,6 +1470,10 @@
   <message><source>Couldn't connect to %1.</source><translation>K síti %1 se nepodařilo připojit.</translation></message>
   <message><source>Couldn't disconnect.</source><translation>Nepodařilo se odpojit.</translation></message>
   <message><source>The network couldn't be forgotten.</source><translation>Síť se nepodařilo zapomenout.</translation></message>
+    <message>
+        <source>Hotspot couldn't be started.</source>
+        <translation>Hotspot se nepodařilo spustit.</translation>
+    </message>
 </context>
 <context><name>Protection</name>
   <message><source>File sharing</source><translation>Sdílení souborů</translation></message>
@@ -1740,6 +1860,38 @@
   <message><source>A key works only when you hold it for a moment. Helps with shaky hands.</source><translation>Klávesa zabere, až když ji chvíli podržíte. Pomáhá při třesu rukou.</translation></message>
   <message><source>Ignore repeated presses</source><translation>Nevšímat si opakovaných stisků</translation></message>
   <message><source>Pressing the same key twice in a row by accident counts once.</source><translation>Když omylem stisknete klávesu dvakrát rychle po sobě, počítá se jednou.</translation></message>
+    <message>
+        <source>Hearing</source>
+        <translation>Sluch</translation>
+    </message>
+    <message>
+        <source>Mono audio</source>
+        <translation>Mono zvuk</translation>
+    </message>
+    <message>
+        <source>Combines left and right sound into both ears.</source>
+        <translation>Spojí levý a pravý kanál do obou uší stejně.</translation>
+    </message>
+    <message>
+        <source>Sound balance</source>
+        <translation>Vyvážení zvuku</translation>
+    </message>
+    <message>
+        <source>Shifts sound toward the left or right speaker.</source>
+        <translation>Posune zvuk víc do levého nebo pravého reproduktoru.</translation>
+    </message>
+    <message>
+        <source>Center</source>
+        <translation>Uprostřed</translation>
+    </message>
+    <message>
+        <source>Left %1 %</source>
+        <translation>Vlevo %1 %</translation>
+    </message>
+    <message>
+        <source>Right %1 %</source>
+        <translation>Vpravo %1 %</translation>
+    </message>
 </context>
 <context><name>PrintersPage</name>
   <message><source>Ready</source><translation>Připravená</translation></message>
@@ -1896,6 +2048,34 @@
     <message>
         <source>Lock the screen when not in use</source>
         <translation>Zamknout obrazovku při nečinnosti</translation>
+    </message>
+    <message>
+        <source>Battery charge limit</source>
+        <translation>Limit nabíjení baterie</translation>
+    </message>
+    <message>
+        <source>Stops charging early to help the battery last longer.</source>
+        <translation>Zastaví nabíjení dřív, aby baterie déle vydržela.</translation>
+    </message>
+    <message>
+        <source>100 % (full)</source>
+        <translation>100 % (naplno)</translation>
+    </message>
+    <message>
+        <source>80 % (recommended)</source>
+        <translation>80 % (doporučeno)</translation>
+    </message>
+    <message>
+        <source>60 % (always plugged in)</source>
+        <translation>60 % (stále v zásuvce)</translation>
+    </message>
+    <message>
+        <source>Keep awake with an external monitor</source>
+        <translation>Neuspávat s připojeným monitorem</translation>
+    </message>
+    <message>
+        <source>Closing the lid does nothing while another screen is plugged in.</source>
+        <translation>Zavření víka nic neudělá, dokud je připojený jiný monitor.</translation>
     </message>
 </context>
 <context><name>Power</name>

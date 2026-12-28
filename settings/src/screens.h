@@ -35,6 +35,8 @@ public:
     bool waiting() const { return !m_back.empty(); }
     Q_INVOKABLE void setResolution(uint id, const QString &widthXHeight);
     Q_INVOKABLE void setFrequency(uint id, int mhz);
+    Q_INVOKABLE void setRotation(uint id, int transform);
+    Q_INVOKABLE void setMirror(uint id, const QString &sourceUuid);
     Q_INVOKABLE void setMain(uint id);
     Q_INVOKABLE void setSpot(uint id, const QString &kde);
     Q_INVOKABLE void turn_on(uint id, bool yes);
@@ -49,17 +51,20 @@ private:
         Screens *ja;
         uint32_t id;
         kde_output_device_v2 *devices;
-        QString label, connector;
+        QString label, connector, uuid, replicationSource;
         double scaleFactor = 1;
         bool isOn = true;
         QPoint spot;
         int turn_angle = 0;
+        uint32_t capabilities = 0, vrrPolicy = 0;
+        bool hdr = false;
+        QString iccProfilePath;
         kde_output_device_mode_v2 *mode = nullptr;
         std::vector<std::unique_ptr<ModeKind>> modes;
         QSize extent() const;
         QSize onDesktopArea() const;
     };
-    struct Original { uint32_t id; QSize extent; int frequency; bool isOn; QPoint spot; };
+    struct Original { uint32_t id; QSize extent; int frequency; bool isOn; QPoint spot; int turn_angle; QString replicationSource; };
     struct Listeners;
     ScreenView *find(uint32_t id) const;
     ScreenView *main() const;
