@@ -2,13 +2,16 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 import QtQuick
 import Design
+import Design.Core
 import SettingsApp.Core
 
 SettingsPage {
     id: page
     canRestoreLook: false
     parts: ({ more: qsTr("More options") })
-    whereToSearch: ({ [qsTr("Repeat a held key")]: "more", [qsTr("Num Lock after starting")]: "more", [qsTr("Caps Lock key")]: "more", [qsTr("Key for special characters")]: "more" })
+    whereToSearch: ({ [qsTr("Repeat a held key")]: "more", [qsTr("Num Lock after starting")]: "more", [qsTr("Caps Lock key")]: "more", [qsTr("Key for special characters")]: "more",
+                      [qsTr("Time format")]: "more", [qsTr("Numbers format")]: "more", [qsTr("Currency format")]: "more", [qsTr("Units of measurement")]: "more", [qsTr("Paper size")]: "more" })
+    readonly property int moreChanges: Keyboard.typingChanges + Language.separateFormatChanges
     readonly property var typing: Keyboard.typing
     readonly property var languageOffer: Language.languages.map(j => ({ id: j.id, label: j.label, description: j.finished ? j.description : qsTr("will be downloaded") }))
     readonly property var hotkeys: [
@@ -30,6 +33,18 @@ SettingsPage {
                 label: qsTr("Dates, numbers and currency"); description: Language.demo
                 enabled: !Language.working && entries.length > 0
                 entries: page.languageOffer; picked: Language.formats; valueTitle: Language.label(Language.formats); onChosenCount: id => Language.setFormats(id)
+            }
+            SelectionRow {
+                label: qsTr("Clock format"); description: qsTr("Applies to the panel, side panel and desktop clock.")
+                entries: [{ id: "24", label: qsTr("24-hour (14:30)") }, { id: "12", label: qsTr("12-hour (2:30 PM)") }]
+                picked: Settings.clock12h ? "12" : "24"
+                onChosenCount: id => Settings.apply("clock12h", id === "12")
+            }
+            SelectionRow {
+                label: qsTr("First day of week"); description: qsTr("Applies to the calendar in the side panel and the Calendar app.")
+                entries: [{ id: "0", label: qsTr("Automatic (by region)") }, { id: "1", label: qsTr("Monday") }, { id: "7", label: qsTr("Sunday") }]
+                picked: String(Settings.firstDayOfWeek)
+                onChosenCount: id => Settings.apply("firstDayOfWeek", Number(id))
             }
             CardRow {
                 label: qsTr("Sign-in screen"); description: !Language.systemRunning ? qsTr("The system service for languages isn't available.") : Language.systemLanguage === Language.language ? qsTr("Uses the same language.") : qsTr("Uses %1.").arg(Language.label(Language.systemLanguage))
@@ -73,8 +88,8 @@ SettingsPage {
         }
         Group {
             CardRow {
-                label: qsTr("More options"); description: qsTr("Held keys, Caps Lock and special characters"); further: true
-                value: Keyboard.typingChanges ? qsTr("Changed: %1").arg(Keyboard.typingChanges) : qsTr("Default")
+                label: qsTr("More options"); description: qsTr("Held keys, Caps Lock, special characters and separate formats"); further: true
+                value: page.moreChanges ? qsTr("Changed: %1").arg(page.moreChanges) : qsTr("Default")
                 onTapped: page.cast = "more"
             }
         }
@@ -121,9 +136,17 @@ SettingsPage {
                 label: qsTr("Each window keeps its layout"); is_on: page.typing.perWindow; onChange: yes => Keyboard.setTyping("perWindow", yes)
             }
         }
+        Group {
+            label: qsTr("Separate formats")
+            SelectionRow { label: qsTr("Time format"); enabled: !Language.working && entries.length > 0; entries: page.languageOffer; picked: Language.separateFormats.LC_TIME ?? Language.formats; valueTitle: Language.label(picked); onChosenCount: id => Language.setFormatKey("LC_TIME", id) }
+            SelectionRow { label: qsTr("Numbers format"); enabled: !Language.working && entries.length > 0; entries: page.languageOffer; picked: Language.separateFormats.LC_NUMERIC ?? Language.formats; valueTitle: Language.label(picked); onChosenCount: id => Language.setFormatKey("LC_NUMERIC", id) }
+            SelectionRow { label: qsTr("Currency format"); enabled: !Language.working && entries.length > 0; entries: page.languageOffer; picked: Language.separateFormats.LC_MONETARY ?? Language.formats; valueTitle: Language.label(picked); onChosenCount: id => Language.setFormatKey("LC_MONETARY", id) }
+            SelectionRow { label: qsTr("Units of measurement"); enabled: !Language.working && entries.length > 0; entries: page.languageOffer; picked: Language.separateFormats.LC_MEASUREMENT ?? Language.formats; valueTitle: Language.label(picked); onChosenCount: id => Language.setFormatKey("LC_MEASUREMENT", id) }
+            SelectionRow { label: qsTr("Paper size"); enabled: !Language.working && entries.length > 0; entries: page.languageOffer; picked: Language.separateFormats.LC_PAPER ?? Language.formats; valueTitle: Language.label(picked); onChosenCount: id => Language.setFormatKey("LC_PAPER", id) }
+        }
         Item {
-            visible: Keyboard.typingChanges > 0; width: parent.width; height: restoreButton.height + Tokens.space3
-            TextButton { id: restoreButton; anchors.bottom: parent.bottom; character: "back"; text: qsTr("Restore defaults"); onTapped: Keyboard.restoreTyping() }
+            visible: page.moreChanges > 0; width: parent.width; height: restoreButton.height + Tokens.space3
+            TextButton { id: restoreButton; anchors.bottom: parent.bottom; character: "back"; text: qsTr("Restore defaults"); onTapped: { Keyboard.restoreTyping(); Language.resetSeparateFormats() } }
         }
         KdeLinks {
             links: [
