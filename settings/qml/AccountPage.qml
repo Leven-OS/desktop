@@ -44,9 +44,18 @@ SettingsPage {
             CardRow { label: qsTr("Password"); description: qsTr("For signing in, unlocking the screen and allowing changes."); TextButton { enabled: !Accounts.working; text: qsTr("Change…"); hintLabel: qsTr("Change the password"); onTapped: secret.reveal(page.ja) } }
             SwitcherRow {
                 width: page.contentBreadth; enabled: Accounts.canBeAutomatic && !Accounts.working; opacity: Accounts.canBeAutomatic ? 1 : 0.45
-                label: qsTr("Sign in without a password"); description: Accounts.canBeAutomatic ? qsTr("The computer starts straight to your desktop. Anyone who turns it on gets to your files.") : qsTr("The sign-in screen of this system has to be set in Advanced system settings.")
+                label: qsTr("Sign in without a password"); description: Accounts.canBeAutomatic ? qsTr("The computer starts straight to your desktop. Anyone who turns it on gets to your files.") : qsTr("This sign-in screen can't be set to skip the password.")
                 is_on: !!page.ja.automatic; onChange: yes => { if (yes) withoutPassword.open_up(); else Accounts.setAutomatic(page.ja.path, false) }
             }
+            CardRow {
+                visible: Fingerprint.hasReader
+                label: qsTr("Fingerprint sign-in")
+                description: Fingerprint.enrolling ? Fingerprint.status : Fingerprint.enrolled.length ? qsTr("Saved fingerprints: %1").arg(Fingerprint.enrolled.length) : qsTr("Sign in and unlock with your finger.")
+                TextButton { visible: !Fingerprint.enrolling; text: qsTr("Add fingerprint…"); onTapped: Fingerprint.enroll() }
+                TextButton { visible: Fingerprint.enrolling; text: qsTr("Cancel"); onTapped: Fingerprint.cancelEnroll() }
+                IconButton { visible: !Fingerprint.enrolling && Fingerprint.enrolled.length > 0; character: "trash"; hintLabel: qsTr("Remove saved fingerprints"); onTapped: Fingerprint.clearAll() }
+            }
+            Notice { text: Fingerprint.error; onClosed: Fingerprint.closeError() }
         }
         Group {
             label: qsTr("Other people")

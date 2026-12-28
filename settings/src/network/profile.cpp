@@ -8,7 +8,7 @@
 using namespace Qt::StringLiterals;
 using namespace std::chrono_literals;
 
-static const QString General = u"connection"_s, Ip4 = u"ipv4"_s;
+static const QString General = u"connection"_s, Ip4 = u"ipv4"_s, Security = u"802-11-wireless-security"_s;
 // Seconds to confirm that the internet works with the new address
 static constexpr int ConfirmTime = 20;
 
@@ -61,6 +61,7 @@ void Profile::setPath(const QString &path)
         undo();
     m_path = path;
     setError({});
+    hidePassword();
     build();
 }
 
@@ -102,6 +103,7 @@ void Profile::build()
         {u"currentDns"_s, dns.join(u", "_s)},
         {u"currentAddress6"_s, first(ip6, InterfaceIp6)[u"address"_s].toString()},
         {u"mac"_s, s.value(devices, Sit::Devices, u"HwAddress"_s).toString()},
+        {u"hasPassword"_s, QStringList{u"wpa-psk"_s, u"sae"_s}.contains(p[Security][u"key-mgmt"_s].toString())},
     };
     Q_EMIT changed();
 }
@@ -205,6 +207,26 @@ void Profile::undo()
         m_original.clear();
         turnOnAgain(false);
     });
+}
+
+void Profile::showPassword()
+{
+    const QString path = m_path;
+    Bus::call(this, {Sit::Service, path, Sit::SavedLook}, u"GetSecrets"_s, {Security}, [this, path](const QDBusMessage &o) {
+        if (path != m_path)
+            return;
+        const auto secrets = Bus::failed(o) ? Partitions() : qdbus_cast<Partitions>(o.arguments().value(0));
+        m_password = secrets[Security][u"psk"_s].toString();
+        if (m_password.isEmpty())
+            return setError(tr("The password couldn't be read."));
+        Q_EMIT passwordChanged();
+    });
+}
+
+void Profile::hidePassword()
+{
+    m_password.clear();
+    Q_EMIT passwordChanged();
 }
 
 void Profile::modify(const Partitions &newer, const QString &error)

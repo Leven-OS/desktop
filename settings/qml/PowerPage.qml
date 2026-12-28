@@ -41,6 +41,14 @@ SettingsPage {
             label: qsTr("Battery"); description: Power.batteryStatus; value: qsTr("%1 %").arg(Power.battery)
         }
         SelectionRow {
+            visible: Power.hasChargeLimit
+            width: page.contentBreadth
+            label: qsTr("Battery charge limit"); description: qsTr("Stops charging early to help the battery last longer.")
+            picked: String(Power.chargeLimit)
+            entries: [{ id: "100", label: qsTr("100 % (full)") }, { id: "80", label: qsTr("80 % (recommended)") }, { id: "60", label: qsTr("60 % (always plugged in)") }]
+            onChosenCount: id => Power.setChargeLimit(Number(id))
+        }
+        SelectionRow {
             visible: Power.performanceLevels.length > 1
             width: page.contentBreadth
             readonly property var titles: ({ "power-saver": qsTr("Save energy"), "balanced": qsTr("Balanced"), "performance": qsTr("Full power") })
@@ -60,11 +68,40 @@ SettingsPage {
         label: qsTr("On battery")
         Duration { option: "Battery/screen"; label: qsTr("Turn off the display") }
         Duration { visible: Power.canSuspend; option: "Battery/suspend"; label: qsTr("Put the computer to sleep"); minutes: [5, 10, 15, 30, 60, 120] }
+        SliderRow {
+            visible: Power.hasKeyboardBacklight; width: page.contentBreadth
+            label: qsTr("Keyboard backlight")
+            sliderBar { withoutDefault: true; step: 10; value: Power.keyboardBacklight }
+            valueText: qsTr("%1 %").arg(Power.keyboardBacklight)
+            onChange: h => Power.setKeyboardBacklight(h)
+        }
+    }
+    Group {
+        label: qsTr("Security")
+        Duration { option: "lock"; label: qsTr("Lock the screen when not in use") }
+        SwitcherRow {
+            width: page.contentBreadth
+            label: qsTr("Lock after waking from sleep")
+            is_on: (Power.options.lockOnResume ?? 1) !== 0
+            onChange: yes => Power.apply("lockOnResume", yes ? 1 : 0)
+        }
+        SwitcherRow {
+            visible: Power.is_running; width: page.contentBreadth
+            label: qsTr("Dim display before turning off")
+            is_on: (Power.options.dimIdle ?? 1) !== 0
+            onChange: yes => Power.apply("dimIdle", yes ? 1 : 0)
+        }
     }
     Group {
         visible: Power.is_running
         label: qsTr("Button and lid")
         Activity { option: "button"; label: qsTr("Power button"); activities: [[Power.Ask, qsTr("Ask what to do")], [Power.Suspend, qsTr("Sleep")], [Power.TurnOff, qsTr("Shut down")], [Power.Nothing, qsTr("Do nothing")]] }
         Activity { visible: Power.hasLid; option: "lid"; label: qsTr("Closing the lid"); activities: [[Power.Suspend, qsTr("Sleep")], [Power.Lock, qsTr("Lock")], [Power.Dim, qsTr("Turn off the display")], [Power.Nothing, qsTr("Do nothing")]] }
+        SwitcherRow {
+            visible: Power.hasLid; width: page.contentBreadth
+            label: qsTr("Keep awake with an external monitor"); description: qsTr("Closing the lid does nothing while another screen is plugged in.")
+            is_on: (Power.options.lidExternal ?? 1) !== 0
+            onChange: yes => Power.apply("lidExternal", yes ? 1 : 0)
+        }
     }
 }

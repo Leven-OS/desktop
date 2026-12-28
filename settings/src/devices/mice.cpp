@@ -1,6 +1,9 @@
 // SPDX-FileCopyrightText: 2026 Leven OS contributors
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "mice.h"
+#include <KConfigGroup>
+#include <KSharedConfig>
+#include <QDBusPendingCall>
 #include <memory>
 
 using namespace Qt::StringLiterals;
@@ -13,7 +16,50 @@ Mice::Mice(QObject *parent) : QObject(parent)
     auto s = QDBusConnection::sessionBus();
     s.connect(KWin, Root, Administrator, u"deviceAdded"_s, this, SLOT(load()));
     s.connect(KWin, Root, Administrator, u"deviceRemoved"_s, this, SLOT(load()));
+    m_middleClickPaste = KSharedConfig::openConfig(u"kwinrc"_s, KConfig::NoGlobals)->group(u"Wayland"_s).readEntry("EnablePrimarySelection", true);
+    const auto kde = KSharedConfig::openConfig(u"kdeglobals"_s, KConfig::NoGlobals)->group(u"KDE"_s);
+    m_doubleClickInterval = kde.readEntry("DoubleClickInterval", 400);
+    m_singleClick = kde.readEntry("SingleClick", false);
     load();
+}
+
+void Mice::setDoubleClickInterval(int ms)
+{
+    const int v = qBound(100, ms, 1200);
+    if (m_doubleClickInterval == v)
+        return;
+    auto cfg = KSharedConfig::openConfig(u"kdeglobals"_s, KConfig::NoGlobals);
+    cfg->group(u"KDE"_s).writeEntry("DoubleClickInterval", v);
+    cfg->sync();
+    m_doubleClickInterval = v;
+    Q_EMIT changed();
+}
+
+void Mice::setSingleClick(bool yes)
+{
+    if (m_singleClick == yes)
+        return;
+    auto cfg = KSharedConfig::openConfig(u"kdeglobals"_s, KConfig::NoGlobals);
+    cfg->group(u"KDE"_s).writeEntry("SingleClick", yes);
+    cfg->sync();
+    m_singleClick = yes;
+    Q_EMIT changed();
+}
+
+void Mice::setMiddleClickPaste(bool yes)
+{
+    if (m_middleClickPaste == yes)
+        return;
+    auto cfg = KSharedConfig::openConfig(u"kwinrc"_s, KConfig::NoGlobals);
+    cfg->group(u"Wayland"_s).writeEntry("EnablePrimarySelection", yes);
+    if (!cfg->sync()) {
+        m_error = tr("The change couldn't be saved. The disk may be full.");
+        Q_EMIT changed();
+        return;
+    }
+    m_middleClickPaste = yes;
+    Q_EMIT changed();
+    QDBusConnection::sessionBus().asyncCall(QDBusMessage::createMethodCall(KWin, u"/KWin"_s, KWin, u"reconfigure"_s));
 }
 
 void Mice::load()
@@ -30,15 +76,25 @@ void Mice::load()
             return;
         }
         auto newer = std::make_shared<QMap<QString, QVariantMap>>();
+        auto tablet = std::make_shared<bool>(false);
+        auto touchscreen = std::make_shared<bool>(false);
         auto remaining = std::make_shared<qsizetype>(names.size());
         for (const QString &j : names)
-            Bus::call(this, {KWin, Root + u'/' + j, Properties}, u"GetAll"_s, {Devices}, [this, roundNumber, newer, remaining, j](const QDBusMessage &o) {
-                if (!Bus::failed(o))
-                    if (const auto v = qdbus_cast<QVariantMap>(o.arguments().value(0)); v[u"pointer"_s].toBool())
+            Bus::call(this, {KWin, Root + u'/' + j, Properties}, u"GetAll"_s, {Devices}, [this, roundNumber, newer, tablet, touchscreen, remaining, j](const QDBusMessage &o) {
+                if (!Bus::failed(o)) {
+                    const auto v = qdbus_cast<QVariantMap>(o.arguments().value(0));
+                    if (v[u"pointer"_s].toBool())
                         newer->insert(j, v);
+                    if (v[u"tabletTool"_s].toBool() || v[u"tabletPad"_s].toBool())
+                        *tablet = true;
+                    if (v[u"touch"_s].toBool())
+                        *touchscreen = true;
+                }
                 if (--*remaining || roundNumber != m_roundNumber)
                     return;
                 m_devices = *newer;
+                m_hasTablet = *tablet;
+                m_hasTouchscreen = *touchscreen;
                 m_loaded = true;
                 Q_EMIT changed();
             }, QDBusConnection::sessionBus());

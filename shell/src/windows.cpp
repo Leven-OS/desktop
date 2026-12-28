@@ -117,13 +117,14 @@ void Windows::setSnapping(bool yes)
     refreshKwin();
 }
 
-void Windows::setNight(bool yes)
+void Windows::setNight(bool yes, int temperature)
 {
     KConfigGroup group = KSharedConfig::openConfig(u"kwinrc"_s)->group(u"NightColor"_s);
-    if (group.readEntry("Active", false) == yes)
+    if (group.readEntry("Active", false) == yes && group.readEntry("NightTemperature", 4000) == temperature)
         return;
     // A manual switch applies immediately and permanently, not only at night
     group.writeEntry("Mode", "Constant");
+    group.writeEntry("NightTemperature", qBound(1700, temperature, 6500));
     group.writeEntry("Active", yes, KConfig::Notify);
     group.sync();
     refreshKwin();

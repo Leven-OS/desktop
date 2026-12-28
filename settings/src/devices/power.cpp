@@ -5,6 +5,8 @@
 #include <KSharedConfig>
 #include <QDBusConnectionInterface>
 #include <QDBusServiceWatcher>
+#include <QDir>
+#include <QFile>
 
 using namespace Qt::StringLiterals;
 
@@ -15,6 +17,7 @@ static const Bus::Goal PowerDevil{u"org.kde.Solid.PowerManagement"_s, u"/org/kde
     Login1{u"org.freedesktop.login1"_s, u"/org/freedesktop/login1"_s, u"org.freedesktop.login1.Manager"_s};
 static const QString Properties = u"org.freedesktop.DBus.Properties"_s;
 
+static KSharedConfig::Ptr locker() { return KSharedConfig::openConfig(u"kscreenlockerrc"_s, KConfig::NoGlobals); }
 static KSharedConfig::Ptr file() { return KSharedConfig::openConfig(u"powerdevilrc"_s, KConfig::NoGlobals); }
 static KConfigGroup group(const QString &profile, const QString &cast) { return file()->group(profile).group(cast); }
 
@@ -34,6 +37,79 @@ Power::Power(QObject *parent) : QObject(parent)
         Q_EMIT changed();
     });
     loadOptions();
+    loadChargeLimit();
+    loadKeyboardBacklight();
+}
+
+void Power::loadKeyboardBacklight()
+{
+    static const Bus::Goal Kbd{PowerDevil.service, u"/org/kde/Solid/PowerManagement/Actions/KeyboardBrightnessControl"_s, u"org.kde.Solid.PowerManagement.Actions.KeyboardBrightnessControl"_s};
+    Bus::call(this, Kbd, u"keyboardBrightnessMax"_s, {}, [this](const QDBusMessage &o) {
+        if (Bus::failed(o) || o.arguments().value(0).toInt() <= 0)
+            return;
+        m_keyboardBacklightMax = o.arguments().value(0).toInt();
+        m_hasKeyboardBacklight = true;
+        Bus::call(this, Kbd, u"keyboardBrightness"_s, {}, [this](const QDBusMessage &o2) {
+            if (!Bus::failed(o2) && m_keyboardBacklightMax > 0)
+                m_keyboardBacklight = qRound(o2.arguments().value(0).toInt() * 100.0 / m_keyboardBacklightMax);
+            Q_EMIT changed();
+        }, QDBusConnection::sessionBus());
+    }, QDBusConnection::sessionBus());
+}
+
+void Power::setKeyboardBacklight(int percent)
+{
+    if (!m_hasKeyboardBacklight || m_keyboardBacklightMax <= 0)
+        return;
+    m_keyboardBacklight = qBound(0, percent, 100);
+    const int raw = qRound(m_keyboardBacklight * m_keyboardBacklightMax / 100.0);
+    Q_EMIT changed();
+    Bus::call(this, {PowerDevil.service, u"/org/kde/Solid/PowerManagement/Actions/KeyboardBrightnessControl"_s, u"org.kde.Solid.PowerManagement.Actions.KeyboardBrightnessControl"_s},
+              u"setKeyboardBrightness"_s, {raw}, {}, QDBusConnection::sessionBus());
+}
+
+void Power::loadChargeLimit()
+{
+    m_hasChargeLimit = false;
+    m_chargeLimitPath.clear();
+    const QDir ps(u"/sys/class/power_supply"_s);
+    for (const QString &entry : ps.entryList(QDir::Dirs | QDir::NoDotAndDotDot)) {
+        const QString p = ps.filePath(entry + u"/charge_control_end_threshold"_s);
+        QFile f(p);
+        if (f.exists() && f.open(QIODevice::ReadOnly)) {
+            bool ok = false;
+            const int v = QString::fromLatin1(f.readAll()).trimmed().toInt(&ok);
+            if (ok && v >= 50 && v <= 100) {
+                m_hasChargeLimit = true;
+                m_chargeLimitPath = p;
+                m_chargeLimit = v;
+                break;
+            }
+        }
+    }
+    Q_EMIT changed();
+}
+
+void Power::setChargeLimit(int percent)
+{
+    if (!m_hasChargeLimit)
+        return;
+    const int p = qBound(60, percent, 100);
+    // Ask PowerDevil charge threshold helper when available, fallback to direct sysfs write
+    QFile f(m_chargeLimitPath);
+    if (f.open(QIODevice::WriteOnly | QIODevice::Truncate)) {
+        f.write(QByteArray::number(p) + '\n');
+        f.close();
+        m_chargeLimit = p;
+        Q_EMIT changed();
+        return;
+    }
+    auto cfg = file();
+    cfg->group(u"BatteryManagement"_s).writeEntry("BatteryStopThreshold", p);
+    cfg->sync();
+    m_chargeLimit = p;
+    Q_EMIT changed();
+    Bus::call(this, PowerDevil, u"refreshStatus"_s, {}, {}, QDBusConnection::sessionBus());
 }
 
 void Power::loadBattery()
@@ -64,11 +140,47 @@ void Power::loadOptions()
     }
     const auto u = group(u"AC"_s, u"SuspendAndShutdown"_s);
     m_options[u"lid"_s] = u.readEntry("LidAction", int(Suspend));
+    m_options[u"lidExternal"_s] = u.readEntry("InhibitLidActionWhenExternalMonitorPresent", true) ? 1 : 0;
     m_options[u"button"_s] = u.readEntry("PowerButtonAction", int(Ask));
+    // Screen locker defaults: on, after 5 minutes
+    locker()->reparseConfiguration();
+    const auto l = locker()->group(u"Daemon"_s);
+    m_options[u"lock"_s] = l.readEntry("Autolock", true) ? qRound(l.readEntry("Timeout", 5.0) * 60) : 0;
+    m_options[u"lockOnResume"_s] = l.readEntry("LockOnResume", true) ? 1 : 0;
+    m_options[u"lockGrace"_s] = l.readEntry("LockGrace", 5);
+    m_options[u"dimIdle"_s] = group(u"AC"_s, u"Display"_s).readEntry("DimDisplayWhenIdle", true) ? 1 : 0;
 }
 
 void Power::apply(const QString &option, int value)
 {
+    if (option == u"lock"_s || option == u"lockOnResume"_s || option == u"lockGrace"_s) {
+        auto l = locker()->group(u"Daemon"_s);
+        if (option == u"lock"_s) {
+            l.writeEntry("Autolock", value > 0);
+            if (value > 0)
+                l.writeEntry("Timeout", value / 60);
+        } else if (option == u"lockOnResume"_s) {
+            l.writeEntry("LockOnResume", value != 0);
+        } else {
+            l.writeEntry("LockGrace", qBound(0, value, 300));
+        }
+        if (!locker()->sync())
+            m_error = tr("The change couldn't be saved. The disk may be full.");
+        loadOptions();
+        Q_EMIT changed();
+        Bus::call(this, {u"org.freedesktop.ScreenSaver"_s, u"/ScreenSaver"_s, u"org.kde.screensaver"_s}, u"configure"_s, {}, {}, QDBusConnection::sessionBus());
+        return;
+    }
+    if (option == u"dimIdle"_s) {
+        for (const auto &p : {u"AC"_s, u"Battery"_s, u"LowBattery"_s})
+            group(p, u"Display"_s).writeEntry("DimDisplayWhenIdle", value != 0);
+        if (!file()->sync())
+            m_error = tr("The change couldn't be saved. The disk may be full.");
+        loadOptions();
+        Q_EMIT changed();
+        Bus::call(this, PowerDevil, u"refreshStatus"_s, {}, {}, QDBusConnection::sessionBus());
+        return;
+    }
     const QString profile = option.section(u'/', 0, 0), co = option.section(u'/', 1);
     if (co == u"screen"_s) {
         auto d = group(profile, u"Display"_s);
@@ -80,6 +192,9 @@ void Power::apply(const QString &option, int value)
         u.writeEntry("AutoSuspendAction", int(value > 0 ? Suspend : Nothing));
         if (value > 0)
             u.writeEntry("AutoSuspendIdleTimeoutSec", value);
+    } else if (option == u"lidExternal"_s) {
+        for (const auto &p : {u"AC"_s, u"Battery"_s, u"LowBattery"_s})
+            group(p, u"SuspendAndShutdown"_s).writeEntry("InhibitLidActionWhenExternalMonitorPresent", value != 0);
     } else {
         // Lid and power button behave the same on AC and battery
         for (const auto &p : {u"AC"_s, u"Battery"_s, u"LowBattery"_s})

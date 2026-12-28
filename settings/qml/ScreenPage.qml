@@ -34,6 +34,38 @@ SettingsPage {
                     label: qsTr("Refresh rate"); description: qsTr("Higher makes movement smoother."); picked: single.details.hz ?? ""
                     entries: single.details.frequency; onChosenCount: id => Screens.setFrequency(single.details.id, single.details.frequency.find(f => f.id === id).mhz)
                 }
+                SelectionRow {
+                    visible: single.details.isOn; width: page.contentBreadth
+                    label: qsTr("Orientation"); description: qsTr("Rotate the picture for a vertical monitor or projector.")
+                    picked: String(single.details.turn ?? 0)
+                    entries: [{ id: "0", label: qsTr("Landscape") }, { id: "1", label: qsTr("Portrait (90°)") }, { id: "2", label: qsTr("Landscape (flipped)") }, { id: "3", label: qsTr("Portrait (270°)") }]
+                    onChosenCount: id => Screens.setRotation(single.details.id, Number(id))
+                }
+                SwitcherRow {
+                    visible: single.more && !single.details.main && single.details.isOn && single.details.canMirror === true; width: page.contentBreadth
+                    label: qsTr("Mirror main display"); description: qsTr("Shows the same picture as %1.").arg(single.details.mainLabel ?? "")
+                    is_on: (single.details.mirrorOf ?? "") !== ""
+                    onChange: yes => Screens.setMirror(single.details.id, yes ? (single.details.mainUuid ?? "") : "")
+                }
+                SelectionRow {
+                    visible: single.details.isOn && single.details.supportsVrr === true; width: page.contentBreadth
+                    label: qsTr("Adaptive sync (VRR)"); description: qsTr("Matches the refresh rate to games to reduce tearing.")
+                    picked: String(single.details.vrrPolicy ?? 1)
+                    entries: [{ id: "0", label: qsTr("Never") }, { id: "2", label: qsTr("Automatic") }, { id: "1", label: qsTr("Always") }]
+                    onChosenCount: id => Screens.setVrrPolicy(single.details.id, Number(id))
+                }
+                SwitcherRow {
+                    visible: single.details.isOn && single.details.supportsHdr === true; width: page.contentBreadth
+                    label: qsTr("HDR"); description: qsTr("Wider brightness and color range on supported displays.")
+                    is_on: !!single.details.hdr
+                    onChange: yes => Screens.setHdr(single.details.id, yes)
+                }
+                FieldRow {
+                    visible: single.details.isOn && single.details.supportsIcc === true; width: page.contentBreadth
+                    label: qsTr("Color profile (ICC)"); description: qsTr("Path to an .icc color profile file, empty for default.")
+                    text: single.details.iccProfile ?? ""
+                    onConfirmed: t => Screens.setIccProfile(single.details.id, t.trim())
+                }
                 SwitcherRow {
                     visible: single.more && single.details.isOn; width: page.contentBreadth; enabled: !single.details.main
                     label: qsTr("Main display"); description: qsTr("New windows and sign-in appear here."); is_on: single.details.main; onChange: yes => { if (yes) Screens.setMain(single.details.id) }
@@ -54,6 +86,23 @@ SettingsPage {
         }
     }
     Group {
+        visible: Backlight.displays.length > 0
+        label: qsTr("Brightness")
+        Repeater {
+            model: Backlight.displays.length
+            delegate: SliderRow {
+                id: light
+                required property int index
+                readonly property var display: Backlight.displays[index] ?? ({ id: "", label: "", percent: 0 })
+                width: page.contentBreadth
+                character: "sun"; label: Backlight.displays.length > 1 ? display.label : qsTr("This display")
+                sliderBar.withoutDefault: true; sliderBar.step: 5; sliderBar.value: display.percent
+                valueText: qsTr("%1 %").arg(display.percent)
+                onChange: h => Backlight.set(light.display.id, h)
+            }
+        }
+    }
+    Group {
         label: qsTr("Colors in the evening")
         SwitcherRow {
             width: page.contentBreadth
@@ -61,6 +110,14 @@ SettingsPage {
             is_on: Settings.nightMode; onChange: yes => Settings.apply("nightMode", yes)
         }
         TimeRange { prefix: "night" }
+        SliderRow {
+            width: page.contentBreadth
+            enabled: Settings.nightMode; opacity: enabled ? 1 : 0.45
+            label: qsTr("Night light warmth"); description: qsTr("Lower values make the screen warmer.")
+            sliderBar { least: 1700; most: 6500; step: 100; defaults: 4000; value: Settings.nightTemperature }
+            valueText: qsTr("%1 K").arg(sliderBar.value)
+            onChange: h => Settings.apply("nightTemperature", h)
+        }
         TextLabel {
             visible: text !== ""
             x: Tokens.space4; width: page.contentBreadth - 2 * x; height: visible ? 48 : 0; verticalAlignment: Text.AlignVCenter; wrapMode: Text.WordWrap

@@ -75,7 +75,46 @@ SettingsPage {
                 }
             }
         }
+        Group {
+            visible: SystemExtras.hasSamba || SystemExtras.hasRemoteDesktop
+            label: qsTr("Sharing and remote access")
+            Notice { text: SystemExtras.error; onClosed: SystemExtras.closeError() }
+            SwitcherRow {
+                visible: SystemExtras.hasRemoteDesktop; width: page.contentBreadth
+                label: qsTr("Remote desktop"); description: qsTr("Allow another computer to see and control this screen over the network.")
+                is_on: SystemExtras.remoteDesktop; onChange: yes => SystemExtras.setRemoteDesktop(yes)
+            }
+            Repeater {
+                model: SystemExtras.hasSamba ? SystemExtras.shares.length : 0
+                delegate: CardRow {
+                    id: shareRow
+                    required property int index
+                    readonly property var details: SystemExtras.shares[index] ?? ({})
+                    label: details.name ?? ""; description: details.path ?? ""
+                    IconButton { character: "trash"; hintLabel: qsTr("Stop sharing %1").arg(shareRow.label); onTapped: SystemExtras.removeShare(shareRow.details.name) }
+                }
+            }
+            CardRow {
+                visible: SystemExtras.hasSamba
+                label: qsTr("Share a folder with Windows"); description: qsTr("Makes a folder reachable from Windows computers in the same network.")
+                TextButton { text: qsTr("Share folder…"); onTapped: shareForm.open_up() }
+            }
+        }
         Explanation { headline: qsTr("Does somebody need to connect from the internet?"); text: qsTr("Then the port has to be opened on your router too. Its address is usually in the details of your network on the Internet page as Router.") }
+    }
+
+    Form {
+        id: shareForm
+        headline: qsTr("Share a folder with Windows")
+        text: qsTr("Enter a share name and the folder path.")
+        confirmButton: qsTr("Share"); canConfirm: shName.text.trim() !== "" && shPath.text.trim() !== ""
+        onOpened: { shName.text = ""; shPath.text = ""; shName.takeFocus() }
+        onConfirmed: SystemExtras.addShare(shName.text, shPath.text, false)
+        Column {
+            x: Tokens.space5; width: parent.width - 2 * x; spacing: Tokens.space2
+            Field { id: shName; width: parent.width; hint: qsTr("Share name, for example Public"); onConfirmed: shPath.takeFocus(); onCancelled: shareForm.closeUp() }
+            Field { id: shPath; width: parent.width; hint: qsTr("Folder path, for example /home/user/Public"); onConfirmed: if (shareForm.canConfirm) shareForm.confirm(); onCancelled: shareForm.closeUp() }
+        }
     }
 
     Form {

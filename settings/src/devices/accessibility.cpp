@@ -4,6 +4,9 @@
 #include "bus.h"
 #include <KConfigGroup>
 #include <KSharedConfig>
+#include <QDir>
+#include <QFile>
+#include <QDBusPendingCall>
 #include <QStandardPaths>
 
 using namespace Qt::StringLiterals;
@@ -16,6 +19,7 @@ static const Switcher Toggles[] = {
     {u"bounceKeys"_s, u"Keyboard"_s, u"BounceKeys"_s},
     {u"mouseKeys"_s, u"Mouse"_s, u"MouseKeys"_s},
     {u"imageReader"_s, u"ScreenReader"_s, u"Enabled"_s},
+    {u"visualBell"_s, u"Bell"_s, u"VisibleBell"_s},
 };
 static const QString FilterMode = u"colorblindnesscorrection"_s, Find = u"shakecursor"_s;
 
@@ -35,6 +39,33 @@ Accessibility::Accessibility(QObject *parent) : QObject(parent), m_hasScreenRead
     m_options[u"filterMode"_s] = effects.readEntry(FilterMode + u"Enabled"_s, false) ? kwin->group(u"Effect-"_s + FilterMode).readEntry("Mode", 0) : -1;
     m_options[u"find"_s] = effects.readEntry(Find + u"Enabled"_s, true);
     m_options[u"indicator"_s] = file(u"kcminputrc"_s)->group(u"Mouse"_s).readEntry("cursorSize", 24);
+    const auto audio = file(u"kaccessrc"_s)->group(u"Audio"_s);
+    m_options[u"monoAudio"_s] = audio.readEntry("MonoAudio", false);
+    m_options[u"audioBalance"_s] = audio.readEntry("Balance", 0);
+    m_options[u"virtualKeyboard"_s] = !kwin->group(u"Wayland"_s).readEntry("InputMethod", QString()).isEmpty();
+}
+
+static void applyMonoConfig(bool on)
+{
+    const QString dir = QStandardPaths::writableLocation(QStandardPaths::ConfigLocation) + u"/pipewire/pipewire.conf.d"_s;
+    const QString path = dir + u"/99-leven-mono.conf"_s;
+    if (!on) {
+        QFile::remove(path);
+        return;
+    }
+    QDir().mkpath(dir);
+    QFile f(path);
+    if (f.open(QIODevice::WriteOnly | QIODevice::Truncate)) {
+        f.write("context.modules = [\n"
+                "  { name = libpipewire-module-loopback\n"
+                "    args = {\n"
+                "      node.description = \"Mono\"\n"
+                "      capture.props = { node.name = \"leven_mono_in\" media.class = Audio/Sink audio.position = [ MONO ] }\n"
+                "      playback.props = { node.name = \"leven_mono_out\" audio.position = [ FL FR ] }\n"
+                "    }\n"
+                "  }\n"
+                "]\n");
+    }
 }
 
 void Accessibility::apply(const QString &key, const QVariant &value)
@@ -43,6 +74,25 @@ void Accessibility::apply(const QString &key, const QVariant &value)
         return;
     m_options[key] = value;
     Q_EMIT changed();
+    if (key == u"monoAudio"_s || key == u"audioBalance"_s) {
+        auto s = file(u"kaccessrc"_s);
+        if (key == u"monoAudio"_s) {
+            s->group(u"Audio"_s).writeEntry("MonoAudio", value.toBool(), KConfig::Notify);
+            applyMonoConfig(value.toBool());
+        } else {
+            s->group(u"Audio"_s).writeEntry("Balance", qBound(-100, value.toInt(), 100), KConfig::Notify);
+        }
+        s->sync();
+        return;
+    }
+    if (key == u"virtualKeyboard"_s) {
+        auto s = file(u"kwinrc"_s);
+        const QString desk = QStandardPaths::locate(QStandardPaths::GenericDataLocation, u"applications/com.github.maliit.keyboard.desktop"_s);
+        s->group(u"Wayland"_s).writeEntry("InputMethod", value.toBool() ? (desk.isEmpty() ? u"/usr/share/applications/com.github.maliit.keyboard.desktop"_s : desk) : QString());
+        s->sync();
+        QDBusConnection::sessionBus().asyncCall(QDBusMessage::createMethodCall(u"org.kde.KWin"_s, u"/KWin"_s, u"org.kde.KWin"_s, u"reconfigure"_s));
+        return;
+    }
     if (key == u"indicator"_s) {
         auto s = file(u"kcminputrc"_s);
         s->group(u"Mouse"_s).writeEntry("cursorSize", value.toInt());

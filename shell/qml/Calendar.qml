@@ -29,7 +29,7 @@ Item {
         width: parent.width
         Item {
             width: parent.width; height: 92
-            TextLabel { id: clock; x: 20; anchors.verticalCenter: parent.verticalCenter; text: cast.today.toLocaleTimeString(cast.localTime, "H:mm"); font { family: Tokens.strongFont; pixelSize: Tokens.fontDisplay; weight: Tokens.weightDisplay; letterSpacing: -2 } }
+            TextLabel { id: clock; x: 20; anchors.verticalCenter: parent.verticalCenter; text: cast.today.toLocaleTimeString(cast.localTime, Settings.clock12h ? "h:mm AP" : "H:mm"); font { family: Tokens.strongFont; pixelSize: Tokens.fontDisplay; weight: Tokens.weightDisplay; letterSpacing: -2 } }
             Column {
                 anchors { right: parent.right; rightMargin: 20; verticalCenter: parent.verticalCenter }
                 TextLabel { anchors.right: parent.right; text: { const d = cast.today.toLocaleDateString(cast.localTime, "dddd"); return d.charAt(0).toUpperCase() + d.slice(1) } }

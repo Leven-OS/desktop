@@ -9,6 +9,8 @@ class Profile : public QObject
 {
     Q_OBJECT
     Q_PROPERTY(QString path READ path WRITE setPath NOTIFY changed)
+    // Saved Wi-Fi password, empty until asked for
+    Q_PROPERTY(QString password MEMBER m_password NOTIFY passwordChanged)
     // label, kind, attached, automatic, metered, manual, address, mask, gateway, dns, current*, mac
     Q_PROPERTY(QVariantMap details MEMBER m_details NOTIFY changed)
     // nothing, isTrying (activating new address), waiting (for confirmation), reverting
@@ -25,6 +27,8 @@ public:
     // manual, address, mask, gateway, dns
     Q_INVOKABLE void use_it(const QVariantMap &address);
     Q_INVOKABLE void keep();
+    Q_INVOKABLE void showPassword();
+    Q_INVOKABLE void hidePassword();
     Q_INVOKABLE void undo();
     Q_INVOKABLE void setMetered(bool yes);
     Q_INVOKABLE void setAutomatic(bool yes);
@@ -33,6 +37,7 @@ Q_SIGNALS:
     void changed();
     void attemptChanged();
     void errorChanged();
+    void passwordChanged();
 private:
     void build();
     void modify(const Partitions &newer, const QString &error);
@@ -42,7 +47,7 @@ private:
     Sit *m_network;
     // m_historyPos = network of the running attempt, the user may open another meanwhile
     QString m_historyPos;
-    QString m_path, m_attempt = QStringLiteral("nothing"), m_error, m_tracked;
+    QString m_path, m_attempt = QStringLiteral("nothing"), m_error, m_tracked, m_password;
     QVariantMap m_details;
     Partitions m_original;
     QTimer m_countdown;

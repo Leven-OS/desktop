@@ -6,6 +6,7 @@
 #include "apps/defaults.h"
 #include "language/time.h"
 #include "language/language.h"
+#include "language/shortcuts.h"
 #include "language/keyboard.h"
 #include "settings.h"
 #include "screens.h"
@@ -15,8 +16,11 @@
 #include "network/proxy.h"
 #include "network/vpn.h"
 #include "sharing.h"
+#include "backlight.h"
 #include "connection.h"
 #include "account/accounts.h"
+#include "account/fingerprint.h"
+#include "devices/system-extras.h"
 #include "devices/bluetooth.h"
 #include "devices/computer.h"
 #include "devices/message.h"
@@ -27,6 +31,7 @@
 #include "devices/printers.h"
 #include "devices/cleanup.h"
 #include "devices/accessibility.h"
+#include "devices/window-behavior.h"
 #include "apps/notifiers.h"
 #include "apps/updates.h"
 #include "apps/system.h"
@@ -94,12 +99,16 @@ int main(int argc, char **argv)
     expose<Proxy>("Proxy");
     expose<Protection>("Protection");
     expose<Accounts>("Accounts");
+    expose<Fingerprint>("Fingerprint");
+    expose<SystemExtras>("SystemExtras");
     expose<Welcome>("Welcome");
     expose<Language>("Language");
+    expose<Shortcuts>("Shortcuts");
     expose<Keyboard>("Keyboard");
     expose<Cas>("Cas");
     expose<Bluetooth>("Bluetooth");
     expose<Sharing>("Sharing");
+    expose<Backlight>("Backlight");
     expose<Defaults>("Defaults");
     expose<Programs>("Programs");
     expose<AfterStartup>("AfterStartup");
@@ -108,6 +117,7 @@ int main(int argc, char **argv)
     expose<Mice>("Mice");
     expose<Power>("Power");
     expose<Accessibility>("Accessibility");
+    expose<WindowBehavior>("WindowBehavior");
     expose<Printers>("Printers");
     expose<Cleanup>("Cleanup");
     expose<Notifiers>("Notifiers");

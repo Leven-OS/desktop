@@ -2,15 +2,55 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 import QtQuick
 import Design
+import Design.Core
 import SettingsApp.Core
 
 SettingsPage {
     id: page
     canRestoreLook: false
-    parts: ({ spot: qsTr("What takes up space"), message: qsTr("Report for a helper") })
+    parts: ({ spot: qsTr("What takes up space"), message: qsTr("Report for a helper"), more: qsTr("More options") })
     whereToSearch: ({ [qsTranslate("DiskSpace", "Can be cleaned up")]: "spot", [qsTr("Report for a helper")]: "message", spot: "spot" })
     Loader { width: parent.width; active: page.cast === "message"; visible: active; sourceComponent: MessageToHelper { width: page.contentBreadth } }
     Loader { width: parent.width; active: page.cast === "spot"; visible: active; sourceComponent: DiskSpace { width: page.contentBreadth } }
+    Column {
+        visible: page.cast === "more"; width: parent.width
+        Notice { text: SystemExtras.error; onClosed: SystemExtras.closeError() }
+        Group {
+            first: true; label: qsTr("Devices and startup")
+            SelectionRow {
+                width: page.contentBreadth
+                label: qsTr("When a drive is plugged in"); description: qsTr("What happens when you plug in a USB stick or memory card.")
+                picked: Settings.driveAction
+                entries: [{ id: "ask", label: qsTr("Ask what to do") }, { id: "open", label: qsTr("Open in Files") }, { id: "nothing", label: qsTr("Do nothing") }]
+                onChosenCount: id => Settings.apply("driveAction", id)
+            }
+            CardRow {
+                visible: SystemExtras.canRebootFirmware
+                label: qsTr("Restart into firmware setup (UEFI)"); description: qsTr("Restarts the computer directly into the BIOS / UEFI menu.")
+                TextButton { text: qsTr("Restart…"); onTapped: SystemExtras.rebootToFirmware() }
+            }
+        }
+        Group {
+            visible: SystemExtras.thunderbolt.length > 0
+            label: qsTr("Thunderbolt devices")
+            Repeater {
+                model: SystemExtras.thunderbolt.length
+                delegate: CardRow {
+                    id: tbRow
+                    required property int index
+                    readonly property var details: SystemExtras.thunderbolt[index] ?? ({})
+                    label: details.name ?? ""; description: details.status ?? ""
+                    TextButton { visible: tbRow.details.status !== "authorized"; text: qsTr("Authorize"); onTapped: SystemExtras.authorizeThunderbolt(tbRow.details.uid) }
+                }
+            }
+        }
+        KdeLinks {
+            id: kdeMore
+            links: [
+                { id: "kcm_desktoppaths", label: qsTr("User folder locations"), description: qsTr("Change where Documents, Downloads and Pictures are stored.") },
+            ]
+        }
+    }
     Column {
         visible: page.cast === ""; width: parent.width
         StatusCard {
@@ -47,8 +87,7 @@ SettingsPage {
             CardRow { further: true; character: "info"; label: qsTr("Asking for help?"); description: qsTr("A readable report about the computer and its errors, for whoever helps you."); onTapped: page.cast = "message" }
         }
         Group {
-            visible: Connection.hasAdvanced
-            CardRow { further: true; character: "advanced"; label: qsTr("Advanced system settings"); description: qsTr("Everything the system can do, for experts."); onTapped: Connection.openAdvanced() }
+            CardRow { further: true; label: qsTr("More options"); description: qsTr("Plugged-in drives, firmware setup and folder locations"); value: Settings.driveAction !== "ask" ? qsTr("Changed: %1").arg(1) : qsTr("Default"); onTapped: page.cast = "more" }
         }
     }
 

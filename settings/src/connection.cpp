@@ -1,15 +1,25 @@
 // SPDX-FileCopyrightText: 2026 Leven OS contributors
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "connection.h"
-#include <KIO/ApplicationLauncherJob>
-#include <KService>
+#include <KPluginMetaData>
 #include <QDBusConnection>
 #include <QDBusMessage>
+#include <QProcess>
 #include <QQuickWindow>
+#include <QSet>
+#include <QStandardPaths>
 #include <pwd.h>
 #include <unistd.h>
 
 using namespace Qt::StringLiterals;
+
+// Only vetted KDE modules that do not conflict with Leven OS shell or look
+static const QSet<QString> AllowedKdeModules = {
+    u"kcm_kwinoptions"_s, u"kcm_kwinrules"_s,
+    u"kcm_tablet"_s, u"kcm_touchscreen"_s, u"kcm_gamecontroller"_s,
+    u"kcm_kwin_virtualdesktops"_s, u"kcm_desktoppaths"_s,
+    u"kcmspellchecking"_s, u"kcm_kwinxwayland"_s, u"kcm_pulseaudio"_s,
+};
 
 bool Connection::signIn(const QString &page)
 {
@@ -39,7 +49,13 @@ void Connection::reveal(const QString &grant, const QString &page)
     m_window->requestActivate();
 }
 
-bool Connection::hasAdvanced() const { return bool(KService::serviceByDesktopName(u"systemsettings"_s)); }
+bool Connection::hasKdeModule(const QString &id) const
+{
+    if (!AllowedKdeModules.contains(id) || QStandardPaths::findExecutable(u"kcmshell6"_s).isEmpty())
+        return false;
+    return KPluginMetaData::findPluginById(u"plasma/kcms/systemsettings"_s, id).isValid()
+        || KPluginMetaData::findPluginById(u"plasma/kcms/systemsettings_qwidgets"_s, id).isValid();
+}
 
 QString Connection::name() const
 {
@@ -51,8 +67,9 @@ QString Connection::name() const
     return whole.isEmpty() ? QString::fromLocal8Bit(p->pw_name) : whole;
 }
 
-void Connection::openAdvanced()
+void Connection::openKdeModule(const QString &id) const
 {
-    if (const auto s = KService::serviceByDesktopName(u"systemsettings"_s))
-        (new KIO::ApplicationLauncherJob(s))->start();
+    if (!hasKdeModule(id))
+        return;
+    QProcess::startDetached(QStandardPaths::findExecutable(u"kcmshell6"_s), {id});
 }

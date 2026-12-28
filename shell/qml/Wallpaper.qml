@@ -16,7 +16,7 @@ Window {
         id: custom
         anchors.fill: parent
         source: Settings.wallpaper
-        fillMode: Image.PreserveAspectCrop
+        fillMode: Settings.wallpaperFit === "fit" ? Image.PreserveAspectFit : Settings.wallpaperFit === "center" ? Image.Pad : Settings.wallpaperFit === "tile" ? Image.Tile : Image.PreserveAspectCrop
         sourceSize.width: window.width * Screen.devicePixelRatio
         asynchronous: true
     }
