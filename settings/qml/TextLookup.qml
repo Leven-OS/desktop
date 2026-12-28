@@ -51,6 +51,8 @@ QtObject {
         { page: "screen", label: qsTranslate("ScreenPage", "Night light"), words: qsTr("blue light evening") },
         { page: "sound", label: qsTranslate("SoundPage", "Volume"), words: qsTr("loudness") },
         { page: "sound", label: qsTranslate("SoundPage", "Sound output"), words: qsTr("headphones speakers") },
+        { page: "sound", label: qsTranslate("SoundPage", "Microphone"), words: qsTr("input level recording calls") },
+        { page: "sound", label: qsTranslate("SoundPage", "Apps playing now"), words: qsTr("application volume mixer") },
         { page: "internet", label: qsTranslate("Wifi", "Wi-Fi"), words: qsTr("wireless network connect") },
         { page: "internet", label: qsTranslate("InternetPage", "Hidden network"), words: "ssid" },
         { page: "internet", label: qsTranslate("InternetPage", "Other connections"), words: qsTr("ethernet lan ip address dns metered") },

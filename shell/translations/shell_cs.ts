@@ -212,6 +212,7 @@
 </context>
 <context><name>SoundOutputs</name>
   <message><source>No sound device was found.</source><translation>Nenašlo se žádné zvukové zařízení.</translation></message>
+  <message><source>No microphone was found.</source><translation>Nenašel se žádný mikrofon.</translation></message>
 </context>
 <context><name>Quick</name>
   <message><source>Phone</source><translation>Telefon</translation></message>

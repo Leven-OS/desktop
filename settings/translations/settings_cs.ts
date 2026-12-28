@@ -241,9 +241,26 @@
   <message><source>Muted</source><translation>Ztlumeno</translation></message>
   <message><source>%1 %</source><translation>%1 %</translation></message>
   <message><source>Sound output</source><translation>Zvukový výstup</translation></message>
+    <message>
+        <source>Apps playing now</source>
+        <translation>Aplikace, které teď hrají</translation>
+    </message>
+    <message>
+        <source>Microphone</source>
+        <translation>Mikrofon</translation>
+    </message>
+    <message>
+        <source>Input level</source>
+        <translation>Citlivost</translation>
+    </message>
+    <message>
+        <source>No microphone was found.</source>
+        <translation>Nenašel se žádný mikrofon.</translation>
+    </message>
 </context>
 <context><name>SoundOutputs</name>
   <message><source>No sound device was found.</source><translation>Nenašlo se žádné zvukové zařízení.</translation></message>
+  <message><source>No microphone was found.</source><translation>Nenašel se žádný mikrofon.</translation></message>
 </context>
 <context><name>ProxySettings</name>
   <message><source>Proxy</source><translation>Proxy</translation></message>
@@ -1005,6 +1022,14 @@
     <message>
         <source>compose symbols</source>
         <translation>compose symboly znaky</translation>
+    </message>
+    <message>
+        <source>input level recording calls</source>
+        <translation>citlivost nahrávání hovory</translation>
+    </message>
+    <message>
+        <source>application volume mixer</source>
+        <translation>hlasitost aplikace mixér</translation>
     </message>
 </context>
 <context><name>AfterStartup</name>
@@ -1816,5 +1841,16 @@ Hesla a programy přenést nejdou. Pokud máte v prohlížeči ve Windows zapnut
   <message><source>%1 × %2 (recommended)</source><translation>%1 × %2 (doporučené)</translation></message>
   <message><source>%1 × %2</source><translation>%1 × %2</translation></message>
   <message><source>%1 Hz</source><translation>%1 Hz</translation></message>
+</context>
+<context>
+    <name>AppVolumes</name>
+    <message>
+        <source>Muted</source>
+        <translation>Ztlumeno</translation>
+    </message>
+    <message>
+        <source>%1 %</source>
+        <translation>%1 %</translation>
+    </message>
 </context>
 </TS>
