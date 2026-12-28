@@ -83,7 +83,7 @@ Column {
     }
     Form {
         id: unavailable
-        function reveal(s) { headline = s.label; text = s.protection === "company" ? qsTr("This network asks for a company or school account. It can't be set up here yet, Advanced system settings can do it.") : qsTr("This network uses outdated protection (WEP) that anyone can break in a few minutes. Ask its owner to switch the router to WPA2 or WPA3."); open_up() }
+        function reveal(s) { headline = s.label; text = s.protection === "company" ? !Connection.hasAdvanced ? qsTr("This network asks for a company or school account. It can't be set up here yet.") : qsTr("This network asks for a company or school account. It can't be set up here yet, Advanced system settings can do it.") : qsTr("This network uses outdated protection (WEP) that anyone can break in a few minutes. Ask its owner to switch the router to WPA2 or WPA3."); open_up() }
         cancelButton: qsTr("Close")
     }
 }

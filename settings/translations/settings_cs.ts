@@ -363,6 +363,10 @@
   <message><source>This network asks for a company or school account. It can't be set up here yet, Advanced system settings can do it.</source><translation>Tato síť chce firemní nebo školní účet. Tady ji zatím nastavit nejde, umí to Pokročilé nastavení systému.</translation></message>
   <message><source>This network uses outdated protection (WEP) that anyone can break in a few minutes. Ask its owner to switch the router to WPA2 or WPA3.</source><translation>Tato síť používá zastaralé zabezpečení (WEP), které za pár minut prolomí kdokoli. Požádejte majitele, ať router přepne na WPA2 nebo WPA3.</translation></message>
   <message><source>Close</source><translation>Zavřít</translation></message>
+    <message>
+        <source>This network asks for a company or school account. It can&apos;t be set up here yet.</source>
+        <translation>Tahle síť chce firemní nebo školní účet. Tady ji zatím nastavit nejde.</translation>
+    </message>
 </context>
 <context><name>InternetPage</name>
         <message>
@@ -562,6 +566,10 @@
   <message><source>Add</source><translation>Přidat</translation></message>
   <message><source>Name for signing in</source><translation>Přihlašovací jméno</translation></message>
   <message><source>The folder with files will have this name too. It can't be changed later.</source><translation>Stejně se bude jmenovat i složka se soubory. Později to nejde změnit.</translation></message>
+    <message>
+        <source>This sign-in screen can&apos;t be set to skip the password.</source>
+        <translation>U téhle přihlašovací obrazovky nejde heslo vypnout.</translation>
+    </message>
 </context>
 <context><name>LanguagePage</name>
   <message><source>Language of the system</source><translation>Jazyk systému</translation></message>
@@ -829,6 +837,30 @@
     <message>
         <source>wheel scroll faster slower</source>
         <translation>kolečko rolování rychleji pomaleji</translation>
+    </message>
+    <message>
+        <source>dim backlight light</source>
+        <translation>ztlumit podsvícení světlo</translation>
+    </message>
+    <message>
+        <source>panel height bigger icons</source>
+        <translation>výška panelu větší ikony</translation>
+    </message>
+    <message>
+        <source>clock day</source>
+        <translation>hodiny den datum</translation>
+    </message>
+    <message>
+        <source>mouse precision flat gaming</source>
+        <translation>akcelerace myši přesnost hry</translation>
+    </message>
+    <message>
+        <source>touchpad palm</source>
+        <translation>touchpad dlaň</translation>
+    </message>
+    <message>
+        <source>visibility readable</source>
+        <translation>viditelnost čitelnost</translation>
     </message>
 </context>
 <context><name>AfterStartup</name>

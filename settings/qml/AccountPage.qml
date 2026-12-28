@@ -44,7 +44,7 @@ SettingsPage {
             CardRow { label: qsTr("Password"); description: qsTr("For signing in, unlocking the screen and allowing changes."); TextButton { enabled: !Accounts.working; text: qsTr("Change…"); hintLabel: qsTr("Change the password"); onTapped: secret.reveal(page.ja) } }
             SwitcherRow {
                 width: page.contentBreadth; enabled: Accounts.canBeAutomatic && !Accounts.working; opacity: Accounts.canBeAutomatic ? 1 : 0.45
-                label: qsTr("Sign in without a password"); description: Accounts.canBeAutomatic ? qsTr("The computer starts straight to your desktop. Anyone who turns it on gets to your files.") : qsTr("The sign-in screen of this system has to be set in Advanced system settings.")
+                label: qsTr("Sign in without a password"); description: Accounts.canBeAutomatic ? qsTr("The computer starts straight to your desktop. Anyone who turns it on gets to your files.") : Connection.hasAdvanced ? qsTr("The sign-in screen of this system has to be set in Advanced system settings.") : qsTr("This sign-in screen can't be set to skip the password.")
                 is_on: !!page.ja.automatic; onChange: yes => { if (yes) withoutPassword.open_up(); else Accounts.setAutomatic(page.ja.path, false) }
             }
         }
