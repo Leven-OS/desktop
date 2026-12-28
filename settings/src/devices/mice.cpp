@@ -1,6 +1,9 @@
 // SPDX-FileCopyrightText: 2026 Leven OS contributors
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "mice.h"
+#include <KConfigGroup>
+#include <KSharedConfig>
+#include <QDBusPendingCall>
 #include <memory>
 
 using namespace Qt::StringLiterals;
@@ -13,7 +16,24 @@ Mice::Mice(QObject *parent) : QObject(parent)
     auto s = QDBusConnection::sessionBus();
     s.connect(KWin, Root, Administrator, u"deviceAdded"_s, this, SLOT(load()));
     s.connect(KWin, Root, Administrator, u"deviceRemoved"_s, this, SLOT(load()));
+    m_middleClickPaste = KSharedConfig::openConfig(u"kwinrc"_s, KConfig::NoGlobals)->group(u"Wayland"_s).readEntry("EnablePrimarySelection", true);
     load();
+}
+
+void Mice::setMiddleClickPaste(bool yes)
+{
+    if (m_middleClickPaste == yes)
+        return;
+    auto cfg = KSharedConfig::openConfig(u"kwinrc"_s, KConfig::NoGlobals);
+    cfg->group(u"Wayland"_s).writeEntry("EnablePrimarySelection", yes);
+    if (!cfg->sync()) {
+        m_error = tr("The change couldn't be saved. The disk may be full.");
+        Q_EMIT changed();
+        return;
+    }
+    m_middleClickPaste = yes;
+    Q_EMIT changed();
+    QDBusConnection::sessionBus().asyncCall(QDBusMessage::createMethodCall(KWin, u"/KWin"_s, KWin, u"reconfigure"_s));
 }
 
 void Mice::load()
