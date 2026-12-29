@@ -7,8 +7,8 @@ import Shell.Core
 
 Window {
     id: window
-    property bool main: false
     property int below: 0
+    required property string screenName
     color: Tokens.underWallpaper
     visible: false
     Component.onCompleted: { Frame.enqueue(window, Frame.Wallpaper); visible = true }
@@ -30,5 +30,5 @@ Window {
         asynchronous: true
         retainWhileLoading: true
     }
-    Loader { anchors.fill: parent; active: window.main; focus: true; sourceComponent: Proxies { focus: true; below: window.below; wallpaper: custom.status === Image.Ready ? custom.source : Tokens.wallpaper } }
+    Proxies { anchors.fill: parent; focus: true; screenName: window.screenName; below: window.below; wallpaper: custom.status === Image.Ready ? custom.source : Tokens.wallpaper }
 }

@@ -293,6 +293,32 @@ private Q_SLOTS:
         QCOMPARE(spot(y, u"n.txt"_s), QPoint(0, 1));
         QCOMPARE(spot(y, u"a.txt"_s), QPoint(0, 2));
     }
+    void desktopsOnTwoScreens()
+    {
+        QTemporaryDir d;
+        const QString folder = d.filePath(u"desktop"_s), outside = d.filePath(u"outside"_s), memory = d.filePath(u"area.json"_s);
+        QVERIFY(QDir().mkpath(folder) && QDir().mkpath(outside));
+        { QFile s(folder + u"/a.txt"_s); QVERIFY(s.open(QIODevice::WriteOnly)); }
+        for (const auto &j : {u"x.txt"_s, u"y.txt"_s}) { QFile s(outside + u'/' + j); QVERIFY(s.open(QIODevice::WriteOnly)); }
+        const auto at = [](const Proxies &z, const QString &j) { for (int i = 0; i < z.count(); ++i) if (z.data(z.index(i), Proxies::FileEntry) == j) return std::pair(z.data(z.index(i), Proxies::Screen).toString(), QPoint(z.data(z.index(i), Proxies::Column).toInt(), z.data(z.index(i), Proxies::Line).toInt())); return std::pair(QString(), QPoint(-1, -1)); };
+        Proxies z(folder, memory);
+        z.setMainScreen(u"one"_s);
+        z.setGrid(10, 5, u"one"_s);
+        z.setGrid(8, 4, u"two"_s);
+        z.relocate({u"a.txt"_s}, 3, 2, u"two"_s);
+        QCOMPARE(at(z, u"a.txt"_s), std::pair(u"two"_s, QPoint(3, 2)));
+        z.arrangeIcons();
+        QCOMPARE(at(z, u"a.txt"_s), std::pair(u"two"_s, QPoint(0, 0)));
+        // Several files dropped at once stay together at the drop on that screen
+        z.receive({QUrl::fromLocalFile(outside + u"/x.txt"_s), QUrl::fromLocalFile(outside + u"/y.txt"_s)}, false, 5, 1, u"two"_s);
+        QTRY_COMPARE(z.count(), 3);
+        QTRY_COMPARE(at(z, u"y.txt"_s).first, u"two"_s);
+        for (const auto &j : {u"x.txt"_s, u"y.txt"_s}) {
+            const auto [screen, spot] = at(z, j);
+            QCOMPARE(screen, u"two"_s);
+            QVERIFY((spot - QPoint(5, 1)).manhattanLength() <= 1);
+        }
+    }
     void widgetsOnGrid()
     {
         QTemporaryDir d;

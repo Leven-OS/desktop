@@ -10,6 +10,7 @@ Item {
     required property int breadth
     required property int tallness
     property url wallpaper
+    required property string screenName
     signal offer(int index, Item element, real x, real y)
     readonly property date ted: Minutes.ted
     // Block the dragged widget would land on
@@ -27,14 +28,15 @@ Item {
         delegate: Item {
             id: widget
             required property int index
-            readonly property var v: Icons.widgets[index] || ({ kind: "clock", column: 0, line: 0, columns: 1, lines: 1, text: "" })
+            readonly property var v: Icons.widgets[index] || ({ kind: "clock", column: 0, line: 0, columns: 1, lines: 1, text: "", screen: "" })
+            visible: v.screen === overlay.screenName
             readonly property bool writing: loader.item !== null && loader.item.writing === true
             readonly property point cell: Qt.point(Math.round((x + body.x - Tokens.space3 - Tokens.space1) / overlay.breadth), Math.round((y + body.y - Tokens.space3 - Tokens.space1) / overlay.tallness))
             x: Tokens.space3 + v.column * overlay.breadth + Tokens.space1; y: Tokens.space3 + v.line * overlay.tallness + Tokens.space1
             width: v.columns * overlay.breadth - 2 * Tokens.space1; height: v.lines * overlay.tallness - 2 * Tokens.space1
             z: drag.active ? 1 : 0
-            Behavior on x { enabled: !Tokens.reduceMotion; NumberAnimation { duration: Tokens.durationMedium; easing.type: Easing.OutCubic } }
-            Behavior on y { enabled: !Tokens.reduceMotion; NumberAnimation { duration: Tokens.durationMedium; easing.type: Easing.OutCubic } }
+            Behavior on x { enabled: !Icons.placing && !Tokens.reduceMotion; NumberAnimation { duration: Tokens.durationMedium; easing.type: Easing.OutCubic } }
+            Behavior on y { enabled: !Icons.placing && !Tokens.reduceMotion; NumberAnimation { duration: Tokens.durationMedium; easing.type: Easing.OutCubic } }
             onCellChanged: if (drag.active) overlay.landing = Icons.widgetPlace(index, cell.x, cell.y)
             Item {
                 id: body

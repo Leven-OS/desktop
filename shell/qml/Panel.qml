@@ -107,7 +107,7 @@ Window {
         if (windows.length) v.push({ pathLine: true }, { text: windows.length > 1 ? qsTr("Close all windows") : qsTr("Close"), action: () => windows.forEach(o => tasks.requestClose(o.index)) })
         above_.closeUp(); menu.reveal(v, x)
     }
-    Connections { target: Computer; function onPanelIcon(n) { const t = icons.itemAt(n - 1); if (t && window.screen.name === Application.screens[0].name) t.tapped() } }
+    Connections { target: Computer; function onPanelIcon(n) { const t = icons.itemAt(n - 1); if (t && window.screen.name === Icons.mainScreen) t.tapped() } }
 
     Item {
         anchors.fill: parent

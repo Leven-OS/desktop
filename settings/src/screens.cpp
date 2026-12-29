@@ -297,8 +297,18 @@ void Screens::setFrequency(uint id, int mhz)
 
 void Screens::setMain(uint id)
 {
-    if (const auto *o = find(id); o && o->isOn && o != main() && m_management && kde_output_management_v2_get_version(m_management) >= 2)
-        proved(false, [&](auto *k) { kde_output_configuration_v2_set_primary_output(k, o->devices); });
+    const auto *o = find(id);
+    if (!o || !o->isOn || o == main() || !m_management || kde_output_management_v2_get_version(m_management) < 3)
+        return;
+    // KWin ignores set_primary_output, the order of all screens decides
+    proved(false, [&](auto *k) {
+        uint32_t priority = 1;
+        kde_output_configuration_v2_set_priority(k, o->devices, priority);
+        for (const auto &j : std::as_const(m_nameOrder))
+            for (const auto &other : m_screens)
+                if (other.get() != o && other->isOn && other->connector == j)
+                    kde_output_configuration_v2_set_priority(k, other->devices, ++priority);
+    });
 }
 
 void Screens::arrange(const QVariantList &places)

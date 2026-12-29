@@ -19,6 +19,7 @@
 #include <QMimeDatabase>
 #include <QSaveFile>
 #include <QStandardPaths>
+#include <QScreen>
 #include <QSet>
 #include <QStorageInfo>
 
@@ -34,10 +35,10 @@ Proxies::Proxies(const QString &folder, const QString &memory, QObject *parent) 
             if (const QString kind = w[u"kind"_s].toString(); !span(kind).isEmpty()) {
                 // Older files kept pixels from the right edge and the top
                 const bool old = !w.toObject().contains(u"right"_s);
-                m_widgets << Block{kind, w[u"text"_s].toString(), old ? qRound(w[u"r"_s].toInt() / 104.) : w[u"right"_s].toInt(), old ? qRound(w[u"y"_s].toInt() / 108.) : w[u"line"_s].toInt(), {}};
+                m_widgets << Block{kind, w[u"text"_s].toString(), old ? qRound(w[u"r"_s].toInt() / 104.) : w[u"right"_s].toInt(), old ? qRound(w[u"y"_s].toInt() / 108.) : w[u"line"_s].toInt(), {}, w[u"screen"_s].toString(), {}};
             }
         for (auto i = o.begin(); i != o.end(); ++i)
-            m_spots.insert(i.key(), {i->toArray().at(0).toInt(), i->toArray().at(1).toInt()});
+            m_spots.insert(i.key(), {{i->toArray().at(0).toInt(), i->toArray().at(1).toInt()}, i->toArray().at(2).toString()});
     }
     m_again.setSingleShot(true);
     m_again.setInterval(120);
@@ -49,7 +50,7 @@ Proxies::Proxies(const QString &folder, const QString &memory, QObject *parent) 
 
 QHash<int, QByteArray> Proxies::roleNames() const
 {
-    return {{FileEntry, "file"}, {Label, "label"}, {Icon, "icon"}, {Address, "address"}, {Picture, "picture"}, {Column, "column"}, {Line, "line"}};
+    return {{FileEntry, "file"}, {Label, "label"}, {Icon, "icon"}, {Address, "address"}, {Picture, "picture"}, {Column, "column"}, {Line, "line"}, {Screen, "screen"}};
 }
 
 QVariant Proxies::data(const QModelIndex &index, int role) const
@@ -65,6 +66,7 @@ QVariant Proxies::data(const QModelIndex &index, int role) const
     case Picture: return v.picture ? address(v.file) : QUrl();
     case Column: return v.spot.x();
     case Line: return v.spot.y();
+    case Screen: return v.screen;
     }
     return {};
 }
@@ -80,7 +82,7 @@ void Proxies::load()
     based_on.setNumericMode(true);
     std::stable_sort(files.begin(), files.end(), [&](const QFileInfo &a, const QFileInfo &b) { return a.isDir() != b.isDir() ? a.isDir() : based_on.compare(a.fileName(), b.fileName()) < 0; });
     for (const QFileInfo &f : std::as_const(files)) {
-        Vec v{f.fileName(), f.fileName(), {}, false, {}};
+        Vec v{f.fileName(), f.fileName(), {}, false, {}, {}};
         if (f.isDir()) {
             v.icon = u"folder"_s;
         } else if (f.suffix() == "desktop"_L1 && KDesktopFile::isDesktopFile(f.filePath())) {
@@ -96,16 +98,25 @@ void Proxies::load()
     }
     // Existing items stay in place, a new file must not shift others
     bool change = false;
-    if (m_knownGrid)
+    if (!m_grids.isEmpty())
         for (const Vec &v : std::as_const(m_things))
             if (!m_spots.contains(v.file)) {
-                m_spots.insert(v.file, v.spot);
+                m_spots.insert(v.file, {v.spot, stored(v.screen)});
                 change = true;
             }
+    // Files arriving from a drop appear where it happened, not in the first free cell
+    QStringList arrived;
+    if (m_dropSpot.cell.x() >= 0)
+        for (const Vec &v : std::as_const(newer))
+            if (std::ranges::none_of(m_things, [&](const Vec &old) { return old.file == v.file; }))
+                arrived << v.file;
     beginResetModel();
     m_things = newer;
     arrange();
     endResetModel();
+    // One after another, each takes the free cell nearest to the drop
+    for (const QString &file : std::as_const(arrived))
+        place(file, m_dropSpot.cell, m_dropSpot.screen);
     if (change)
         save();
     Q_EMIT countEdited();
@@ -127,12 +138,12 @@ static QList<QPoint> cells(const QRect &r)
 }
 
 // Nearest block of free cells to the goal, empty if none
-QRect Proxies::freeBlock(const QSize &size, const QPoint &goal, const QSet<QPoint> &taken) const
+QRect Proxies::freeBlock(const QString &screen, const QSize &size, const QPoint &goal, const QSet<QPoint> &taken) const
 {
     QRect best;
     int farthest = INT_MAX;
-    for (int x = 0; x + size.width() <= m_columnCount; ++x)
-        for (int y = 0; y + size.height() <= m_lineCount; ++y) {
+    for (int x = 0; x + size.width() <= grid(screen).width(); ++x)
+        for (int y = 0; y + size.height() <= grid(screen).height(); ++y) {
             const int d = (x - goal.x()) * (x - goal.x()) + (y - goal.y()) * (y - goal.y());
             const QRect r(QPoint(x, y), size);
             if (d < farthest && std::ranges::none_of(cells(r), [&](const QPoint &p) { return taken.contains(p); })) {
@@ -143,103 +154,150 @@ QRect Proxies::freeBlock(const QSize &size, const QPoint &goal, const QSet<QPoin
     return best;
 }
 
-QSet<QPoint> Proxies::widgetCells(int except) const
+QSet<QPoint> Proxies::widgetCells(const QString &screen, int except) const
 {
     QSet<QPoint> taken;
     for (int i = 0; i < m_widgets.size(); ++i)
-        if (i != except)
+        if (i != except && m_widgets[i].shownOn == screen)
             for (const QPoint &p : cells(m_widgets[i].area))
                 taken.insert(p);
     return taken;
 }
 
-QSet<QPoint> Proxies::occupied() const
+QSet<QPoint> Proxies::occupied(const QString &screen) const
 {
-    QSet<QPoint> taken = widgetCells();
+    QSet<QPoint> taken = widgetCells(screen);
     for (const Vec &v : m_things)
-        taken.insert(v.spot);
+        if (v.screen == screen)
+            taken.insert(v.spot);
     return taken;
 }
 
 void Proxies::arrange()
 {
+    QHash<QString, QSet<QPoint>> taken;
     // Widgets first, they need whole blocks
-    QSet<QPoint> taken;
     for (Block &w : m_widgets) {
-        const QSize size = span(w.kind);
-        const QPoint wanted(m_columnCount - size.width() - w.right, w.line);
-        w.area = freeBlock(size, wanted, taken);
+        w.shownOn = shown(w.screen);
+        const QSize size = span(w.kind), room = grid(w.shownOn);
+        const QPoint wanted(room.width() - size.width() - w.right, w.line);
+        w.area = freeBlock(w.shownOn, size, wanted, taken[w.shownOn]);
         if (w.area.isNull())
-            w.area = QRect(QPoint(std::max(0, m_columnCount - size.width()), std::max(0, m_lineCount - size.height())), size);
+            w.area = QRect(QPoint(std::max(0, room.width() - size.width()), std::max(0, room.height() - size.height())), size);
         for (const QPoint &p : cells(w.area))
-            taken.insert(p);
+            taken[w.shownOn].insert(p);
     }
     QList<Vec *> withoutLocation;
     for (Vec &v : m_things) {
         const auto m = m_spots.constFind(v.file);
-        if (m != m_spots.cend() && m->x() >= 0 && m->y() >= 0 && m->x() < m_columnCount && m->y() < m_lineCount && !taken.contains(*m)) {
-            v.spot = *m;
-            taken.insert(*m);
+        v.screen = shown(m == m_spots.cend() ? QString() : m->screen);
+        const QSize room = grid(v.screen);
+        if (m != m_spots.cend() && m->cell.x() >= 0 && m->cell.y() >= 0 && m->cell.x() < room.width() && m->cell.y() < room.height() && !taken[v.screen].contains(m->cell)) {
+            v.spot = m->cell;
+            taken[v.screen].insert(m->cell);
         } else {
             withoutLocation << &v;
         }
     }
-    int i = 0;
+    QHash<QString, int> next;
     for (Vec *v : std::as_const(withoutLocation)) {
-        while (i < m_columnCount * m_lineCount && taken.contains({i / m_lineCount, i % m_lineCount}))
+        const int columns = grid(v->screen).width(), lines = grid(v->screen).height();
+        int &i = next[v->screen];
+        while (i < columns * lines && taken[v->screen].contains({i / lines, i % lines}))
             ++i;
         // Full: stack in the last cell rather than go off screen
-        const int k = std::min(i, m_columnCount * m_lineCount - 1);
-        v->spot = {k / m_lineCount, k % m_lineCount};
-        taken.insert(v->spot);
+        const int k = std::min(i, columns * lines - 1);
+        v->spot = {k / lines, k % lines};
+        taken[v->screen].insert(v->spot);
     }
 }
 
-void Proxies::setGrid(int column_count, int line_count)
+void Proxies::moved()
 {
-    column_count = std::max(1, column_count);
-    line_count = std::max(1, line_count);
-    if (column_count == m_columnCount && line_count == m_lineCount)
-        return;
-    m_columnCount = column_count;
-    m_lineCount = line_count;
-    m_knownGrid = true;
-    arrange();
     if (!m_things.isEmpty())
-        Q_EMIT dataChanged(index(0), index(count() - 1), {Column, Line});
+        Q_EMIT dataChanged(index(0), index(count() - 1), {Column, Line, Screen});
     Q_EMIT widgetsEdited();
 }
 
-void Proxies::relocate(const QStringList &files, int dx, int dy)
+void Proxies::setPlacing(bool yes)
 {
-    if (!dx && !dy)
+    if (m_placing == yes)
         return;
-    QSet<QPoint> taken = widgetCells();
+    m_placing = yes;
+    Q_EMIT placingChanged();
+}
+
+void Proxies::setGrid(int column_count, int line_count, const QString &screen)
+{
+    const QSize size(std::max(1, column_count), std::max(1, line_count));
+    if (m_grids.value(screen) == size)
+        return;
+    m_grids.insert(screen, size);
+    arrange();
+    moved();
+}
+
+void Proxies::dropGrid(const QString &screen)
+{
+    // A desktop rebuilt for a screen that stays must keep its grid
+    for (const auto *s : QGuiApplication::screens())
+        if (s->name() == screen)
+            return;
+    if (m_grids.remove(screen)) {
+        arrange();
+        moved();
+    }
+}
+
+void Proxies::setMainScreen(const QString &screen)
+{
+    if (m_main == screen)
+        return;
+    m_main = screen;
+    Q_EMIT mainScreenChanged();
+    arrange();
+    moved();
+}
+
+void Proxies::relocate(const QStringList &files, int dx, int dy, const QString &screen)
+{
+    const QString goalScreen = shown(screen);
+    if (!dx && !dy && std::ranges::all_of(m_things, [&](const Vec &v) { return !files.contains(v.file) || v.screen == goalScreen; }))
+        return;
+    QSet<QPoint> taken = widgetCells(goalScreen);
     for (const Vec &v : std::as_const(m_things))
-        if (!files.contains(v.file))
+        if (!files.contains(v.file) && v.screen == goalScreen)
             taken.insert(v.spot);
+    const QSize room = grid(goalScreen);
+    setPlacing(true);
     for (Vec &v : m_things) {
         if (!files.contains(v.file))
             continue;
-        const QPoint goal(std::clamp(v.spot.x() + dx, 0, m_columnCount - 1), std::clamp(v.spot.y() + dy, 0, m_lineCount - 1));
-        if (const QRect r = freeBlock({1, 1}, goal, taken); !r.isNull())
-            v.spot = r.topLeft();
+        const QPoint goal(std::clamp(v.spot.x() + dx, 0, room.width() - 1), std::clamp(v.spot.y() + dy, 0, room.height() - 1));
+        const QRect r = freeBlock(goalScreen, {1, 1}, goal, taken);
+        if (r.isNull())
+            continue;
+        v.spot = r.topLeft();
+        v.screen = goalScreen;
         taken.insert(v.spot);
     }
     // From the first move all icons hold their places, or others would reshuffle
     for (const Vec &v : std::as_const(m_things))
         if (files.contains(v.file) || !m_spots.contains(v.file))
-            m_spots.insert(v.file, v.spot);
-    Q_EMIT dataChanged(index(0), index(count() - 1), {Column, Line});
+            m_spots.insert(v.file, {v.spot, stored(v.screen)});
+    Q_EMIT dataChanged(index(0), index(count() - 1), {Column, Line, Screen});
+    setPlacing(false);
     save();
 }
 
 void Proxies::arrangeIcons()
 {
-    m_spots.clear();
+    // Each screen tidies its own icons, so only the screen is remembered
+    m_spots.removeIf([](auto i) { return i->screen.isEmpty(); });
+    for (auto &s : m_spots)
+        s.cell = {-1, -1};
     arrange();
-    if (!m_things.isEmpty())
-        Q_EMIT dataChanged(index(0), index(count() - 1), {Column, Line});
+    moved();
     save();
 }
 
@@ -247,22 +305,24 @@ QVariantList Proxies::widgets() const
 {
     QVariantList a;
     for (const Block &w : m_widgets)
-        a << QVariantMap{{u"kind"_s, w.kind}, {u"text"_s, w.text}, {u"column"_s, w.area.x()}, {u"line"_s, w.area.y()}, {u"columns"_s, w.area.width()}, {u"lines"_s, w.area.height()}};
+        a << QVariantMap{{u"kind"_s, w.kind}, {u"text"_s, w.text}, {u"column"_s, w.area.x()}, {u"line"_s, w.area.y()}, {u"columns"_s, w.area.width()}, {u"lines"_s, w.area.height()}, {u"screen"_s, w.shownOn}};
     return a;
 }
 
-bool Proxies::addWidget(const QString &kind)
+bool Proxies::addWidget(const QString &kind, const QString &screen)
 {
     const QSize size = span(kind);
     if (size.isEmpty())
         return false;
-    const QSet<QPoint> taken = occupied();
+    const QString on = shown(screen);
+    const QSet<QPoint> taken = occupied(on);
+    const QSize room = grid(on);
     // Right column first, top down
-    for (int x = m_columnCount - size.width(); x >= 0; --x)
-        for (int y = 0; y + size.height() <= m_lineCount; ++y) {
+    for (int x = room.width() - size.width(); x >= 0; --x)
+        for (int y = 0; y + size.height() <= room.height(); ++y) {
             const QRect r(QPoint(x, y), size);
             if (std::ranges::none_of(cells(r), [&](const QPoint &p) { return taken.contains(p); })) {
-                m_widgets << Block{kind, {}, m_columnCount - size.width() - x, y, r};
+                m_widgets << Block{kind, {}, room.width() - size.width() - x, y, r, stored(on), on};
                 Q_EMIT widgetsEdited();
                 save();
                 return true;
@@ -284,10 +344,11 @@ QRect Proxies::widgetPlace(int i, int column, int line) const
 {
     if (i < 0 || i >= m_widgets.size())
         return {};
-    QSet<QPoint> taken = occupied();
+    const QString on = m_widgets[i].shownOn;
+    QSet<QPoint> taken = occupied(on);
     for (const QPoint &p : cells(m_widgets[i].area))
         taken.remove(p);
-    const QRect r = freeBlock(m_widgets[i].area.size(), {column, line}, taken);
+    const QRect r = freeBlock(on, m_widgets[i].area.size(), {column, line}, taken);
     return r.isNull() ? m_widgets[i].area : r;
 }
 
@@ -299,11 +360,13 @@ void Proxies::moveWidget(int i, int column, int line)
     // Icons hold their places, or unsaved ones would fill the gap left behind
     for (const Vec &v : std::as_const(m_things))
         if (!m_spots.contains(v.file))
-            m_spots.insert(v.file, v.spot);
+            m_spots.insert(v.file, {v.spot, stored(v.screen)});
     m_widgets[i].area = r;
-    m_widgets[i].right = m_columnCount - r.width() - r.x();
+    m_widgets[i].right = grid(m_widgets[i].shownOn).width() - r.width() - r.x();
     m_widgets[i].line = r.y();
+    setPlacing(true);
     Q_EMIT widgetsEdited();
+    setPlacing(false);
     save();
 }
 
@@ -316,24 +379,29 @@ void Proxies::setNote(int i, const QString &text)
     save();
 }
 
-void Proxies::place(const QString &file, const QPoint &goal)
+void Proxies::place(const QString &file, const QPoint &goal, const QString &screen)
 {
-    QSet<QPoint> taken = widgetCells();
+    const QString on = shown(screen);
+    QSet<QPoint> taken = widgetCells(on);
     for (const Vec &v : std::as_const(m_things))
-        if (v.file != file)
+        if (v.file != file && v.screen == on)
             taken.insert(v.spot);
-    const QRect r = freeBlock({1, 1}, goal, taken);
+    const QRect r = freeBlock(on, {1, 1}, goal, taken);
     if (r.isNull())
         return;
     for (const Vec &v : std::as_const(m_things))
         if (v.file != file && !m_spots.contains(v.file))
-            m_spots.insert(v.file, v.spot);
-    m_spots.insert(file, r.topLeft());
+            m_spots.insert(v.file, {v.spot, stored(v.screen)});
+    m_spots.insert(file, {r.topLeft(), stored(on)});
     for (Vec &v : m_things)
-        if (v.file == file)
+        if (v.file == file) {
             v.spot = r.topLeft();
+            v.screen = on;
+        }
+    setPlacing(true);
     if (!m_things.isEmpty())
-        Q_EMIT dataChanged(index(0), index(count() - 1), {Column, Line});
+        Q_EMIT dataChanged(index(0), index(count() - 1), {Column, Line, Screen});
+    setPlacing(false);
     save();
 }
 
@@ -388,18 +456,20 @@ bool Proxies::clipboardHasFiles() const
     return d && d->hasUrls();
 }
 
-void Proxies::insert()
+void Proxies::insert(const QString &screen)
 {
     const auto *d = QGuiApplication::clipboard()->mimeData();
     if (!d || !d->hasUrls())
         return;
     const bool cutOut = d->data(u"application/x-kde-cutselection"_s).startsWith('1') || d->data(u"x-special/gnome-copied-files"_s).startsWith("cut");
-    receive(d->urls(), cutOut);
+    // Pasted files start at the top left of the desktop that was asked
+    const bool elsewhere = shown(screen) != m_main;
+    receive(d->urls(), cutOut, elsewhere ? 0 : -1, elsewhere ? 0 : -1, screen);
     if (cutOut)
         QGuiApplication::clipboard()->clear();
 }
 
-void Proxies::receive(const QList<QUrl> &a, bool shouldRelocate, int column, int line)
+void Proxies::receive(const QList<QUrl> &a, bool shouldRelocate, int column, int line, const QString &screen)
 {
     QList<QUrl> foreign;
     for (const QUrl &u : a)
@@ -410,15 +480,11 @@ void Proxies::receive(const QList<QUrl> &a, bool shouldRelocate, int column, int
     const QUrl goal = QUrl::fromLocalFile(m_folder);
     auto *j = shouldRelocate ? KIO::move(foreign, goal, KIO::HideProgressInfo) : KIO::copy(foreign, goal, KIO::HideProgressInfo);
     j->setAutoRename(true);
-    m_dropSpot = {column, line};
-    if (column >= 0 && line >= 0)
-        connect(j, &KIO::CopyJob::copyingDone, this, [this](KIO::Job *, const QUrl &, const QUrl &to) {
-            if (to.adjusted(QUrl::RemoveFilename | QUrl::StripTrailingSlash) != QUrl::fromLocalFile(m_folder))
-                return;
-            // Several files take free cells around the drop, one after another
-            load();
-            place(to.fileName(), m_dropSpot);
-        });
+    m_dropSpot = {{column, line}, stored(shown(screen))};
+    connect(j, &KJob::result, this, [this] {
+        load();
+        m_dropSpot = {{-1, -1}, {}};
+    });
     watchJob(j);
 }
 
@@ -430,11 +496,11 @@ bool Proxies::relocates(const QList<QUrl> &a, const QString &destination, bool m
     return (k & Qt::ShiftModifier) || QStorageInfo(a.first().toLocalFile()).device() == QStorageInfo(destination).device();
 }
 
-void Proxies::dropped(const QList<QUrl> &a, bool mayMove, int column, int line)
+void Proxies::dropped(const QList<QUrl> &a, bool mayMove, int column, int line, const QString &screen)
 {
     // Program entries of the system are shortcuts, never moved away
     const bool ours = std::ranges::all_of(a, [](const QUrl &u) { return !u.isLocalFile() || QFileInfo(u.toLocalFile()).isWritable(); });
-    receive(a, ours && relocates(a, m_folder, mayMove), column, line);
+    receive(a, ours && relocates(a, m_folder, mayMove), column, line, screen);
 }
 
 bool Proxies::takes(const QString &file) const
@@ -465,7 +531,7 @@ bool Proxies::dropOnto(const QList<QUrl> &a, const QString &file, bool mayMove)
     return true;
 }
 
-bool Proxies::addShortcut(const QString &program, int column, int line)
+bool Proxies::addShortcut(const QString &program, int column, int line, const QString &screen)
 {
     const KService::Ptr s = KService::serviceByDesktopName(program);
     if (!s)
@@ -482,11 +548,11 @@ bool Proxies::addShortcut(const QString &program, int column, int line)
     QFile::setPermissions(target, QFileDevice::ReadOwner | QFileDevice::WriteOwner | QFileDevice::ExeOwner | QFileDevice::ReadGroup | QFileDevice::ReadOther);
     load();
     if (column >= 0 && line >= 0)
-        place(name, {column, line});
+        place(name, {column, line}, screen);
     return true;
 }
 
-QString Proxies::newFolder()
+QString Proxies::newFolder(const QString &screen)
 {
     const QDir d(m_folder);
     QString name = tr("New folder");
@@ -497,6 +563,8 @@ QString Proxies::newFolder()
         return {};
     }
     load();
+    if (shown(screen) != m_main)
+        place(name, {0, 0}, screen);
     return name;
 }
 
@@ -530,10 +598,14 @@ void Proxies::save() const
     QJsonObject o;
     for (const Vec &v : m_things)
         if (const auto m = m_spots.constFind(v.file); m != m_spots.cend())
-            o.insert(v.file, QJsonArray{m->x(), m->y()});
+            o.insert(v.file, m->screen.isEmpty() ? QJsonArray{m->cell.x(), m->cell.y()} : QJsonArray{m->cell.x(), m->cell.y(), m->screen});
     QJsonArray widgets;
-    for (const Block &w : m_widgets)
-        widgets << QJsonObject{{u"kind"_s, w.kind}, {u"right"_s, w.right}, {u"line"_s, w.line}, {u"text"_s, w.text}};
+    for (const Block &w : m_widgets) {
+        QJsonObject b{{u"kind"_s, w.kind}, {u"right"_s, w.right}, {u"line"_s, w.line}, {u"text"_s, w.text}};
+        if (!w.screen.isEmpty())
+            b.insert(u"screen"_s, w.screen);
+        widgets << b;
+    }
     QDir().mkpath(QFileInfo(m_memory).path());
     QSaveFile f(m_memory);
     if (!f.open(QIODevice::WriteOnly) || f.write(QJsonDocument(QJsonObject{{u"version"_s, 1}, {u"icons"_s, o}, {u"widgets"_s, widgets}}).toJson()) < 0 || !f.commit())

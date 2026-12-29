@@ -13,7 +13,8 @@ Item {
         id: dropArea
         anchors.fill: parent
         onDropped: d => {
-            if (d.source) return
+            // Own items must not land here again
+            if (d.formats.includes("application/x-leven-shelf")) return
             Computer.clipboard = false
             if (d.hasUrls) Stashed.addFiles(d.urls); else if (d.hasText) Stashed.addText(d.text)
             d.accept(Qt.CopyAction)
