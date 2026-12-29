@@ -41,7 +41,7 @@ Item {
                     ShapePath {
                         strokeColor: Tokens.accent; strokeWidth: 3; fillColor: "transparent"; capStyle: ShapePath.RoundCap
                         trim.end: r.o.success ? 1 : 0
-                        Behavior on trim.end { NumberAnimation { duration: Tokens.reduceMotion ? 0 : 360; easing.type: Easing.InOutCubic } }
+                        Behavior on trim.end { NumberAnimation { duration: Tokens.durationLarge; easing.type: Easing.BezierSpline; easing.bezierCurve: Tokens.moveCurve } }
                         PathRectangle { x: 1.5; y: 1.5; width: photo.width + 7; height: photo.height + 7; radius: Tokens.radiusM + 4 }
                     }
                 }

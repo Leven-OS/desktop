@@ -19,8 +19,15 @@ KWin.SceneEffect {
     readonly property var texts: nas && nas.texts ? nas.texts : ({ addButton: "Add desktop", closeAction: "Close window", removeButton: "Remove desktop", blankMessage: "No open windows" })
     property bool opened: false
     // 0 = windows in place, 1 = spread in the overview
-    property real procedure: opened ? 1 : 0
-    Behavior on procedure { NumberAnimation { duration: Kirigami.Units.longDuration; easing.type: Easing.OutCubic } }
+    property real procedure: 0
+    // Durations and curves come from tokens.json; the system speed factor scales them
+    onOpenedChanged: {
+        motion.stop()
+        motion.to = opened ? 1 : 0
+        motion.duration = Kirigami.Units.longDuration * (opened ? @MOTION_LARGE@ : @MOTION_MEDIUM@) / 200
+        motion.start()
+    }
+    NumberAnimation { id: motion; target: effect; property: "procedure"; easing.type: Easing.BezierSpline; easing.bezierCurve: [0.3, 0, 0.1, 1, 1, 1] }
     onProcedureChanged: if (procedure === 0 && !opened) visible = false
 
     function toggle() { if (opened) opened = false; else { takeColors(); visible = true; opened = true } }

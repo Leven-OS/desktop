@@ -21,5 +21,10 @@
   <message><source>Cancel</source><translation>Zrušit</translation></message>
   <message><source>Checking…</source><translation>Ověřuji…</translation></message>
   <message><source>Allow</source><translation>Povolit</translation></message>
+  <message><source>Confirm it with your PIN</source><translation>Potvrďte to svým PINem</translation></message>
+  <message><source>Your PIN</source><translation>Váš PIN</translation></message>
+  <message><source>PIN of %1</source><translation>PIN uživatele %1</translation></message>
+  <message><source>The PIN didn't match. Try again.</source><translation>PIN nesouhlasí. Zkuste to znovu.</translation></message>
+  <message><source>Use password</source><translation>Použít heslo</translation></message>
 </context>
 </TS>

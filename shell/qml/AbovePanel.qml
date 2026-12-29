@@ -30,7 +30,7 @@ Window {
     function closeUp() { delay.stop(); leaving.stop(); visible = false; windows = []; byClick = false; element = null }
     function forget(p) { if (above.goal === p) { closeUp(); above.goal = null } }
     function restore() { if (!above.goal) return closeUp(); if (visible) { windows = above.supplier(); if (!windows.length && byClick) closeUp() } }
-    function reveal() { if (!above.goal) return closeUp(); element = above.goal; label = above.name; windows = above.supplier(); visible = true; Qt.callLater(align) }
+    function reveal() { if (!above.goal) return closeUp(); element = above.goal; label = above.name; windows = above.supplier(); if (!visible) appear.restart(); visible = true; Qt.callLater(align) }
     function align() { Frame.clicking(window, windows.length ? Qt.rect(area.x, area.y, area.width, area.height) : Qt.rect(0, 0, 1, 1)); Glass.blur(window, visible ? Qt.rect(area.x, area.y, card.width, card.height) : Qt.rect(0, 0, 0, 0), Tokens.radiusL, false) }
     QtObject { id: above; property Item goal: null; property string name; property var supplier: () => [] }
     Timer { id: delay; interval: 450; onTriggered: window.reveal() }
@@ -42,8 +42,10 @@ Window {
         id: area
         x: card.place; y: Tokens.shadowOverhang; width: card.width; height: window.toPanel - y
         HoverHandler { id: overCard; blocking: false; onHoveredChanged: if (hovered) leaving.stop(); else leaving.restart() }
+        Appear { id: appear; item: card; shift: slide; from: Tokens.entranceOffset }
         Area {
             id: card
+            transform: Translate { id: slide }
             readonly property real center: window.element ? window.element.mapToItem(null, window.element.width / 2, 0).x : 0
             readonly property int place: Math.round(Math.max(Tokens.sizeSpace, Math.min(window.width - width - Tokens.sizeSpace, center - width / 2)))
             width: window.windows.length ? series.width + 2 * Tokens.space1 : hintLabel.width + 2 * Tokens.space3
@@ -60,24 +62,17 @@ Window {
                 Repeater {
                     // A count, not an array: an array rebuilds thumbnails on title change and loses clicks
                     model: window.windows.length
-                    delegate: PushButton {
+                    delegate: WindowCard {
                         id: entry
                         required property int index
                         readonly property var details: window.windows[index] ?? ({ label: "", icon: "", uuid: "", is_active: false, dismissed: true })
-                        width: window.tabWidth; height: 164
+                        width: window.tabWidth
                         backdrop: details.is_active ? Tokens.is_active : "transparent"
-                        hintLabel: details.label
+                        label: details.label; icon: details.icon; uuid: details.uuid; dismissed: details.dismissed
+                        closable: true; live: window.visible
                         onTapped: { window.selection(details.index); window.closeUp() }
                         onMiddle: window.closeWindow(details.index)
-                        Icon { id: smallIcon; x: Tokens.space2; y: 9; sourceRef: entry.details.icon; extent: 18 }
-                        TextLabel { anchors { left: smallIcon.right; right: cross.left; leftMargin: Tokens.space2; rightMargin: Tokens.space1; verticalCenter: smallIcon.verticalCenter } elide: Text.ElideRight; text: entry.details.label }
-                        IconButton { id: cross; anchors { right: parent.right; rightMargin: 4 } y: 4; width: 28; height: 28; character: "closeAction"; extent: 14; hintLabel: qsTr("Close"); onTapped: window.closeWindow(entry.details.index) }
-                        Cutout {
-                            anchors { fill: parent; margins: Tokens.space2; topMargin: 36 }
-                            Rectangle { anchors.fill: parent; color: Tokens.lowered }
-                            Icon { visible: !image.item || !image.item.done; anchors.centerIn: parent; sourceRef: entry.details.icon; extent: 48; opacity: entry.details.dismissed ? 0.6 : 1 }
-                            Loader { id: image; anchors.fill: parent; active: window.visible && !entry.details.dismissed && entry.details.uuid !== ""; source: "WindowPreview.qml"; onLoaded: item.window = entry.details.uuid }
-                        }
+                        onClosing: window.closeWindow(details.index)
                     }
                 }
             }

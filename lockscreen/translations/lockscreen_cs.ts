@@ -32,6 +32,10 @@
   <message><source>Unlock</source><translation>Odemknout</translation></message>
   <message><source>Caps Lock is on.</source><translation>Je zapnutý Caps Lock.</translation></message>
   <message><source>Sleep</source><translation>Uspat</translation></message>
+  <message><source>PIN</source><translation>PIN</translation></message>
+  <message><source>Use password</source><translation>Použít heslo</translation></message>
+  <message><source>Wrong PIN. Try again.</source><translation>Špatný PIN. Zkuste to znovu.</translation></message>
+  <message><source>dddd, MMMM d</source><translation>dddd d. MMMM</translation></message>
 </context>
 <context><name>Music</name>
   <message><source>Previous</source><translation>Předchozí</translation></message>

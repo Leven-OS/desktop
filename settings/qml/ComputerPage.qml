@@ -22,6 +22,15 @@ SettingsPage {
         Group {
             label: qsTr("Hardware")
             Repeater { model: Computer.hardwareParts; delegate: DetailRow { required property var modelData; label: modelData.label; value: modelData.value } }
+            SwitcherRow {
+                visible: CompressedMemory.available; width: page.contentBreadth; enabled: !CompressedMemory.busy
+                character: "grid"; label: qsTr("Compressed memory"); description: qsTr("Fits more open apps into memory. Changing it needs the administrator's password.")
+                is_on: CompressedMemory.isOn; onChange: yes => CompressedMemory.set(yes)
+            }
+        }
+        Notice {
+            text: CompressedMemory.error === "" ? "" : CompressedMemory.error === "memory" ? qsTr("Too much is open to turn it off. Close some apps and try again.") : qsTr("The change didn't work. Try it again.")
+            onClosed: CompressedMemory.closeError()
         }
         Group {
             visible: Computer.drives.length > 0

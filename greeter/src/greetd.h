@@ -11,6 +11,7 @@ class Greetd : public QObject
     Q_PROPERTY(Status status READ status NOTIFY changed)
     Q_PROPERTY(QString question READ question NOTIFY changed)
     Q_PROPERTY(bool isSecret READ isSecret NOTIFY changed)
+    Q_PROPERTY(bool pin READ pin NOTIFY changed)
     Q_PROPERTY(QString message READ message NOTIFY changed)
 public:
     enum Status { IdleTime, Waiting, Asking, Verifying, WithoutPassword, Allowed, Launches, Unreachable };
@@ -19,6 +20,7 @@ public:
     Status status() const { return m_status; }
     QString question() const { return m_question; }
     bool isSecret() const { return m_isSecret; }
+    bool pin() const { return m_question.startsWith(QLatin1String("PIN")); }
     QString message() const { return m_message; }
     Q_INVOKABLE void begin(const QString &user_time);
     Q_INVOKABLE void respond(const QString &text);

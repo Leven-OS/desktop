@@ -60,7 +60,7 @@ void Windows::upload()
     // Wait for both, or the script loads twice at startup
     if (m_space < 0 || m_toolRow.isEmpty())
         return;
-    const QByteArray script = (contents(u"shared.js"_s) + contents(u"spaces.js"_s) + contents(u"dragging.js"_s) + contents(u"island.js"_s))
+    const QByteArray script = (contents(u"shared.js"_s) + contents(u"spaces.js"_s) + contents(u"dragging.js"_s) + contents(u"assist.js"_s) + contents(u"island.js"_s))
         .replace("%SPACE%", QByteArray::number(m_space)).replace("%TOOL_ROW%", m_toolRow.toUtf8()).replace("%SHELL%", m_id.toUtf8() + ".Shell");
     const QString path = QStandardPaths::writableLocation(QStandardPaths::RuntimeLocation) + u"/"_s + m_name + u".js"_s;
     // After a shell crash the old script stays in KWin; its name is on the file's first line
@@ -155,6 +155,7 @@ void Windows::proved(const QJsonObject &todo)
 
 void Windows::detectActive() { proved({{u"co"_s, u"reveal"_s}}); }
 void Windows::place(const QString &window, int tiling, int cast) { proved({{u"co"_s, u"place"_s}, {u"window"_s, window}, {u"tiling"_s, tiling}, {u"cast"_s, cast}, {u"space"_s, m_space}}); }
+void Windows::fill(const QString &window, const QString &zone) { proved({{u"co"_s, u"fill"_s}, {u"window"_s, window}, {u"zone"_s, QJsonDocument::fromJson(zone.toUtf8()).object()}, {u"space"_s, m_space}}); }
 void Windows::release(const QString &window) { proved({{u"co"_s, u"vacant"_s}, {u"window"_s, window}}); }
 void Windows::hideWindow(const QString &window) { proved({{u"co"_s, u"hideWindow"_s}, {u"window"_s, window}}); }
 
@@ -202,27 +203,35 @@ void Windows::setMotion(bool limit)
     if (m_motion)
         return;
     m_motion = true;
-    turnOnEffect(u".motion"_s, u"maximize"_s);
-    turnOnEffect(u".overview"_s, u"overview"_s);
+    // Desktop icons and widgets are shared, so only windows slide between desktops
+    KConfigGroup slide = KSharedConfig::openConfig(u"kwinrc"_s)->group(u"Effect-slide"_s);
+    if (!slide.hasKey("SlideBackground")) {
+        slide.writeEntry("SlideBackground", false);
+        slide.sync();
+        effects(u"reconfigureEffect"_s, u"slide"_s);
+    }
+    turnOnEffect(u".motion"_s, {u"maximize"_s, u"scale"_s});
+    turnOnEffect(u".overview"_s, {u"overview"_s});
 }
 
-void Windows::turnOnEffect(const QString &name, const QString &spot)
+void Windows::turnOnEffect(const QString &name, const QStringList &spots)
 {
     const QString nas = m_id + name;
     auto *waiting = new QDBusPendingCallWatcher(effects(u"loadEffect"_s, nas), this);
-    connect(waiting, &QDBusPendingCallWatcher::finished, this, [waiting, nas, spot] {
+    connect(waiting, &QDBusPendingCallWatcher::finished, this, [waiting, nas, spots] {
         const QDBusPendingReply<bool> answer = *waiting;
         waiting->deleteLater();
         KConfigGroup group = KSharedConfig::openConfig(u"kwinrc"_s)->group(u"Plugins"_s);
         // From the second login KWin loads it itself and rejects it again
-        if (answer.isError() || !answer.value()) {
-            if (!group.readEntry(nas + u"Enabled"_s, false))
-                qWarning("KWin did not accept effect %s: %s", qUtf8Printable(nas), qUtf8Printable(answer.error().message()));
+        if ((answer.isError() || !answer.value()) && !group.readEntry(nas + u"Enabled"_s, false)) {
+            qWarning("KWin did not accept effect %s: %s", qUtf8Printable(nas), qUtf8Printable(answer.error().message()));
             return;
         }
-        effects(u"unloadEffect"_s, spot);
+        for (const QString &spot : spots) {
+            effects(u"unloadEffect"_s, spot);
+            group.writeEntry(spot + u"Enabled"_s, false);
+        }
         group.writeEntry(nas + u"Enabled"_s, true);
-        group.writeEntry(spot + u"Enabled"_s, false);
         group.sync();
     });
 }

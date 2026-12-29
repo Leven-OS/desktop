@@ -2,13 +2,21 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "permissions.h"
 #include "appimage.h"
+#include "deb.h"
+#include "debplan.h"
+#include "installed.h"
 #include "windows.h"
+#include <KIO/ApplicationLauncherJob>
 #include <KService>
 #include <QCollator>
+#include <QCoreApplication>
+#include <QFileInfo>
 #include <QFile>
 #include <QProcess>
+#include <QPointer>
 #include <QSet>
 #include <QStandardPaths>
+#include <QThreadPool>
 #include <algorithm>
 
 using namespace Qt::StringLiterals;
@@ -158,24 +166,85 @@ void Access::load()
 {
     QVariantList v;
     QSet<QString> appimage, hadDraft;
+    QHash<QString, QString> packaged;
     for (const auto &a : AppImage::list())
         appimage << a.id;
+    for (const auto &p : Deb::list())
+        for (const auto &x : p.entries)
+            packaged.insert(QFileInfo(x.launcher).completeBaseName(), u"deb:"_s + p.id);
     // A Windows program may have several menu entries but one set of permissions
     for (const auto &p : Windows::list())
-        v << QVariantMap{{u"id"_s, u"windows:"_s + p.id}, {u"label"_s, p.label}, {u"icon"_s, p.icon()}, {u"kind"_s, u"windows"_s}};
+        v << QVariantMap{{u"id"_s, u"windows:"_s + p.id}, {u"label"_s, p.label}, {u"icon"_s, p.icon()}, {u"kind"_s, u"windows"_s}, {u"store"_s, u"windows:"_s + p.id}};
     for (const auto &s : KService::allServices()) {
         const QString id = s->desktopEntryName();
         const QString flatpak = s->property<QString>(u"X-Flatpak"_s);
         const QString key = flatpak.isEmpty() ? id : flatpak;
-        if (!s->isApplication() || s->noDisplay() || !s->showInCurrentDesktop() || id.startsWith("windows-"_L1) || id.startsWith(QLatin1String(PROJECT_ID)) || hadDraft.contains(key))
+        if (!s->isApplication() || s->noDisplay() || !s->showInCurrentDesktop() || id.startsWith("windows-"_L1) || hadDraft.contains(key))
             continue;
         hadDraft << key;
-        v << QVariantMap{{u"id"_s, key}, {u"label"_s, s->name()}, {u"icon"_s, s->icon()}, {u"kind"_s, !flatpak.isEmpty() ? u"flatpak"_s : appimage.contains(id) ? u"appimage"_s : u"system"_s}};
+        const QString kind = !flatpak.isEmpty() ? u"flatpak"_s : appimage.contains(id) ? u"appimage"_s : u"system"_s;
+        v << QVariantMap{{u"id"_s, key}, {u"label"_s, s->name()}, {u"icon"_s, s->icon()}, {u"kind"_s, kind}, {u"store"_s, packaged.value(id, kind == "system"_L1 ? QString() : key)}, {u"launcher"_s, id}};
     }
     const QCollator c;
     std::sort(v.begin(), v.end(), [&c](const QVariant &a, const QVariant &b) { return c.compare(a.toMap()[u"label"_s].toString(), b.toMap()[u"label"_s].toString()) < 0; });
     m_list = v;
     Q_EMIT listChanged();
+    describe();
+}
+
+// Package of each system app, asked in the background
+void Access::describe()
+{
+    QThreadPool::globalInstance()->start([ja = QPointer(this), apps = Installed::collect()]() mutable {
+        Installed::describe(apps);
+        QMetaObject::invokeMethod(qApp, [ja, apps] {
+            if (!ja)
+                return;
+            QHash<QString, Installed::App> known;
+            for (const auto &a : apps)
+                known.insert(a.id, a);
+            for (auto &x : ja->m_list) {
+                auto m = x.toMap();
+                const auto a = known.constFind(m[u"launcher"_s].toString());
+                if (a == known.cend() || m[u"kind"_s] != "system"_L1)
+                    continue;
+                if (a->package.isEmpty() && !a->kind.isEmpty()) {
+                    m[u"kind"_s] = a->kind;
+                    if (Installed::isRemovable(*a))
+                        m[u"store"_s] = u"byhand:"_s + a->id;
+                }
+                if (!a->package.isEmpty())
+                    m.insert({{u"store"_s, u"apt:"_s + a->package}, {u"version"_s, a->version}, {u"system"_s, a->system}, {u"protect"_s, Deb::isSystemPart(a->package)}});
+                x = m;
+                if (ja->m_revealed[u"id"_s] == m[u"id"_s]) {
+                    ja->m_revealed.insert(m);
+                    Q_EMIT ja->changed();
+                }
+            }
+            // AppImage files without a menu entry
+            for (const auto &a : apps)
+                if (a.id.startsWith(u'/'))
+                    ja->m_list << QVariantMap{{u"id"_s, a.id}, {u"label"_s, a.label}, {u"icon"_s, a.icon}, {u"kind"_s, a.kind}, {u"launcher"_s, a.id},
+                                              {u"store"_s, Installed::isRemovable(a) ? u"byhand:"_s + a.id : QString()}};
+            const QCollator c;
+            std::sort(ja->m_list.begin(), ja->m_list.end(), [&c](const QVariant &a, const QVariant &b) { return c.compare(a.toMap()[u"label"_s].toString(), b.toMap()[u"label"_s].toString()) < 0; });
+            Q_EMIT ja->listChanged();
+        }, Qt::QueuedConnection);
+    });
+}
+
+void Access::removeInStore()
+{
+    const QString id = m_revealed[u"store"_s].toString();
+    if (!id.isEmpty() && !QProcess::startDetached(u"leven-store"_s, {u"remove:"_s + id})) {
+        m_error = tr("The App Store couldn't be opened.");
+        Q_EMIT changed();
+    }
+}
+
+void Access::openApp() const
+{
+    Installed::open(m_revealed[u"launcher"_s].toString());
 }
 
 void Access::reveal(const QString &id)

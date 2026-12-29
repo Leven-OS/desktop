@@ -12,7 +12,7 @@ void Request::apply(const QString &message, const QString &program, const QStrin
     m_people = people;
     m_specifics = specifics;
     m_chosenOne = m_isBad = 0;
-    m_verifying = false;
+    m_verifying = m_pin = false;
     Q_EMIT changed();
     Q_EMIT chosenChanged();
 }
@@ -48,4 +48,11 @@ void Request::result(bool matches)
     ++m_isBad;
     Q_EMIT changed();
     Q_EMIT mismatch();
+}
+
+void Request::asked(bool pin)
+{
+    m_pin = pin;
+    m_verifying = false;
+    Q_EMIT changed();
 }

@@ -121,6 +121,7 @@
   <message><source>Quick settings</source><translation>Rychlé nastavení</translation></message>
   <message><source>%1 %</source><translation>%1 %</translation></message>
   <message><source>Menu</source><translation>Menu</translation></message>
+  <message><source>ddd M/d</source><translation>ddd d. M.</translation></message>
 </context>
 <context><name>Menu</name>
   <message><source>Pinned</source><translation>Připnuté</translation></message>
@@ -212,6 +213,7 @@
 </context>
 <context><name>SoundOutputs</name>
   <message><source>No sound device was found.</source><translation>Nenašlo se žádné zvukové zařízení.</translation></message>
+  <message><source>No microphone was found.</source><translation>Nenašel se žádný mikrofon.</translation></message>
 </context>
 <context><name>Quick</name>
   <message><source>Phone</source><translation>Telefon</translation></message>
@@ -243,6 +245,10 @@
         <source>Power</source>
         <translation>Napájení</translation>
     </message>
+    <message>
+        <source>Brightness</source>
+        <translation>Jas</translation>
+    </message>
 </context>
 <context><name>Sidebar</name>
   <message><source>Calendar</source><translation>Kalendář</translation></message>
@@ -262,6 +268,8 @@
   <message><source>Nothing new. Do not disturb is on.</source><translation>Nic nového. Je zapnuté Nerušit.</translation></message>
   <message><source>Nothing new.</source><translation>Nic nového.</translation></message>
   <message><source>Notifications are not available.</source><translation>Oznámení nejsou dostupná.</translation></message>
+  <message><source>ddd M/d</source><translation>ddd d. M.</translation></message>
+  <message><source>MMMM d</source><translation>d. MMMM</translation></message>
 </context>
 <context><name>Activities</name>
   <message><source>Alarm</source><translation>Budík</translation></message>
@@ -277,6 +285,17 @@
   <message numerus="yes"><source>%n more</source><translation><numerusform>ještě %n</numerusform><numerusform>ještě %n</numerusform><numerusform>ještě %n</numerusform></translation></message>
   <message><source>Done</source><translation>Hotovo</translation></message>
   <message><source>%1 %</source><translation>%1 %</translation></message>
+  <message numerus="yes"><source>about %n h left</source><translation><numerusform>zbývá asi %n hodina</numerusform><numerusform>zbývají asi %n hodiny</numerusform><numerusform>zbývá asi %n hodin</numerusform></translation></message>
+  <message numerus="yes"><source>about %n min left</source><translation><numerusform>zbývá asi %n minuta</numerusform><numerusform>zbývají asi %n minuty</numerusform><numerusform>zbývá asi %n minut</numerusform></translation></message>
+  <message numerus="yes"><source>about %n s left</source><translation><numerusform>zbývá asi %n sekunda</numerusform><numerusform>zbývají asi %n sekundy</numerusform><numerusform>zbývá asi %n sekund</numerusform></translation></message>
+  <message><source>%1 of %2</source><translation>%1 z %2</translation></message>
+  <message numerus="yes"><source>%n file(s)</source><translation><numerusform>%n souboru</numerusform><numerusform>%n souborů</numerusform><numerusform>%n souborů</numerusform></translation></message>
+  <message><source>Paused</source><translation>Pozastaveno</translation></message>
+  <message><source>Open folder</source><translation>Otevřít složku</translation></message>
+  <message><source>Resume</source><translation>Pokračovat</translation></message>
+  <message><source>Pause</source><translation>Pozastavit</translation></message>
+  <message><source>In progress</source><translation>Probíhá</translation></message>
+  <message><source>Open</source><translation>Otevřít</translation></message>
 </context>
 <context><name>Notice</name>
   <message><source>Touchpad on</source><translation>Touchpad zapnutý</translation></message>
@@ -382,7 +401,8 @@
   <message><source>Add widget: Clock</source><translation>Přidat widget Hodiny</translation></message>
   <message><source>Add widget: Calendar</source><translation>Přidat widget Kalendář</translation></message>
   <message><source>Add widget: Note</source><translation>Přidat widget Poznámka</translation></message>
-  <message><source>Edit widgets</source><translation>Upravit widgety</translation></message>
+  <message><source>Remove widget</source><translation>Odebrat widget</translation></message>
+  <message><source>There is no room for the widget. Make space on the desktop first.</source><translation>Na widget není místo. Nejdřív na ploše uvolněte prostor.</translation></message>
   <message><source>New folder</source><translation>Nová složka</translation></message>
   <message><source>Paste</source><translation>Vložit</translation></message>
   <message><source>Arrange icons</source><translation>Uspořádat ikony</translation></message>
@@ -395,17 +415,18 @@
   <message><source>Put on the Shelf</source><translation>Odložit na Odkladiště</translation></message>
   <message><source>Rename</source><translation>Přejmenovat</translation></message>
   <message><source>Move to trash</source><translation>Přesunout do koše</translation></message>
+  <message><source>The shortcut couldn't be created.</source><translation>Zástupce se nepodařilo vytvořit.</translation></message>
   <message><source>The folder couldn't be created.</source><translation>Složku se nepodařilo vytvořit.</translation></message>
   <message><source>A name can't contain a slash.</source><translation>Název nesmí obsahovat lomítko.</translation></message>
   <message><source>“%1” is already here.</source><translation>„%1“ už tady je.</translation></message>
   <message><source>The name couldn't be changed.</source><translation>Název se nepodařilo změnit.</translation></message>
 </context>
 <context><name>Widgets</name>
-  <message><source>Remove widget</source><translation>Odebrat widget</translation></message>
   <message><source>Note</source><translation>Poznámka</translation></message>
   <message><source>Write a note</source><translation>Napište si poznámku</translation></message>
   <message><source>Drag the widgets where you want them.</source><translation>Přetáhněte widgety, kam chcete.</translation></message>
   <message><source>Done</source><translation>Hotovo</translation></message>
+  <message><source>dddd, MMMM d</source><translation>dddd d. MMMM</translation></message>
 </context>
 <context><name>AbovePanel</name>
   <message><source>Close</source><translation>Zavřít</translation></message>
@@ -497,5 +518,11 @@
   <message><source>Open</source><translation>Otevřít</translation></message>
   <message><source>In 10 minutes</source><translation>Za 10 minut</translation></message>
   <message><source>Calendar</source><translation>Kalendář</translation></message>
+</context>
+<context><name>SnapAssist</name>
+  <message><source>Choose a window for the free space</source><translation>Vyberte okno pro volné místo</translation></message>
+</context>
+<context><name>WindowCard</name>
+  <message><source>Close</source><translation>Zavřít</translation></message>
 </context>
 </TS>

@@ -55,5 +55,6 @@ QtObject {
     readonly property Island island: Island { management: main.management }
     readonly property TilingBar toolRow: TilingBar {}
     readonly property Tiling tiling: Tiling {}
+    readonly property SnapAssist snapAssist: SnapAssist {}
     readonly property GlyphSelection chars: GlyphSelection {}
 }

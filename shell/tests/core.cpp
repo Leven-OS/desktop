@@ -293,6 +293,49 @@ private Q_SLOTS:
         QCOMPARE(spot(y, u"n.txt"_s), QPoint(0, 1));
         QCOMPARE(spot(y, u"a.txt"_s), QPoint(0, 2));
     }
+    void widgetsOnGrid()
+    {
+        QTemporaryDir d;
+        const QString folder = d.filePath(u"Plocha"_s), memory = d.filePath(u"plocha.json"_s);
+        QVERIFY(QDir().mkpath(folder));
+        { QFile s(folder + u"/a.txt"_s); QVERIFY(s.open(QIODevice::WriteOnly)); }
+        const auto cell = [](const Proxies &z, int i) { const auto w = z.widgets().at(i).toMap(); return QRect(w[u"column"_s].toInt(), w[u"line"_s].toInt(), w[u"columns"_s].toInt(), w[u"lines"_s].toInt()); };
+        const auto icon = [](const Proxies &z) { return QPoint(z.data(z.index(0), Proxies::Column).toInt(), z.data(z.index(0), Proxies::Line).toInt()); };
+        {
+            Proxies z(folder, memory);
+            z.setGrid(12, 8);
+            QVERIFY(z.addWidget(u"clock"_s));
+            QCOMPARE(cell(z, 0), QRect(9, 0, 3, 2));
+            QVERIFY(z.addWidget(u"calendar"_s));
+            QCOMPARE(cell(z, 1), QRect(9, 2, 3, 3));
+            // An icon cannot go under a widget, a widget cannot cover an icon
+            z.relocate({u"a.txt"_s}, 10, 0);
+            QVERIFY(!cell(z, 0).contains(icon(z)));
+            const QPoint held = icon(z);
+            z.moveWidget(1, held.x(), held.y());
+            QVERIFY(!cell(z, 1).contains(held));
+            QCOMPARE(icon(z), held);
+            z.moveWidget(0, 0, 4);
+            QCOMPARE(cell(z, 0), QRect(0, 4, 3, 2));
+            // A smaller screen moves it for now, the larger one brings it back
+            z.setGrid(5, 4);
+            QVERIFY(cell(z, 0).bottom() < 4);
+            z.setGrid(12, 8);
+            QCOMPARE(cell(z, 0), QRect(0, 4, 3, 2));
+            z.removeWidget(1);
+            z.setGrid(3, 2);
+            QVERIFY(!z.addWidget(u"calendar"_s));
+        }
+        Proxies z(folder, memory);
+        z.setGrid(12, 8);
+        QCOMPARE(z.widgets().size(), 1);
+        QCOMPARE(cell(z, 0), QRect(0, 4, 3, 2));
+        // Older pixel positions become cells
+        { QFile s(memory); QVERIFY(s.open(QIODevice::WriteOnly)); s.write(R"({"version":1,"widgets":[{"kind":"note","r":24,"y":208,"text":"x"}]})"); }
+        Proxies y(folder, memory);
+        y.setGrid(12, 8);
+        QCOMPARE(cell(y, 0), QRect(9, 2, 3, 2));
+    }
     void stash()
     {
         QTemporaryDir d;

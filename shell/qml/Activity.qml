@@ -18,6 +18,10 @@ QtObject {
     // Auto-hide delay, 0 = never
     property int forTime: 0
     property var buttonList: []
+    // Only in the opened island: what exactly, more lines and more buttons
+    property string what
+    property var facts: []
+    property var moreButtons: []
     property bool canOpen: false
     signal change()
     function open_up() {}

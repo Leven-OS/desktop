@@ -12,13 +12,24 @@ SettingsPage {
     readonly property var ja: Accounts.ja
     readonly property bool isWorking: Accounts.loaded && Accounts.is_running && ja.path !== undefined
 
+    property string onlineId
+    readonly property var onlineAccount: Online.accounts.find(a => a.id === onlineId)
+    function openOnline(id) { onlineId = id; cast = "online" }
+    // Removed elsewhere
+    onOnlineAccountChanged: if (cast === "online" && !onlineAccount) cast = ""
+    parts: ({ online: onlineAccount ? onlineAccount.name : "" })
+
+    Loader {
+        width: parent.width; visible: active; active: page.cast === "online" && !!page.onlineAccount
+        sourceComponent: OnlineAccount { account: page.onlineAccount ?? ({}); accounts: online; onRemoved: page.cast = "" }
+    }
     Explanation {
-        visible: Accounts.loaded && !page.isWorking
+        visible: page.cast === "" && Accounts.loaded && !page.isWorking
         headline: qsTr("Accounts can't be managed here.")
         text: qsTr("The system service AccountsService isn't available. Your account works, but its name, picture and password have to be changed elsewhere.")
     }
     Column {
-        visible: page.isWorking
+        visible: page.isWorking && page.cast === ""
         width: parent.width
         Rectangle {
             width: parent.width; height: 112; radius: Tokens.radiusM; color: Tokens.card
@@ -44,10 +55,12 @@ SettingsPage {
             CardRow { label: qsTr("Password"); description: qsTr("For signing in, unlocking the screen and allowing changes."); TextButton { enabled: !Accounts.working; text: qsTr("Change…"); hintLabel: qsTr("Change the password"); onTapped: secret.reveal(page.ja) } }
             SwitcherRow {
                 width: page.contentBreadth; enabled: Accounts.canBeAutomatic && !Accounts.working; opacity: Accounts.canBeAutomatic ? 1 : 0.45
-                label: qsTr("Sign in without a password"); description: Accounts.canBeAutomatic ? qsTr("The computer starts straight to your desktop. Anyone who turns it on gets to your files.") : qsTr("The sign-in screen of this system has to be set in Advanced system settings.")
+                label: qsTr("Sign in without a password"); description: Accounts.canBeAutomatic ? qsTr("The computer starts straight to your desktop. Anyone who turns it on gets to your files.") : Connection.hasAdvanced ? qsTr("The sign-in screen of this system has to be set in Advanced system settings.") : qsTr("This sign-in screen can't be set to skip the password.")
                 is_on: !!page.ja.automatic; onChange: yes => { if (yes) withoutPassword.open_up(); else Accounts.setAutomatic(page.ja.path, false) }
             }
         }
+        HelloGroup { breadth: page.contentBreadth }
+        OnlineAccounts { id: online; onOpened: id => page.openOnline(id) }
         Group {
             label: qsTr("Other people")
             Repeater {

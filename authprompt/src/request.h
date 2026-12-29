@@ -19,6 +19,8 @@ class Request : public QObject
     Q_PROPERTY(QVariantList specifics MEMBER m_specifics NOTIFY changed)
     Q_PROPERTY(bool verifying MEMBER m_verifying NOTIFY changed)
     Q_PROPERTY(int is_bad MEMBER m_isBad NOTIFY changed)
+    // The system asks for the PIN and not the password
+    Q_PROPERTY(bool pin MEMBER m_pin NOTIFY changed)
 public:
     using QObject::QObject;
     void apply(const QString &message, const QString &program, const QString &icon, const QVariantList &people, const QVariantList &specifics);
@@ -27,6 +29,8 @@ public:
     Q_INVOKABLE void respond(const QString &secret);
     Q_INVOKABLE void cancel() { Q_EMIT cancelled(); }
     void result(bool matches);
+    // A new question ends the waiting for the previous answer
+    void asked(bool pin);
 Q_SIGNALS:
     void changed();
     void chosenChanged();
@@ -38,5 +42,5 @@ private:
     QString m_message, m_program, m_icon;
     QVariantList m_people, m_specifics;
     int m_chosenOne = 0, m_isBad = 0;
-    bool m_verifying = false;
+    bool m_verifying = false, m_pin = false;
 };

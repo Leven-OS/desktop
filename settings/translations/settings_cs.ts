@@ -167,6 +167,8 @@
   <message><source>Arranging windows</source><translation>Rozmístění oken</translation></message>
   <message><source>Snap to edges</source><translation>Přichytávat k okrajům</translation></message>
   <message><source>Drag a window to an edge or corner to fill that part of the screen.</source><translation>Okno přetažené ke kraji nebo do rohu vyplní tu část obrazovky.</translation></message>
+  <message><source>Offer other windows</source><translation>Nabízet ostatní okna</translation></message>
+  <message><source>After snapping a window, pick another one for the free space.</source><translation>Po přichycení okna si vyberete další do volného místa.</translation></message>
   <message><source>Layouts while dragging</source><translation>Rozvržení při tažení</translation></message>
   <message><source>A strip with layouts appears at the top of the screen.</source><translation>Nahoře na obrazovce se ukáže lišta s rozvržením oken.</translation></message>
   <message><source>Spacing</source><translation>Mezery</translation></message>
@@ -189,12 +191,6 @@
   <message><source>Higher makes movement smoother.</source><translation>S vyšší je pohyb plynulejší.</translation></message>
   <message><source>Main display</source><translation>Hlavní obrazovka</translation></message>
   <message><source>New windows and sign-in appear here.</source><translation>Tady se otevírají nová okna a přihlášení.</translation></message>
-  <message><source>Where it stands</source><translation>Kde stojí</translation></message>
-  <message><source>Seen from the main display, so the pointer goes the right way.</source><translation>Při pohledu na hlavní obrazovku, aby ukazatel přejížděl správným směrem.</translation></message>
-  <message><source>Left</source><translation>Vlevo</translation></message>
-  <message><source>Right</source><translation>Vpravo</translation></message>
-  <message><source>Above</source><translation>Nahoře</translation></message>
-  <message><source>Below</source><translation>Dole</translation></message>
   <message><source>Keep this display setting?</source><translation>Zůstat u tohoto nastavení?</translation></message>
   <message><source>If you don't answer, the previous one returns in %1 s.</source><translation>Když neodpovíte, za %1 s se vrátí předchozí.</translation></message>
   <message><source>Go back</source><translation>Vrátit</translation></message>
@@ -208,6 +204,33 @@
   <message><source>Aa</source><translation>Aa</translation></message>
   <message><source>The display size can't be changed here.</source><translation>Velikost tady nejde změnit.</translation></message>
   <message><source>The size couldn't be changed. Try another one.</source><translation>Velikost se nepodařilo změnit. Zkuste jinou.</translation></message>
+    <message>
+        <source>Brightness</source>
+        <translation>Jas</translation>
+    </message>
+    <message>
+        <source>This display</source>
+        <translation>Tato obrazovka</translation>
+    </message>
+  <message><source>Arrangement of displays</source><translation>Rozmístění obrazovek</translation></message>
+  <message><source>Drag the displays to match how they stand on your desk.</source><translation>Přetáhněte obrazovky tak, jak stojí na stole.</translation></message>
+  <message><source>Identify</source><translation>Ukázat čísla</translation></message>
+  <message><source>Apply</source><translation>Použít</translation></message>
+  <message><source>Display %1: %2</source><translation>Obrazovka %1: %2</translation></message>
+  <message><source>Orientation</source><translation>Orientace</translation></message>
+  <message><source>Multiple displays</source><translation>Více obrazovek</translation></message>
+  <message><source>Extend the desktop</source><translation>Rozšířit plochu</translation></message>
+  <message><source>Same picture on all</source><translation>Na všech stejný obraz</translation></message>
+  <message><source>For a display turned on its side.</source><translation>Pro obrazovku otočenou na výšku.</translation></message>
+  <message><source>Landscape</source><translation>Na šířku</translation></message>
+  <message><source>Portrait</source><translation>Na výšku</translation></message>
+  <message><source>Landscape, upside down</source><translation>Na šířku, vzhůru nohama</translation></message>
+  <message><source>Portrait, upside down</source><translation>Na výšku, vzhůru nohama</translation></message>
+</context>
+<context><name>ScreenArrangement</name>
+  <message><source>Display %1: %2</source><translation>Obrazovka %1: %2</translation></message>
+  <message><source>Off</source><translation>Vypnutá</translation></message>
+  <message><source>Main</source><translation>Hlavní</translation></message>
 </context>
 <context><name>PanelPage</name>
   <message><source>Panel shape</source><translation>Tvar panelu</translation></message>
@@ -233,9 +256,26 @@
   <message><source>Muted</source><translation>Ztlumeno</translation></message>
   <message><source>%1 %</source><translation>%1 %</translation></message>
   <message><source>Sound output</source><translation>Zvukový výstup</translation></message>
+    <message>
+        <source>Apps playing now</source>
+        <translation>Aplikace, které teď hrají</translation>
+    </message>
+    <message>
+        <source>Microphone</source>
+        <translation>Mikrofon</translation>
+    </message>
+    <message>
+        <source>Input level</source>
+        <translation>Citlivost</translation>
+    </message>
+    <message>
+        <source>No microphone was found.</source>
+        <translation>Nenašel se žádný mikrofon.</translation>
+    </message>
 </context>
 <context><name>SoundOutputs</name>
   <message><source>No sound device was found.</source><translation>Nenašlo se žádné zvukové zařízení.</translation></message>
+  <message><source>No microphone was found.</source><translation>Nenašel se žádný mikrofon.</translation></message>
 </context>
 <context><name>ProxySettings</name>
   <message><source>Proxy</source><translation>Proxy</translation></message>
@@ -304,6 +344,30 @@
   <message><source>Forget %1?</source><translation>Zapomenout %1?</translation></message>
   <message><source>The password and settings of this network will be deleted. To connect again, you'll have to enter them.</source><translation>Heslo a nastavení této sítě se smažou. Při dalším připojení je budete muset zadat znovu.</translation></message>
   <message><source>Forget</source><translation>Zapomenout</translation></message>
+    <message>
+        <source>Password</source>
+        <translation>Heslo</translation>
+    </message>
+    <message>
+        <source>To tell a visitor.</source>
+        <translation>Abyste ho mohli říct návštěvě.</translation>
+    </message>
+    <message>
+        <source>Show</source>
+        <translation>Zobrazit</translation>
+    </message>
+    <message>
+        <source>Hide</source>
+        <translation>Skrýt</translation>
+    </message>
+    <message>
+        <source>Show the password</source>
+        <translation>Zobrazit heslo</translation>
+    </message>
+    <message>
+        <source>Hide the password</source>
+        <translation>Skrýt heslo</translation>
+    </message>
 </context>
 <context><name>Wifi</name>
         <message>
@@ -355,6 +419,10 @@
   <message><source>This network asks for a company or school account. It can't be set up here yet, Advanced system settings can do it.</source><translation>Tato síť chce firemní nebo školní účet. Tady ji zatím nastavit nejde, umí to Pokročilé nastavení systému.</translation></message>
   <message><source>This network uses outdated protection (WEP) that anyone can break in a few minutes. Ask its owner to switch the router to WPA2 or WPA3.</source><translation>Tato síť používá zastaralé zabezpečení (WEP), které za pár minut prolomí kdokoli. Požádejte majitele, ať router přepne na WPA2 nebo WPA3.</translation></message>
   <message><source>Close</source><translation>Zavřít</translation></message>
+    <message>
+        <source>This network asks for a company or school account. It can&apos;t be set up here yet.</source>
+        <translation>Tahle síť chce firemní nebo školní účet. Tady ji zatím nastavit nejde.</translation>
+    </message>
 </context>
 <context><name>InternetPage</name>
         <message>
@@ -554,6 +622,10 @@
   <message><source>Add</source><translation>Přidat</translation></message>
   <message><source>Name for signing in</source><translation>Přihlašovací jméno</translation></message>
   <message><source>The folder with files will have this name too. It can't be changed later.</source><translation>Stejně se bude jmenovat i složka se soubory. Později to nejde změnit.</translation></message>
+    <message>
+        <source>This sign-in screen can&apos;t be set to skip the password.</source>
+        <translation>U téhle přihlašovací obrazovky nejde heslo vypnout.</translation>
+    </message>
 </context>
 <context><name>LanguagePage</name>
   <message><source>Language of the system</source><translation>Jazyk systému</translation></message>
@@ -592,6 +664,114 @@
   <message><source>Has the same layouts.</source><translation>Má stejná rozložení.</translation></message>
   <message><source>Has different layouts. The password could come out differently there.</source><translation>Má jiná rozložení. Heslo by se tam mohlo napsat jinak.</translation></message>
   <message><source>Use the same layouts</source><translation>Použít stejná rozložení</translation></message>
+    <message>
+        <source>More options</source>
+        <translation>Další možnosti</translation>
+    </message>
+    <message>
+        <source>Held keys, Caps Lock and special characters</source>
+        <translation>Podržené klávesy, Caps Lock a zvláštní znaky</translation>
+    </message>
+    <message>
+        <source>Changed: %1</source>
+        <translation>Změněno: %1</translation>
+    </message>
+    <message>
+        <source>Default</source>
+        <translation>Výchozí</translation>
+    </message>
+    <message>
+        <source>Held keys</source>
+        <translation>Podržené klávesy</translation>
+    </message>
+    <message>
+        <source>Repeat a held key</source>
+        <translation>Opakovat podrženou klávesu</translation>
+    </message>
+    <message>
+        <source>Wait before repeating</source>
+        <translation>Prodleva před opakováním</translation>
+    </message>
+    <message>
+        <source>%1 ms</source>
+        <translation>%1 ms</translation>
+    </message>
+    <message>
+        <source>Repeat speed</source>
+        <translation>Rychlost opakování</translation>
+    </message>
+    <message>
+        <source>%1 / s</source>
+        <translation>%1 za s</translation>
+    </message>
+    <message>
+        <source>Keys</source>
+        <translation>Klávesy</translation>
+    </message>
+    <message>
+        <source>Num Lock after starting</source>
+        <translation>Num Lock po spuštění</translation>
+    </message>
+    <message>
+        <source>For keyboards with a number pad.</source>
+        <translation>Pro klávesnice s číselným blokem.</translation>
+    </message>
+    <message>
+        <source>Leave as it is</source>
+        <translation>Ponechat</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>Zapnutý</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Vypnutý</translation>
+    </message>
+    <message>
+        <source>Caps Lock key</source>
+        <translation>Klávesa Caps Lock</translation>
+    </message>
+    <message>
+        <source>It switches the keyboard layout now.</source>
+        <translation>Teď přepíná rozložení klávesnice.</translation>
+    </message>
+    <message>
+        <source>Another Ctrl</source>
+        <translation>Další Ctrl</translation>
+    </message>
+    <message>
+        <source>Escape</source>
+        <translation>Escape</translation>
+    </message>
+    <message>
+        <source>Does nothing</source>
+        <translation>Nedělá nic</translation>
+    </message>
+    <message>
+        <source>Key for special characters</source>
+        <translation>Klávesa pro zvláštní znaky</translation>
+    </message>
+    <message>
+        <source>Press it, then two characters: o and c gives ©.</source>
+        <translation>Stiskněte ji a pak dva znaky: o a c udělají ©.</translation>
+    </message>
+    <message>
+        <source>Right Ctrl</source>
+        <translation>Pravý Ctrl</translation>
+    </message>
+    <message>
+        <source>Menu key</source>
+        <translation>Klávesa Menu</translation>
+    </message>
+    <message>
+        <source>Each window keeps its layout</source>
+        <translation>Každé okno si pamatuje rozložení</translation>
+    </message>
+    <message>
+        <source>Restore defaults</source>
+        <translation>Obnovit výchozí</translation>
+    </message>
 </context>
 <context><name>TimePage</name>
   <message><source>Time zone</source><translation>Časové pásmo</translation></message>
@@ -645,9 +825,13 @@
   <message><source>Nothing starts by itself now.</source><translation>Teď se samo nespouští nic.</translation></message>
   <message><source>Add an app…</source><translation>Přidat aplikaci…</translation></message>
   <message><source>Start after signing in</source><translation>Spouštět po přihlášení</translation></message>
+  <message><source>Installed apps</source><translation>Nainstalované aplikace</translation></message>
+  <message><source>Apps</source><translation>Aplikace</translation></message>
+  <message><source>Everything on this computer, with removing and permissions.</source><translation>Všechno v tomto počítači, s odebíráním a oprávněními.</translation></message>
 </context>
 <context><name>Access</name>
   <message><source>The change wasn't saved. Try it again.</source><translation>Změna se neuložila. Zkuste to znovu.</translation></message>
+  <message><source>The App Store couldn't be opened.</source><translation>Obchod se nepodařilo otevřít.</translation></message>
 </context>
 <context><name>PermissionList</name>
   <message><source>These can't be limited.</source><translation>Tyhle omezit nejde.</translation></message>
@@ -657,6 +841,7 @@
   <message><source>Program for Windows</source><translation>Program z Windows</translation></message>
   <message><source>Apps without limits</source><translation>Aplikace bez omezení</translation></message>
   <message><source>Those that came with the system or from a downloaded file.</source><translation>Ty, které přišly se systémem nebo ze staženého souboru.</translation></message>
+  <message><source>Part of the system</source><translation>součást systému</translation></message>
 </context>
 <context><name>SinglePermissions</name>
   <message><source>It has to ask you first</source><translation>Nejdřív se vás musí zeptat</translation></message>
@@ -666,7 +851,6 @@
   <message><source>This app may start other programs on the computer, so it can get around what you turn off here.</source><translation>Tahle aplikace smí spouštět jiné programy v počítači, takže může obejít, co tu vypnete.</translation></message>
   <message><source>This app can't be limited.</source><translation>Tuhle aplikaci omezit nejde.</translation></message>
   <message><source>It's from a downloaded file and it can do everything you can. If you don't trust it, remove it in the App Store.</source><translation>Je ze staženého souboru a smí všechno, co vy. Když jí nevěříte, odeberte ji v Obchodě.</translation></message>
-  <message><source>It's installed as part of the system and it can do everything you can.</source><translation>Je součástí systému a smí všechno, co vy.</translation></message>
   <message><source>Files and folders</source><translation>Soubory a složky</translation></message>
   <message><source>Allow another folder</source><translation>Povolit další složku</translation></message>
   <message><source>Without it, the app sees only the files you open in it.</source><translation>Bez toho vidí jen soubory, které v ní sami otevřete.</translation></message>
@@ -683,6 +867,13 @@
   <message><source>Restore what it had</source><translation>Vrátit, jak to bylo</translation></message>
   <message><source>As it was right after installing.</source><translation>Jako hned po instalaci.</translation></message>
   <message><source>Restore</source><translation>Vrátit</translation></message>
+  <message><source>It's part of the system and it can do everything you can.</source><translation>Je součástí systému a smí všechno, co vy.</translation></message>
+  <message><source>It's installed on the computer and it can do everything you can.</source><translation>Je nainstalovaná v počítači a smí všechno, co vy.</translation></message>
+  <message><source>It's a program for Windows added by hand, and it can do everything you can. Remove it with its own uninstaller.</source><translation>Je to ručně přidaný program z Windows a smí všechno, co vy. Odeberete ho jeho vlastním odinstalátorem.</translation></message>
+  <message><source>Version %1</source><translation>Verze %1</translation></message>
+  <message><source>Part of the system, removing it is not recommended.</source><translation>Součást systému, odebrat ji nedoporučujeme.</translation></message>
+  <message><source>Remove…</source><translation>Odebrat…</translation></message>
+  <message><source>Open</source><translation>Otevřít</translation></message>
 </context>
 <context><name>MessageToHelper</name>
   <message><source>System and files</source><translation>Systém a soubory</translation></message>
@@ -752,8 +943,14 @@
   <message><source>Others will see it in the network and over Bluetooth.</source><translation>Ostatní ho uvidí v síti a přes Bluetooth.</translation></message>
   <message><source>For example Living room PC</source><translation>Například Počítač v obýváku</translation></message>
   <message><source>The name needs at least one letter without accents or a digit.</source><translation>V názvu musí být aspoň jedno písmeno bez háčku a čárky nebo číslice.</translation></message>
+  <message><source>Compressed memory</source><translation>Komprimovaná paměť</translation></message>
+  <message><source>Fits more open apps into memory. Changing it needs the administrator's password.</source><translation>Do paměti se vejde víc otevřených aplikací. Ke změně je potřeba heslo správce.</translation></message>
+  <message><source>Too much is open to turn it off. Close some apps and try again.</source><translation>Je otevřeno příliš věcí, teď ji vypnout nejde. Zavřete některé aplikace a zkuste to znovu.</translation></message>
+  <message><source>The change didn't work. Try it again.</source><translation>Změna se nepovedla. Zkuste to znovu.</translation></message>
 </context>
 <context><name>TextLookup</name>
+  <message><source>code security chip TPM unlock</source><translation>kód bezpečnostní čip TPM odemknutí</translation></message>
+<message><source>ZimaOS server NAS network drive online</source><translation>ZimaOS server NAS síťový disk účet online</translation></message>
   <message><source>permissions access internet files folders camera microphone block</source><translation>práva oprávnění přístupy povolení zakázat internet soubory složky kamera mikrofon</translation></message>
   <message><source>help error problem log crash</source><translation>pomoc poradit chyba problém záznam padá nefunguje</translation></message>
   <message><source>word excel office photoshop install replacement</source><translation>word excel office photoshop instalace náhrada program</translation></message>
@@ -814,6 +1011,91 @@
   <message><source>autostart startup</source><translation>po startu po spuštění po přihlášení automaticky spouštět</translation></message>
   <message><source>processor memory ram graphics</source><translation>procesor paměť ram grafika grafická karta</translation></message>
   <message><source>free full</source><translation>volné místo plný disk</translation></message>
+    <message>
+        <source>password automatic lock timeout</source>
+        <translation>heslo automatické zamykání uzamknutí</translation>
+    </message>
+    <message>
+        <source>wheel scroll faster slower</source>
+        <translation>kolečko rolování rychleji pomaleji</translation>
+    </message>
+    <message>
+        <source>dim backlight light</source>
+        <translation>ztlumit podsvícení světlo</translation>
+    </message>
+    <message>
+        <source>panel height bigger icons</source>
+        <translation>výška panelu větší ikony</translation>
+    </message>
+    <message>
+        <source>clock day</source>
+        <translation>hodiny den datum</translation>
+    </message>
+    <message>
+        <source>mouse precision flat gaming</source>
+        <translation>akcelerace myši přesnost hry</translation>
+    </message>
+    <message>
+        <source>touchpad palm</source>
+        <translation>touchpad dlaň</translation>
+    </message>
+    <message>
+        <source>visibility readable</source>
+        <translation>viditelnost čitelnost</translation>
+    </message>
+    <message>
+        <source>touchpad two fingers</source>
+        <translation>touchpad dva prsty</translation>
+    </message>
+    <message>
+        <source>middle button emulation</source>
+        <translation>prostřední tlačítko</translation>
+    </message>
+    <message>
+        <source>autoscroll</source>
+        <translation>automatické posouvání</translation>
+    </message>
+    <message>
+        <source>drag lock touchpad</source>
+        <translation>přetahování touchpad</translation>
+    </message>
+    <message>
+        <source>edge scrolling touchpad</source>
+        <translation>posouvání okraj touchpad</translation>
+    </message>
+    <message>
+        <source>key repeat delay speed</source>
+        <translation>opakování kláves prodleva rychlost</translation>
+    </message>
+    <message>
+        <source>numlock numeric keypad</source>
+        <translation>numlock číselná klávesnice</translation>
+    </message>
+    <message>
+        <source>capslock ctrl escape</source>
+        <translation>capslock ctrl escape</translation>
+    </message>
+    <message>
+        <source>compose symbols</source>
+        <translation>compose symboly znaky</translation>
+    </message>
+    <message>
+        <source>input level recording calls</source>
+        <translation>citlivost nahrávání hovory</translation>
+    </message>
+    <message>
+        <source>application volume mixer</source>
+        <translation>hlasitost aplikace mixér</translation>
+    </message>
+    <message>
+        <source>wifi password show share</source>
+        <translation>heslo wifi zobrazit sdílet</translation>
+    </message>
+  <message><source>two monitors position left right order identify</source><translation>dva monitory umístění poloha vlevo vpravo pořadí čísla obrazovek</translation></message>
+  <message><source>mirror duplicate same picture projector extend</source><translation>zrcadlení duplikovat stejný obraz projektor rozšířit dva monitory</translation></message>
+  <message><source>rotate portrait landscape turn</source><translation>otočit otočení na výšku na šířku orientace</translation></message>
+  <message><source>uninstall remove program delete all apps</source><translation>odinstalovat odebrat program smazat všechny aplikace</translation></message>
+  <message><source>zram ram swap memory</source><translation>zram ram swap paměť komprese</translation></message>
 </context>
 <context><name>AfterStartup</name>
   <message><source>The change couldn't be saved to the disk.</source><translation>Změnu se nepodařilo uložit na disk.</translation></message>
@@ -882,6 +1164,10 @@
   <message><source>The address couldn't be saved.</source><translation>Adresu se nepodařilo uložit.</translation></message>
   <message><source>The previous settings couldn't be restored.</source><translation>Předchozí nastavení se nepodařilo obnovit.</translation></message>
   <message><source>The change couldn't be saved.</source><translation>Změnu se nepodařilo uložit.</translation></message>
+    <message>
+        <source>The password couldn&apos;t be read.</source>
+        <translation>Heslo se nepodařilo přečíst.</translation>
+    </message>
 </context>
 <context><name>Proxy</name>
   <message><source>A name or an address without http://, for example proxy.company.com.</source><translation>Název nebo adresa bez http://, například proxy.firma.cz.</translation></message>
@@ -1077,6 +1363,82 @@
   <message><source>Ignore while typing</source><translation>Nereagovat při psaní</translation></message>
   <message><source>The palm won't move the pointer by accident.</source><translation>Dlaň omylem nepohne ukazatelem.</translation></message>
   <message><source>Turn off when a mouse is connected</source><translation>Vypnout, když je připojená myš</translation></message>
+    <message>
+        <source>Scrolling speed</source>
+        <translation>Rychlost posouvání</translation>
+    </message>
+    <message>
+        <source>More options</source>
+        <translation>Další možnosti</translation>
+    </message>
+    <message>
+        <source>Middle click with both buttons</source>
+        <translation>Prostřední tlačítko oběma tlačítky</translation>
+    </message>
+    <message>
+        <source>Scroll while holding the middle button</source>
+        <translation>Posouvat se stisknutým kolečkem</translation>
+    </message>
+    <message>
+        <source>Left-handed touchpad</source>
+        <translation>Touchpad pro leváky</translation>
+    </message>
+    <message>
+        <source>Tap and drag</source>
+        <translation>Přetahovat klepnutím</translation>
+    </message>
+    <message>
+        <source>Keep dragging after lifting the finger</source>
+        <translation>Držet přetažení i po zvednutí prstu</translation>
+    </message>
+    <message>
+        <source>Scroll along the edge</source>
+        <translation>Posouvat po okraji</translation>
+    </message>
+    <message>
+        <source>Right click in the bottom corner</source>
+        <translation>Pravé tlačítko v dolním rohu</translation>
+    </message>
+    <message>
+        <source>Otherwise press the touchpad with two fingers.</source>
+        <translation>Jinak se stiskne touchpad dvěma prsty.</translation>
+    </message>
+    <message>
+        <source>Middle click, dragging and scrolling</source>
+        <translation>Prostřední tlačítko, přetahování a posouvání</translation>
+    </message>
+    <message>
+        <source>Changed: %1</source>
+        <translation>Změněno: %1</translation>
+    </message>
+    <message>
+        <source>Default</source>
+        <translation>Výchozí</translation>
+    </message>
+    <message>
+        <source>Press left and right at once.</source>
+        <translation>Stiskněte levé i pravé najednou.</translation>
+    </message>
+    <message>
+        <source>Move the mouse to scroll, for mice without a good wheel.</source>
+        <translation>Posouvá se pohybem myši, pro myši bez dobrého kolečka.</translation>
+    </message>
+    <message>
+        <source>Swaps the left and right click.</source>
+        <translation>Prohodí levé a pravé kliknutí.</translation>
+    </message>
+    <message>
+        <source>Tap, then tap again and move to drag.</source>
+        <translation>Klepněte, klepněte znovu a tahejte.</translation>
+    </message>
+    <message>
+        <source>One finger at the right edge instead of two fingers anywhere.</source>
+        <translation>Jedním prstem u pravého okraje místo dvěma kdekoli.</translation>
+    </message>
+    <message>
+        <source>Restore defaults</source>
+        <translation>Obnovit výchozí</translation>
+    </message>
 </context>
 <context><name>Mice</name>
   <message><source>The change didn't work. Try unplugging the device and plugging it in again.</source><translation>Změna se nepovedla. Zkuste zařízení odpojit a znovu připojit.</translation></message>
@@ -1268,6 +1630,14 @@
   <message><source>Do nothing</source><translation>Nedělat nic</translation></message>
   <message><source>Closing the lid</source><translation>Zavření víka</translation></message>
   <message><source>Lock</source><translation>Zamknout</translation></message>
+    <message>
+        <source>Security</source>
+        <translation>Zabezpečení</translation>
+    </message>
+    <message>
+        <source>Lock the screen when not in use</source>
+        <translation>Zamknout obrazovku při nečinnosti</translation>
+    </message>
 </context>
 <context><name>Power</name>
   <message><source>The change couldn't be saved. The disk may be full.</source><translation>Změnu se nepodařilo uložit. Možná je plný disk.</translation></message>
@@ -1317,6 +1687,13 @@
   <message><source>Aa</source><translation>Aa</translation></message>
 </context>
 <context><name>Intro</name>
+  <message><source>Keep the computer up to date by itself?</source><translation>Má se počítač aktualizovat sám?</translation></message>
+  <message><source>It is switched on. You can change it in Settings.</source><translation>Je to zapnuté. Změnit to jde v Nastavení.</translation></message>
+  <message><source>The system updates only while the computer is being turned on, never while you work. If the new version didn't work, it returns to this one. You will be asked for your password.</source><translation>Systém se aktualizuje jen při zapínání počítače, nikdy při práci. Kdyby nová verze nefungovala, vrátí se k téhle. Zeptá se vás na heslo.</translation></message>
+  <message><source>Bring files from the old computer?</source><translation>Přenést soubory ze starého počítače?</translation></message>
+  <message><source>Documents, photos and music from Windows. Now or any time later in Settings, under Backups.</source><translation>Dokumenty, fotky a hudbu z Windows. Teď, nebo kdykoli později v Nastavení v Zálohách.</translation></message>
+  <message><source>It couldn't be switched on. You can do it later in Settings.</source><translation>Zapnout se to nepovedlo. Jde to i později v Nastavení.</translation></message>
+  <message><source>Switch it on</source><translation>Zapnout</translation></message>
   <message><source>Welcome</source><translation>Vítejte</translation></message>
   <message><source>What size is easy to read?</source><translation>Jaká velikost se vám dobře čte?</translation></message>
   <message><source>Dark or light?</source><translation>Tmavý, nebo světlý?</translation></message>
@@ -1540,5 +1917,156 @@ Hesla a programy přenést nejdou. Pokud máte v prohlížeči ve Windows zapnut
   <message><source>%1 × %2 (recommended)</source><translation>%1 × %2 (doporučené)</translation></message>
   <message><source>%1 × %2</source><translation>%1 × %2</translation></message>
   <message><source>%1 Hz</source><translation>%1 Hz</translation></message>
+</context>
+<context>
+<name>TakeOver</name>
+  <message><source>There are no files in this folder.</source><translation>V téhle složce žádné soubory nejsou.</translation></message>
+  <message><source>From an old computer</source><translation>Ze starého počítače</translation></message>
+  <message><source>Take over files from Windows</source><translation>Převzít soubory z Windows</translation></message>
+  <message><source>Looking what is in the folder…</source><translation>Zjišťuje se, co ve složce je…</translation></message>
+  <message><source>Copy your folder to an external drive in Windows and choose it here.</source><translation>Ve Windows zkopírujte svou složku na vnější disk a tady ji vyberte.</translation></message>
+  <message><source>How to do it</source><translation>Jak na to</translation></message>
+  <message><source>Choose a folder…</source><translation>Vybrat složku…</translation></message>
+  <message><source>There isn't enough space on this computer, about %1 more is needed. Choose fewer folders or free some space.</source><translation>V počítači není dost místa, chybí asi %1. Vyberte méně složek, nebo místo uvolněte.</translation></message>
+  <message><source>Stopped. Choose the same folder again to continue.</source><translation>Zastaveno. Pokračovat můžete, když vyberete stejnou složku znovu.</translation></message>
+  <message><source>%1 of %2 files are here.</source><translation>Převzaté soubory: %1 z %2.</translation></message>
+  <message numerus="yes"><source>%n file(s) had a different file of the same name here, the one from the old computer is next to it.</source><translation><numerusform>U %n souboru tu byl jiný stejného jména, ten ze starého počítače leží vedle něj.</numerusform><numerusform>U %n souborů tu byl jiný stejného jména, ten ze starého počítače leží vedle něj.</numerusform><numerusform>U %n souborů tu byl jiný stejného jména, ten ze starého počítače leží vedle něj.</numerusform></translation></message>
+  <message><source>Don't erase the old computer yet, something is missing.</source><translation>Starý počítač zatím nemažte, něco chybí.</translation></message>
+  <message><source>What is missing</source><translation>Co chybí</translation></message>
+  <message><source>Choose the folder from the old computer</source><translation>Vyberte složku ze starého počítače</translation></message>
+  <message><source>How to bring files from Windows</source><translation>Jak přenést soubory z Windows</translation></message>
+  <message><source>Got it</source><translation>Rozumím</translation></message>
+  <message><source>1. In Windows, plug in an external drive.
+2. If you use OneDrive, right-click its folders and choose Always keep on this device. Wait until everything is downloaded.
+3. Open drive C, the folder Users, and copy the folder with your name to the external drive.
+4. Plug the drive in here and choose that folder.
+
+Passwords and programs can't be brought over. If your browser in Windows is signed in with sync turned on, sign in here too and your bookmarks and passwords will come by themselves.</source><translation>1. Ve Windows zapojte vnější disk.
+2. Pokud používáte OneDrive, klikněte pravým tlačítkem na jeho složky a zvolte Vždy zachovat na tomto zařízení. Počkejte, až se všechno stáhne.
+3. Otevřete disk C, složku Uživatelé (Users) a složku se svým jménem zkopírujte na vnější disk.
+4. Disk zapojte sem a tu složku vyberte.
+
+Hesla a programy přenést nejdou. Pokud máte v prohlížeči ve Windows zapnutou synchronizaci, přihlaste se ke stejnému účtu i tady a záložky s hesly přijdou samy.</translation></message>
+  <message><source>What to take over?</source><translation>Co převzít?</translation></message>
+  <message><source>Files you have here now stay as they are.</source><translation>Soubory, které tu máte teď, se nezmění.</translation></message>
+  <message><source>The folder AppData is left out, it only has the insides of programs.</source><translation>Složka AppData se vynechá, jsou v ní jen vnitřnosti programů.</translation></message>
+  <message><source>Something in the folder can't be read, you'll get a list at the end.</source><translation>Něco ve složce nejde přečíst, na konci dostanete seznam.</translation></message>
+  <message><source>Take over %1</source><translation>Převzít %1</translation></message>
+  <message numerus="yes"><source>%n file(s), %1, to %2</source><translation><numerusform>%n soubor, %1, do: %2</numerusform><numerusform>%n soubory, %1, do: %2</numerusform><numerusform>%n souborů, %1, do: %2</numerusform></translation></message>
+  <message><source>The drive is full. Nothing on it was deleted. You can make room in the folder Starší verze on the drive.</source><translation>Disk je plný. Nic se z něj nesmazalo. Místo uděláte ve složce Starší verze na disku.</translation></message>
+  <message><source>The drive is open for reading only. If you use it with Windows, plug it in there and remove it safely.</source><translation>Disk jde jen číst. Pokud ho používáte s Windows, zapojte ho tam a bezpečně odeberte.</translation></message>
+  <message><source>The drive got disconnected. Plug it in again.</source><translation>Disk se odpojil. Zapojte ho znovu.</translation></message>
+  <message><source>Your backup isn't on the drive any more. Choose the drive again and a new one will be made.</source><translation>Vaše záloha už na disku není. Vypněte zálohování, vyberte disk znovu a vznikne nová.</translation></message>
+  <message><source>Another backup is running. Try again in a moment.</source><translation>Právě běží jiná záloha. Zkuste to za chvíli.</translation></message>
+  <message><source>This computer isn't allowed to write to the drive.</source><translation>Tenhle počítač nesmí na disk zapisovat.</translation></message>
+  <message><source>There is no backup on this drive.</source><translation>Na tomhle disku žádná záloha není.</translation></message>
+  <message><source>This folder overlaps with one that is already in the list.</source><translation>Tahle složka se překrývá s jinou, která už v seznamu je.</translation></message>
+  <message><source>The settings couldn't be saved. The disk may be full.</source><translation>Nastavení se nepodařilo uložit. Možná je plný disk.</translation></message>
+  <message><source>The drive reported an error. Plug it in again and try once more.</source><translation>Disk ohlásil chybu. Zapojte ho znovu a zkuste to ještě jednou.</translation></message>
+  <message><source>Stop</source><translation>Zastavit</translation></message>
+  <message><source>%1 of %2 files</source><translation>%1 z %2 souborů</translation></message>
+</context>
+<context>
+    <name>AppVolumes</name>
+    <message>
+        <source>Muted</source>
+        <translation>Ztlumeno</translation>
+    </message>
+    <message>
+        <source>%1 %</source>
+        <translation>%1 %</translation>
+    </message>
+</context>
+<context><name>HelloGroup</name>
+  <message><source>PIN</source><translation>PIN</translation></message>
+  <message><source>Sign-in PIN</source><translation>PIN pro přihlášení</translation></message>
+  <message><source>This computer has no security chip (TPM 2.0), so a PIN can't be used.</source><translation>Tento počítač nemá bezpečnostní čip (TPM 2.0), takže PIN použít nejde.</translation></message>
+  <message><source>Set. Your password keeps working.</source><translation>Nastavený. Heslo funguje dál.</translation></message>
+  <message><source>A short code instead of the password, guarded by the computer's security chip. This is experimental.</source><translation>Krátký kód místo hesla, hlídá ho bezpečnostní čip počítače. Je to zatím zkušební funkce.</translation></message>
+  <message><source>Change…</source><translation>Změnit…</translation></message>
+  <message><source>Set up…</source><translation>Nastavit…</translation></message>
+  <message><source>Change the PIN</source><translation>Změnit PIN</translation></message>
+  <message><source>Set up a PIN</source><translation>Nastavit PIN</translation></message>
+  <message><source>Remove the PIN</source><translation>Odebrat PIN</translation></message>
+  <message><source>Sign in with a PIN</source><translation>Přihlašovat PINem</translation></message>
+  <message><source>Saved passwords stay locked until you type the password.</source><translation>Uložená hesla zůstanou zamčená, dokud nezadáte heslo.</translation></message>
+  <message><source>Unlock the screen with a PIN</source><translation>Odemykat obrazovku PINem</translation></message>
+  <message><source>For everyone on this computer who has one.</source><translation>Platí pro všechny na tomto počítači, kdo ho mají.</translation></message>
+  <message><source>Allow changes with a PIN</source><translation>Povolovat změny PINem</translation></message>
+  <message><source>When the system asks for an administrator's permission.</source><translation>Když si systém vyžádá povolení správce.</translation></message>
+  <message><source>New PIN</source><translation>Nový PIN</translation></message>
+  <message><source>At least %1 characters. After a few wrong tries the PIN stops for a while; the password still works.</source><translation>Aspoň %1 znaků. Po několika špatných pokusech PIN na chvíli přestane platit, heslo funguje dál.</translation></message>
+  <message><source>Save</source><translation>Uložit</translation></message>
+  <message><source>Current PIN</source><translation>Současný PIN</translation></message>
+  <message><source>New PIN again</source><translation>Nový PIN znovu</translation></message>
+  <message><source>Remove the PIN?</source><translation>Odebrat PIN?</translation></message>
+  <message><source>You will use your password again. The system will ask for it now.</source><translation>Budete zase používat heslo. Systém si ho teď vyžádá.</translation></message>
+  <message><source>Remove</source><translation>Odebrat</translation></message>
+</context>
+<context><name>Hello</name>
+  <message><source>The PIN service didn't answer.</source><translation>Služba pro PIN neodpověděla.</translation></message>
+  <message><source>The setting couldn't be changed.</source><translation>Nastavení se nepodařilo změnit.</translation></message>
+  <message><source>The PIN service refused the request.</source><translation>Služba pro PIN požadavek odmítla.</translation></message>
+  <message><source>The PIN service didn't accept the PIN.</source><translation>Služba pro PIN PIN nepřijala.</translation></message>
+  <message><source>Too many wrong PINs. Try again in %1 min.</source><translation>Příliš mnoho špatných PINů. Zkuste to za %1 min.</translation></message>
+  <message><source>The current PIN is wrong.</source><translation>Současný PIN není správný.</translation></message>
+  <message><source>The PIN wasn't accepted. Choose one you haven't used before.</source><translation>PIN nebyl přijat. Zvolte takový, který jste ještě neměli.</translation></message>
+</context>
+<context><name>OnlineAccounts</name>
+<message><source>Online accounts</source><translation>Účty online</translation></message>
+<message><source>The name or password doesn&apos;t match.</source><translation>Jméno nebo heslo nesouhlasí.</translation></message>
+<message><source>The server can&apos;t be reached.</source><translation>Server není dostupný.</translation></message>
+<message><source>There is no ZimaOS server at this address.</source><translation>Na této adrese není server ZimaOS.</translation></message>
+<message><source>Too many attempts. Try again in a while.</source><translation>Příliš mnoho pokusů. Zkuste to za chvíli.</translation></message>
+<message><source>Check what you have typed.</source><translation>Zkontrolujte, co jste napsali.</translation></message>
+<message><source>The password couldn&apos;t be saved.</source><translation>Heslo se nepodařilo uložit.</translation></message>
+<message><source>The drives couldn&apos;t be connected.</source><translation>Disky se nepodařilo připojit.</translation></message>
+<message><source>The server didn&apos;t allow access to the drives.</source><translation>Server nepovolil přístup k diskům.</translation></message>
+<message><source>Connecting by ID needs ZeroTier, which isn&apos;t installed. Type the server&apos;s address.</source><translation>Připojení podle ID potřebuje ZeroTier a ten není nainstalovaný. Zadejte adresu serveru.</translation></message>
+<message><source>It didn&apos;t work. Try again.</source><translation>Nepovedlo se to. Zkuste to znovu.</translation></message>
+<message><source>sign in again</source><translation>přihlaste se znovu</translation></message>
+<message><source>not connected</source><translation>nepřipojeno</translation></message>
+<message><source>drives connected: %1</source><translation>připojené disky: %1</translation></message>
+<message><source>Add an account</source><translation>Přidat účet</translation></message>
+<message><source>Drives from a ZimaOS server appear in Files.</source><translation>Disky ze serveru ZimaOS se objeví v Souborech.</translation></message>
+<message><source>Add…</source><translation>Přidat…</translation></message>
+<message><source>Add a ZimaOS server</source><translation>Přidat server ZimaOS</translation></message>
+<message><source>Searching your network…</source><translation>Hledá se ve vaší síti…</translation></message>
+<message><source>Choose the server we found in your network.</source><translation>Vyberte server, který jsme našli ve vaší síti.</translation></message>
+<message><source>Type where the server is.</source><translation>Napište, kde server je.</translation></message>
+<message><source>We found nothing in your network. Is the server on and in the same network?</source><translation>V síti jsme nic nenašli. Je server zapnutý a ve stejné síti?</translation></message>
+<message><source>Continue</source><translation>Pokračovat</translation></message>
+<message><source>Type an address or ID…</source><translation>Zadat adresu nebo ID…</translation></message>
+<message><source>Server address or ID</source><translation>Adresa nebo ID serveru</translation></message>
+<message><source>An address looks like 192.168.1.20. An ID has 16 characters, you find it in ZimaOS under Settings › Network, and it also works away from home.</source><translation>Adresa vypadá jako 192.168.1.20. ID má 16 znaků, najdete ho v ZimaOS v Nastavení › Síť a funguje i mimo domov.</translation></message>
+<message><source>Search again</source><translation>Hledat znovu</translation></message>
+<message><source>Sign in to the server</source><translation>Přihlášení k serveru</translation></message>
+<message><source>%1 · the name and password you have in ZimaOS.</source><translation>%1 · jméno a heslo, které máte v ZimaOS.</translation></message>
+<message><source>Cancel</source><translation>Zrušit</translation></message>
+<message><source>Signing in…</source><translation>Přihlašuje se…</translation></message>
+<message><source>Sign in</source><translation>Přihlásit</translation></message>
+<message><source>Name</source><translation>Jméno</translation></message>
+<message><source>Password</source><translation>Heslo</translation></message>
+<message><source>The password is kept in this computer&apos;s password store.</source><translation>Heslo zůstane uložené v úschovně hesel tohoto počítače.</translation></message>
+<message><source>Without the administrator password the computer can&apos;t join the server&apos;s network.</source><translation>Bez správcovského hesla se počítač do sítě serveru nepřipojí.</translation></message>
+<message><source>ID %1. This computer joins your server&apos;s private network (ZeroTier) and stays in it until you remove the account; you&apos;ll need the administrator password. Sign in with your ZimaOS name and password.</source><translation>ID %1. Počítač vstoupí do soukromé sítě vašeho serveru (ZeroTier) a zůstane v ní, dokud účet neodeberete. Budete potřebovat správcovské heslo. Přihlaste se jménem a heslem ze ZimaOS.</translation></message>
+</context>
+<context><name>OnlineAccount</name>
+<message><source>The password on the server has changed</source><translation>Heslo na serveru se změnilo</translation></message>
+<message><source>The drives stay disconnected until you sign in again.</source><translation>Disky jsou odpojené, dokud se nepřihlásíte znovu.</translation></message>
+<message><source>Sign in again</source><translation>Přihlásit znovu</translation></message>
+<message><source>Try again</source><translation>Zkusit znovu</translation></message>
+<message><source>Drives</source><translation>Disky</translation></message>
+<message><source>Connected</source><translation>Připojený</translation></message>
+<message><source>Disconnected</source><translation>Odpojený</translation></message>
+<message><source>Server</source><translation>Server</translation></message>
+<message><source>Signed in as %1</source><translation>Přihlášený jako %1</translation></message>
+<message><source>Remove the account</source><translation>Odebrat účet</translation></message>
+<message><source>Disconnects the drives and forgets the password. Nothing is deleted on the server.</source><translation>Odpojí disky a zapomene heslo. Na serveru se nic nesmaže.</translation></message>
+<message><source>Remove…</source><translation>Odebrat…</translation></message>
+<message><source>Remove %1?</source><translation>Odebrat %1?</translation></message>
+<message><source>The drives will be disconnected and the password forgotten. Nothing is deleted on the server.</source><translation>Disky se odpojí a heslo se zapomene. Na serveru se nic nesmaže.</translation></message>
+<message><source>Remove</source><translation>Odebrat</translation></message>
+<message><source>By ID %1, through the server&apos;s private network (ZeroTier). This computer stays in it until you remove the account.</source><translation>Podle ID %1, přes soukromou síť serveru (ZeroTier). Počítač v ní zůstává, dokud účet neodeberete.</translation></message>
 </context>
 </TS>

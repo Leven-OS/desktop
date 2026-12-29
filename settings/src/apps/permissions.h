@@ -9,7 +9,7 @@
 class Access : public QObject
 {
     Q_OBJECT
-    // id, label, icon, kind (flatpak, windows, appimage, system)
+    // id, label, icon, kind (flatpak, windows, appimage, system), store (its id in the App Store), launcher, system (part of it), protect, version
     Q_PROPERTY(QVariantList list MEMBER m_list NOTIFY listChanged)
     // Shown app: smi (allowed now), wanted (at install), changed
     Q_PROPERTY(QVariantMap revealed MEMBER m_revealed NOTIFY changed)
@@ -20,6 +20,9 @@ public:
     Q_INVOKABLE void reveal(const QString &id);
     Q_INVOKABLE void apply(const QString &permission, bool yes);
     Q_INVOKABLE void undo();
+    // Removal is done by the App Store, it shows what else would go
+    Q_INVOKABLE void removeInStore();
+    Q_INVOKABLE void openApp() const;
     Q_INVOKABLE void closeError() { m_error.clear(); Q_EMIT changed(); }
 
     // Flatpak layers: app metadata, system, user changes; "!x" removes a permission
@@ -34,6 +37,7 @@ Q_SIGNALS:
     void listChanged();
     void changed();
 private:
+    void describe();
     void restore();
     void flatpak(const QStringList &a);
     QVariantList m_list;

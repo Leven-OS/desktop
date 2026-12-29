@@ -3,6 +3,7 @@
 #pragma once
 #include <QObject>
 #include <QPoint>
+#include <QQuickWindow>
 #include <functional>
 #include <QSize>
 #include <QStringList>
@@ -22,11 +23,14 @@ struct kde_output_order_v1;
 class Screens : public QObject
 {
     Q_OBJECT
-    // id, label, isOn, main, sizes, scale % options, rates in mHz, position to primary
+    // id, number, label, isOn, main, sizes, scale % options, rates in mHz, turn, place on the desktop
     Q_PROPERTY(QVariantList list READ list NOTIFY changed)
     // A change awaits confirmation, otherwise it reverts shortly
     Q_PROPERTY(bool waiting READ waiting NOTIFY changed)
     Q_PROPERTY(bool error MEMBER m_error NOTIFY changed)
+    // Screens show the picture of another one
+    Q_PROPERTY(bool mirrored READ mirrored NOTIFY changed)
+    Q_PROPERTY(bool canMirror READ canMirror NOTIFY changed)
 public:
     explicit Screens(wl_display *connection, QObject *parent = nullptr);
     ~Screens() override;
@@ -36,7 +40,18 @@ public:
     Q_INVOKABLE void setResolution(uint id, const QString &widthXHeight);
     Q_INVOKABLE void setFrequency(uint id, int mhz);
     Q_INVOKABLE void setMain(uint id);
-    Q_INVOKABLE void setSpot(uint id, const QString &kde);
+    // Places of all turned-on screens, items: id, x, y; reverts unless confirmed
+    Q_INVOKABLE void arrange(const QVariantList &places);
+    // Items: x, y, width, height; returns them edge to edge around the dropped one
+    Q_INVOKABLE QVariantList settled(const QVariantList &screens, int moved) const;
+    // 0 landscape, 1 portrait, 2 and 3 the same upside down
+    Q_INVOKABLE void setTurn(uint id, int quarters);
+    bool mirrored() const;
+    bool canMirror() const;
+    // All show the main screen's picture, or stand side by side again
+    Q_INVOKABLE void setMirrored(bool yes);
+    // Puts a window on top of one screen, call before showing it
+    Q_INVOKABLE void pin(QQuickWindow *window, const QString &connector) const;
     Q_INVOKABLE void turn_on(uint id, bool yes);
     Q_INVOKABLE void keep();
     Q_INVOKABLE void undoButton();
@@ -49,7 +64,7 @@ private:
         Screens *ja;
         uint32_t id;
         kde_output_device_v2 *devices;
-        QString label, connector;
+        QString label, connector, uuid, source;
         double scaleFactor = 1;
         bool isOn = true;
         QPoint spot;
@@ -59,13 +74,14 @@ private:
         QSize extent() const;
         QSize onDesktopArea() const;
     };
-    struct Original { uint32_t id; QSize extent; int frequency; bool isOn; QPoint spot; };
+    struct Original { uint32_t id; QSize extent; int frequency; bool isOn; QPoint spot; int turn_angle; QString source; };
     struct Listeners;
     ScreenView *find(uint32_t id) const;
     ScreenView *main() const;
     static ModeKind *mode(const ScreenView &o, QSize extent, int mhz);
     void proved(bool confirmButton, const std::function<void(kde_output_configuration_v2 *)> &co);
     void align(kde_output_configuration_v2 *k, const ScreenView *changedOne, QSize freshOne) const;
+    void apply(const std::function<void(kde_output_configuration_v2 *)> &co);
     wl_registry *m_registry = nullptr;
     kde_output_management_v2 *m_management = nullptr;
     std::vector<std::unique_ptr<ScreenView>> m_screens;

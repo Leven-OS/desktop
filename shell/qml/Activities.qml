@@ -23,6 +23,9 @@ QtObject {
         for (const c of v) { const p = c.group ? latest[c.group] : [c]; if (p[p.length - 1] === c) { if (c.group) c.older = p.slice(0, -1); following.push(c) } }
         list = following
     }
+    function size(n) { return Qt.locale().formattedDataSize(n, n < 1e9 ? 0 : 1, Locale.DataSizeSIFormat) }
+    function timeLeft(s) { return s >= 5400 ? qsTr("about %n h left", "", Math.round(s / 3600)) : s >= 90 ? qsTr("about %n min left", "", Math.round(s / 60)) : qsTr("about %n s left", "", Math.max(1, Math.round(s))) }
+    function percent(r) { return qsTr("%1 %").arg(Math.round(r * 100)) }
     function schedule() { Qt.callLater(build) }
     function gone(c) { list = list.filter(x => x && x !== c); schedule() }
 
@@ -108,7 +111,25 @@ QtObject {
             headline: done && !error ? qsTr("Done") : model.summary || model.applicationName || ""
             text: model.body || ""
             ratio: done ? -1 : (model.percentage || 0) / 100
+            readonly property var details: model.jobDetails
+            readonly property bool paused: model.jobState === 2
+            what: details && !done ? details.descriptionValue1 || "" : ""
+            facts: {
+                if (!details || done) return []
+                const d = details, lines = []
+                if (d.totalBytes > 0) lines.push(qsTr("%1 of %2").arg(everything.size(d.processedBytes)).arg(everything.size(d.totalBytes)) + (d.speed > 0 && !paused ? " · " + everything.size(d.speed) + "/s" : ""))
+                else if (d.totalFiles > 1) lines.push(qsTr("%1 of %2").arg(d.processedFiles).arg(qsTr("%n file(s)", "", d.totalFiles)))
+                const rest = paused ? qsTr("Paused") : d.speed > 0 && d.totalBytes > d.processedBytes ? everything.timeLeft((d.totalBytes - d.processedBytes) / d.speed) : ""
+                lines.push(everything.percent(ratio) + (rest ? " · " + rest : ""))
+                return lines
+            }
             buttonList: !done && model.killable ? [{ text: qsTr("Cancel"), action: () => everything.management.work.killJob(p.kde) }] : []
+            moreButtons: {
+                const more = [], url = details ? String(details.effectiveDestUrl || "") : ""
+                if (url) more.push({ text: qsTr("Open folder"), action: () => Qt.openUrlExternally(url) })
+                if (!done && model.suspendable) more.push(paused ? { text: qsTr("Resume"), action: () => everything.management.work.resumeJob(p.kde) } : { text: qsTr("Pause"), action: () => everything.management.work.suspendJob(p.kde) })
+                return more
+            }
             function ranOut() { error ? everything.management.work.expire(kde) : everything.management.work.close(kde) }
             onDoneChanged: if (done && (!lasts && !error || model.jobError === 1)) Qt.callLater(ranOut); else if (error) lasts = true
             readonly property Timer shortWait: Timer { interval: 2000; running: !p.done; onTriggered: p.lasts = true }
@@ -127,7 +148,18 @@ QtObject {
             property bool lasts: false
             isValid: lasts && who !== "" && !everything.jobReports(who)
             fontWeight: 45; icon: who; headline: Computer.appName(who, who); ratio: Progresses.ratios[who] ?? 0
-            text: qsTr("%1 %").arg(Math.round(ratio * 100))
+            text: everything.percent(ratio)
+            // Time left is estimated from the pace since the island noticed
+            property double since: 0
+            property real first: 0
+            what: qsTr("In progress")
+            moreButtons: [{ text: qsTr("Open"), action: () => Computer.launch(who) }]
+            facts: {
+                const passed = (Date.now() - since) / 1000, gained = ratio - first
+                return [everything.percent(ratio) + (since && passed > 5 && gained > 0.02 ? " · " + everything.timeLeft((1 - ratio) * passed / gained) : "")]
+            }
+            onWhoChanged: since = 0
+            onRatioChanged: if (!since) { since = Date.now(); first = ratio }
             readonly property Timer shortWait: Timer { interval: 2000; running: true; onTriggered: a.lasts = true }
         }
     }

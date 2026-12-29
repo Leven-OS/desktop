@@ -62,6 +62,10 @@ SettingsPage {
         Duration { visible: Power.canSuspend; option: "Battery/suspend"; label: qsTr("Put the computer to sleep"); minutes: [5, 10, 15, 30, 60, 120] }
     }
     Group {
+        label: qsTr("Security")
+        Duration { option: "lock"; label: qsTr("Lock the screen when not in use") }
+    }
+    Group {
         visible: Power.is_running
         label: qsTr("Button and lid")
         Activity { option: "button"; label: qsTr("Power button"); activities: [[Power.Ask, qsTr("Ask what to do")], [Power.Suspend, qsTr("Sleep")], [Power.TurnOff, qsTr("Shut down")], [Power.Nothing, qsTr("Do nothing")]] }

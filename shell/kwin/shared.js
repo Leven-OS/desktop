@@ -33,21 +33,15 @@ function split(tile, tree, x, y, s, v, leaves, fx, fy) {
 
 function place(w, tiling, cast, space) {
     if (tiling === 0) { w.tile = null; w.setMaximize(true, true); return; }
-    // Fill the rest with recently used visible windows, hidden ones stay hidden
     const area = workspace.currentDesktop;
-    const following = workspace.stackingOrder.filter(o => o !== w && o.normalWindow && o.resizeable && !o.minimized && !o.fullScreen
-        && o.output === w.output && (o.onAllDesktops || o.desktops.includes(area))).reverse();
     const root = workspace.rootTile(w.output, area), leaves = [];
     for (const d of [...root.tiles]) d.remove();
     root.padding = space;
     split(root, trees[tiling], 0, 0, 1, 1, leaves, ...conversion(w));
     const center = d => { const g = d.relativeGeometry; return [g.y, g.x]; };
     leaves.sort((a, b) => { const p = center(a), q = center(b); return Math.abs(p[0] - q[0]) > 0.01 ? p[0] - q[0] : p[1] - q[1]; });
-    leaves.forEach((d, i) => {
-        const o = i === cast ? w : following.shift();
-        if (!o) return;
-        if (o.maximizeMode) o.setMaximize(false, false);
-        d.padding = space;
-        o.tile = d;
-    });
+    const d = leaves[cast];
+    if (w.maximizeMode) w.setMaximize(false, false);
+    d.padding = space;
+    w.tile = d;
 }

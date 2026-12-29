@@ -14,11 +14,14 @@ Window {
     color: "transparent"
     visible: false
     Component.onCompleted: Frame.enqueue(window, Frame.OverlayLayer)
-    Connections { target: RunningJobs; function onMenu(address, entries, x) { window.address = address; window.kde = x; window.level = [entries]; Computer.closeUp(); Frame.onActivation(window); window.visible = true; column.forceActiveFocus() } }
-    function reveal(entries, x) { address = ""; kde = x; level = [entries]; Computer.closeUp(); Frame.onActivation(window); visible = true; column.forceActiveFocus() }
+    Connections { target: RunningJobs; function onMenu(address, entries, x) { window.address = address; window.kde = x; window.level = [entries]; Computer.closeUp(); Frame.onActivation(window); window.visible = true; appear.restart(); column.forceActiveFocus() } }
+    function reveal(entries, x) { address = ""; kde = x; level = [entries]; Computer.closeUp(); Frame.onActivation(window); visible = true; appear.restart(); column.forceActiveFocus() }
     function closeUp() { visible = false; level = [] }
     MouseArea { anchors.fill: parent; acceptedButtons: Qt.AllButtons; onPressed: window.closeUp() }
     Rectangle {
+        id: card
+        transform: Translate { id: slide }
+        Appear { id: appear; item: card; shift: slide; from: Tokens.entranceOffset }
         width: 260; height: Math.min(column.height + 12, window.height - window.abovePanel - 16)
         x: Math.max(8, Math.min(window.width - width - 8, window.kde - width / 2)); y: window.height - window.abovePanel - height - 4
         radius: Tokens.radiusM; color: Tokens.overlay; border { width: 1; color: Tokens.margin }
