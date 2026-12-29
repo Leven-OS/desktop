@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 import QtQuick
 import Design
+import Design.Core
 import Shell.Core
 
 // Desktop widgets sit on the icon grid, each over a block of cells, and are dragged like icons
@@ -15,6 +16,7 @@ Item {
     readonly property date ted: Minutes.ted
     // Block the dragged widget would land on
     property rect landing
+    readonly property string format: "application/x-leven-widget"
 
     Rectangle {
         visible: overlay.landing.width > 0
@@ -31,13 +33,10 @@ Item {
             readonly property var v: Icons.widgets[index] || ({ kind: "clock", column: 0, line: 0, columns: 1, lines: 1, text: "", screen: "" })
             visible: v.screen === overlay.screenName
             readonly property bool writing: loader.item !== null && loader.item.writing === true
-            readonly property point cell: Qt.point(Math.round((x + body.x - Tokens.space3 - Tokens.space1) / overlay.breadth), Math.round((y + body.y - Tokens.space3 - Tokens.space1) / overlay.tallness))
             x: Tokens.space3 + v.column * overlay.breadth + Tokens.space1; y: Tokens.space3 + v.line * overlay.tallness + Tokens.space1
             width: v.columns * overlay.breadth - 2 * Tokens.space1; height: v.lines * overlay.tallness - 2 * Tokens.space1
-            z: drag.active ? 1 : 0
             Behavior on x { enabled: !Icons.placing && !Tokens.reduceMotion; NumberAnimation { duration: Tokens.durationMedium; easing.type: Easing.OutCubic } }
             Behavior on y { enabled: !Icons.placing && !Tokens.reduceMotion; NumberAnimation { duration: Tokens.durationMedium; easing.type: Easing.OutCubic } }
-            onCellChanged: if (drag.active) overlay.landing = Icons.widgetPlace(index, cell.x, cell.y)
             Item {
                 id: body
                 width: parent.width; height: parent.height
@@ -45,7 +44,7 @@ Item {
                 Cutout {
                     anchors.fill: parent
                     Image {
-                        x: -widget.x - body.x; y: -widget.y - body.y; width: overlay.width; height: overlay.height
+                        x: -widget.x; y: -widget.y; width: overlay.width; height: overlay.height
                         source: overlay.wallpaper; sourceSize.width: 64; fillMode: Image.PreserveAspectCrop; smooth: true; asynchronous: true
                     }
                 }
@@ -55,18 +54,18 @@ Item {
                     anchors.fill: parent; acceptedButtons: Qt.RightButton
                     onClicked: u => overlay.offer(widget.index, this, u.x, u.y)
                 }
+                // A system drag, so the widget can go to another screen
                 DragHandler {
                     id: drag
+                    target: null
                     enabled: !widget.writing
                     acceptedButtons: Qt.LeftButton
                     grabPermissions: PointerHandler.CanTakeOverFromAnything
                     onActiveChanged: {
-                        if (active) { overlay.landing = Icons.widgetPlace(widget.index, widget.cell.x, widget.cell.y); return }
-                        // Copied as numbers, the point itself stays bound to the property
-                        const column = widget.cell.x, line = widget.cell.y, i = widget.index
-                        overlay.landing = Qt.rect(0, 0, 0, 0)
-                        body.x = 0; body.y = 0
-                        Icons.moveWidget(i, column, line)
+                        if (!active) return
+                        const at = centroid.pressPosition, data = {}
+                        data[overlay.format] = JSON.stringify({ index: widget.index, x: Math.round(at.x), y: Math.round(at.y) })
+                        body.grabToImage(o => { if (drag.active) Controls.drag(body, data, o.image, Qt.point(at.x, at.y), Qt.CopyAction) })
                     }
                 }
             }

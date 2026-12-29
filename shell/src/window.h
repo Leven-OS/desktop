@@ -16,6 +16,8 @@ public:
     Q_INVOKABLE void enqueue(QQuickWindow *window, Frame::Kind kind, int takesSpace = 0);
     QString is_active() const { return m_isActive; }
     Q_INVOKABLE void onActivation(QQuickWindow *window);
+    // Names the screen for what opens next, empty asks KWin
+    Q_INVOKABLE void aim(const QString &screen) { m_aim = screen; }
     // Space the window reserves and its edge margins, changeable at runtime
     Q_INVOKABLE void size(QQuickWindow *window, int takesSpace, int fromBottom = 0, int fromLeft = 0, int fromRight = 0);
     // Takes keyboard only when opened by the user
@@ -25,5 +27,5 @@ public:
 Q_SIGNALS:
     void activeChanged();
 private:
-    QString m_isActive;
+    QString m_isActive, m_aim;
 };

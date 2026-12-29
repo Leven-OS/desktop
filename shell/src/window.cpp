@@ -120,7 +120,7 @@ void Frame::onActivation(QQuickWindow *window)
         return;
     auto query = QDBusMessage::createMethodCall(QStringLiteral("org.kde.KWin"), QStringLiteral("/KWin"), QStringLiteral("org.kde.KWin"), QStringLiteral("activeOutputName"));
     // Opening must not wait, rather show at the last place
-    const QString name = QDBusReply<QString>(QDBusConnection::sessionBus().call(query, QDBus::Block, 100)).value();
+    const QString name = m_aim.isEmpty() ? QDBusReply<QString>(QDBusConnection::sessionBus().call(query, QDBus::Block, 100)).value() : m_aim;
     if (name.isEmpty())
         return;
     for (auto *s : screens)

@@ -49,6 +49,8 @@ Window {
         travel: Settings.reduceMotion ? 0 : width; fades: Settings.reduceMotion
         onShownChanged: if (window.opened) window.blur()
         Keys.onEscapePressed: Computer.closeUp()
+        // The top bar of the open Shelf takes a drop too
+        DropArea { width: parent.width; height: parent.height; enabled: Computer.sidebarPart === 2; onDropped: d => stash.keep(d) }
         Rectangle {
             id: tabs
             width: parent.width; height: 64; color: Tokens.bar
@@ -68,7 +70,7 @@ Window {
                         Accessible.role: Accessible.PageTab
                         Accessible.selected: chosen
                         onTapped: Computer.sidebarPart = index
-                        DropArea { anchors.fill: parent; enabled: bookmark_.index === 2; onEntered: Computer.sidebarPart = 2 }
+                        DropArea { anchors.fill: parent; enabled: bookmark_.index === 2; onEntered: Computer.sidebarPart = 2; onDropped: d => stash.keep(d) }
                         Row {
                             anchors.centerIn: parent; spacing: Tokens.space2
                             Character { anchors.verticalCenter: parent.verticalCenter; name: bookmark_.modelData[0]; extent: 18; tint: bookmark_.chosen ? Tokens.text : Tokens.text2 }

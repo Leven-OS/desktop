@@ -370,7 +370,14 @@ Window {
                     anchors.fill: parent
                     onContainsDragChanged: { Computer.isDragging = containsDrag; if (containsDrag) hold.restart(); else hold.stop() }
                     onDropped: d => { if (d.hasUrls) Stashed.addFiles(d.urls); else if (d.hasText) Stashed.addText(d.text); d.accept(Qt.CopyAction) }
-                    Timer { id: hold; interval: 400; onTriggered: if (Computer.opened !== "sidebar" || Computer.sidebarPart !== 2) Computer.toggleSidebar(2) }
+                    Timer { id: hold; interval: 400; onTriggered: receiving.openHere() }
+                    // A drag does not move KWin's active screen, so the panel names its own
+                    function openHere() {
+                        Frame.aim(window.screen.name)
+                        if (Computer.opened === "sidebar" && !window.here) Computer.closeUp()
+                        if (Computer.opened !== "sidebar" || Computer.sidebarPart !== 2) Computer.toggleSidebar(2)
+                        Frame.aim("")
+                    }
                 }
             }
             PushButton {

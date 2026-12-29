@@ -12,13 +12,14 @@ Item {
     DropArea {
         id: dropArea
         anchors.fill: parent
-        onDropped: d => {
-            // Own items must not land here again
-            if (d.formats.includes("application/x-leven-shelf")) return
-            Computer.clipboard = false
-            if (d.hasUrls) Stashed.addFiles(d.urls); else if (d.hasText) Stashed.addText(d.text)
-            d.accept(Qt.CopyAction)
-        }
+        onDropped: d => cast.keep(d)
+    }
+    function keep(d) {
+        // Own items must not land here again
+        if (d.formats.includes("application/x-leven-shelf")) return
+        Computer.clipboard = false
+        if (d.hasUrls) Stashed.addFiles(d.urls); else if (d.hasText) Stashed.addText(d.text)
+        d.accept(Qt.CopyAction)
     }
     function copy(i) { Stashed.copy(i); copied = i; back.restart() }
     function take() { if (Computer.clipboard) clipboard.take() }

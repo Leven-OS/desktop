@@ -33,10 +33,10 @@ public:
     // False when no free block of cells is left
     Q_INVOKABLE bool addWidget(const QString &kind, const QString &screen = {});
     Q_INVOKABLE void removeWidget(int i);
-    Q_INVOKABLE void moveWidget(int i, int column, int line);
+    Q_INVOKABLE void moveWidget(int i, int column, int line, const QString &screen = {});
     Q_INVOKABLE void setNote(int i, const QString &text);
     // Where a widget dragged to the given cell would land
-    Q_INVOKABLE QRect widgetPlace(int i, int column, int line) const;
+    Q_INVOKABLE QRect widgetPlace(int i, int column, int line, const QString &screen = {}) const;
     // Grid capacity of one screen; items that do not fit get a temporary spot and return later
     Q_INVOKABLE void setGrid(int column_count, int line_count, const QString &screen = {});
     Q_INVOKABLE void dropGrid(const QString &screen);

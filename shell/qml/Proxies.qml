@@ -104,12 +104,29 @@ FocusScope {
     }
     readonly property string ownFormat: "application/x-leven-desktop"
     readonly property string programFormat: "application/x-leven-app"
+    // Cell a dragged widget points at, given the press point inside it
+    function widgetAt(d) {
+        const w = JSON.parse(d.getDataAsString(widgets.format))
+        return { index: w.index, column: Math.round((d.x - w.x - Tokens.space3 - Tokens.space1) / breadth), line: Math.round((d.y - w.y - Tokens.space3 - Tokens.space1) / tallness) }
+    }
     DropArea {
         anchors.fill: parent
-        onPositionChanged: d => area.dropTarget = d.hasUrls ? area.targetOf(d) : ""
-        onExited: area.dropTarget = ""
+        onPositionChanged: d => {
+            area.dropTarget = d.hasUrls ? area.targetOf(d) : ""
+            if (!d.formats.includes(widgets.format)) return
+            const w = area.widgetAt(d)
+            widgets.landing = Icons.widgetPlace(w.index, w.column, w.line, area.screenName)
+        }
+        onExited: { area.dropTarget = ""; widgets.landing = Qt.rect(0, 0, 0, 0) }
         onDropped: d => {
             area.dropTarget = ""
+            widgets.landing = Qt.rect(0, 0, 0, 0)
+            if (d.formats.includes(widgets.format)) {
+                const w = area.widgetAt(d)
+                Icons.moveWidget(w.index, w.column, w.line, area.screenName)
+                d.accept(Qt.CopyAction)
+                return
+            }
             const program = d.formats.includes(area.programFormat)
             if (!d.hasUrls && !program) return
             const target = d.hasUrls ? area.targetOf(d) : "", mayMove = (d.supportedActions & Qt.MoveAction) !== 0
@@ -240,6 +257,7 @@ FocusScope {
         }
     }
     Widgets {
+        id: widgets
         anchors.fill: parent; z: 2
         breadth: area.breadth; tallness: area.tallness; wallpaper: area.wallpaper; screenName: area.screenName
         onOffer: (index, element, x, y) => { menu.entries = [{ text: qsTr("Remove widget"), action: () => Icons.removeWidget(index) }]; menu.reveal(element, x, y, "") }
