@@ -9,9 +9,10 @@ target_link_libraries(core PUBLIC services savedData Qt6::Gui Qt6::Qml Qt6::DBus
 target_include_directories(core PUBLIC src)
 target_compile_definitions(core PRIVATE PHONE_PROTECTION="${PHONE_PROTECTION}")
 
-qt_add_executable(leven-shell src/main.cpp src/window.cpp src/windows.cpp src/system.cpp src/app-colors.cpp src/office.cpp src/portal.cpp src/file-picker.cpp src/file-picker.h src/program-questions.cpp src/program-questions.h src/notice.cpp src/notice.h src/image.cpp src/image.h src/tray-icons.cpp src/for-look.cpp src/for-look.h src/chars.cpp src/chars.h)
+qt_add_executable(leven-shell src/main.cpp src/window.cpp src/windows.cpp src/system.cpp src/app-colors.cpp src/office.cpp src/portal.cpp src/file-picker.cpp src/file-picker.h src/program-questions.cpp src/program-questions.h src/notice.cpp src/notice.h src/image.cpp src/image.h src/tray-icons.cpp src/for-look.cpp src/for-look.h src/chars.cpp src/chars.h src/output-order.cpp src/output-order.h)
 ecm_add_wayland_client_protocol(leven-shell PROTOCOL ${PLASMA_WAYLAND_PROTOCOLS_DIR}/fake-input.xml BASENAME fake-input)
 ecm_add_wayland_client_protocol(leven-shell PROTOCOL ${PLASMA_WAYLAND_PROTOCOLS_DIR}/zkde-screencast-unstable-v1.xml BASENAME zkde-screencast)
+ecm_add_wayland_client_protocol(leven-shell PROTOCOL ${PLASMA_WAYLAND_PROTOCOLS_DIR}/kde-output-order-v1.xml BASENAME kde-output-order-v1)
 target_include_directories(leven-shell PRIVATE ${CMAKE_CURRENT_BINARY_DIR})
 qt_add_qml_module(leven-shell URI Shell VERSION 1.0 RESOURCE_PREFIX /
     QML_FILES qml/Main.qml qml/Wallpaper.qml qml/Panel.qml qml/Menu.qml qml/Tiling.qml qml/SnapAssist.qml qml/WindowCard.qml qml/TilingData.qml qml/TilingBar.qml qml/Quick.qml qml/Status.qml qml/ShellSound.qml qml/ShellMicrophone.qml qml/Sidebar.qml qml/Calendar.qml qml/Player.qml qml/Stash.qml qml/ClipboardStore.qml qml/StashedThing.qml qml/Island.qml qml/ProgramQuestion.qml qml/KeyFeedback.qml qml/ScreenImagePicker.qml qml/Activities.qml qml/Activity.qml qml/NotificationRow.qml qml/ShellNotifications.qml qml/ShellMedia.qml qml/Session.qml qml/Shutdown.qml qml/IconMenu.qml qml/AbovePanel.qml qml/WindowPreview.qml qml/Proxies.qml qml/Widgets.qml qml/GlyphSelection.qml
@@ -24,7 +25,7 @@ configure_file(kwin/switcher/main.qml ${switcher}/contents/ui/main.qml COPYONLY)
 install(DIRECTORY ${switcher} DESTINATION ${KDE_INSTALL_DATADIR}/kwin-wayland/tabbox)
 set(motion ${CMAKE_BINARY_DIR}/share/kwin-wayland/effects/${PROJECT_ID}.motion)
 configure_file(kwin/motion/metadata.json.in ${motion}/metadata.json @ONLY)
-include(${CMAKE_SOURCE_DIR}/design/motion.cmake)
+include(${DESIGN_DIR}/motion.cmake)
 configure_file(kwin/motion/main.js ${motion}/contents/code/main.js @ONLY)
 install(DIRECTORY ${motion} DESTINATION ${KDE_INSTALL_DATADIR}/kwin-wayland/effects)
 set(overview ${CMAKE_BINARY_DIR}/share/kwin-wayland/effects/${PROJECT_ID}.overview)

@@ -12,7 +12,7 @@ QtObject {
     Component.onCompleted: Windows.setSpace(space)
     readonly property Instantiator wallpapers: Instantiator {
         model: Application.screens
-        delegate: Wallpaper { required property var modelData; required property int index; screen: modelData; main: index === 0; below: Tokens.panelDimension + 2 * Tokens.space }
+        delegate: Wallpaper { required property var modelData; screen: modelData; screenName: modelData.name; below: Tokens.panelDimension + 2 * Tokens.space }
     }
     readonly property Instantiator panels: Instantiator {
         model: Application.screens

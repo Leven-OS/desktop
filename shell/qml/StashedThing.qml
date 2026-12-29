@@ -76,5 +76,5 @@ Item {
     DragHandler { target: null; onActiveChanged: if (active) card.grabToImage(o => { vec.Drag.imageSource = o.url; vec.Drag.active = true }); else vec.Drag.active = false }
     Drag.dragType: Drag.Automatic
     Drag.supportedActions: Qt.CopyAction
-    Drag.mimeData: vec.text ? { "text/plain": vec.text } : { "text/uri-list": vec.address.toString() }
+    Drag.mimeData: vec.text ? { "text/plain": vec.text, "application/x-leven-shelf": "1" } : { "text/uri-list": vec.address.toString(), "application/x-leven-shelf": "1" }
 }

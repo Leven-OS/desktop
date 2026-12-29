@@ -27,6 +27,7 @@
 #include "windows.h"
 #include "tray-icons.h"
 #include "proxies.h"
+#include "output-order.h"
 #include "stash.h"
 #include "clipboard.h"
 #include "window.h"
@@ -40,6 +41,7 @@
 #include <QGuiApplication>
 #include <QQmlApplicationEngine>
 #include <QQuickWindow>
+#include <QScreen>
 #include <QStandardPaths>
 #include <QTimer>
 
@@ -83,6 +85,11 @@ int main(int argc, char **argv)
 
     Proxies proxies(QStandardPaths::writableLocation(QStandardPaths::DesktopLocation), QStandardPaths::writableLocation(QStandardPaths::GenericStateLocation) + u"/"_s + QStringLiteral(PROJECT_ID) + u"/area.json"_s);
     qmlRegisterSingletonInstance("Shell.Core", 1, 0, "Icons", &proxies);
+    const auto *wayland = app.nativeInterface<QNativeInterface::QWaylandApplication>();
+    OutputOrder outputs(wayland ? wayland->display() : nullptr);
+    const auto takeMain = [&proxies, &app](const QString &name) { proxies.setMainScreen(!name.isEmpty() ? name : app.primaryScreen() ? app.primaryScreen()->name() : QString()); };
+    takeMain(outputs.main());
+    QObject::connect(&outputs, &OutputOrder::changed, &proxies, takeMain);
     Watcher watcher;
     TrayIcons trayIcons;
     qmlRegisterSingletonInstance("Shell.Core", 1, 0, "RunningJobs", &trayIcons);

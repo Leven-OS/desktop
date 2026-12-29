@@ -35,8 +35,10 @@ Window {
     Connections { target: Computer; function onSidebarPartChanged() { if (window.opened) window.readCount() } function onClipboardChanged() { if (window.opened && Computer.sidebarPart === 2) stash.take() } }
     function blur() { Glass.blur(window, opened ? area.shown : Qt.rect(0, 0, 0, 0), Tokens.radiusL, true) }
     onActiveChanged: if (!active && opened && visible) closing.restart(); else closing.stop()
+    // Fetching a file for the Shelf takes the focus, it must stay open for the drop
+    readonly property bool holding: Computer.sidebarPart === 2 && !Computer.clipboard
     // The window briefly loses focus after a drop, that is not a click elsewhere
-    Timer { id: closing; interval: 120; onTriggered: if (!window.active && window.opened && !Computer.isDragging) Computer.closeUp() }
+    Timer { id: closing; interval: 120; onTriggered: if (!window.active && window.opened && !window.holding && !Computer.isDragging) Computer.closeUp() }
     Timer { id: end; interval: Tokens.durationSmall; onTriggered: window.visible = false }
 
     Area {
