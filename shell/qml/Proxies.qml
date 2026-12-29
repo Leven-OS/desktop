@@ -82,13 +82,39 @@ FocusScope {
         onReleased: decoration.width = decoration.height = 0
         onClicked: u => { if (u.button === Qt.RightButton) { area.chosen = []; menu.entries = area.desktopOffer(); menu.reveal(background_mode, u.x, u.y, "") } }
     }
+    // Folder or program under the dragged things
+    property string dropTarget
+    function iconAt(x, y) {
+        const c = Math.floor((x - Tokens.space3) / breadth), l = Math.floor((y - Tokens.space3) / tallness)
+        for (let i = 0; i < icons.count; ++i) { const p = icons.itemAt(i); if (p.column === c && p.line === l) return p }
+        return null
+    }
+    function targetOf(d) {
+        const p = iconAt(d.x, d.y)
+        return p && !(d.formats.includes(area.ownFormat) && chosen.includes(p.file)) && Icons.takes(p.file) ? p.file : ""
+    }
+    readonly property string ownFormat: "application/x-leven-desktop"
+    readonly property string programFormat: "application/x-leven-app"
     DropArea {
         anchors.fill: parent
+        onPositionChanged: d => area.dropTarget = d.hasUrls ? area.targetOf(d) : ""
+        onExited: area.dropTarget = ""
         onDropped: d => {
-            // Our icons move themselves, only foreign files get here
-            if (d.source || !d.hasUrls) return
-            const relocate = d.proposedAction === Qt.MoveAction
-            Icons.receive(d.urls, relocate); d.accept(relocate ? Qt.MoveAction : Qt.CopyAction)
+            area.dropTarget = ""
+            const program = d.formats.includes(area.programFormat)
+            if (!d.hasUrls && !program) return
+            const target = d.hasUrls ? area.targetOf(d) : "", mayMove = (d.supportedActions & Qt.MoveAction) !== 0
+            const column = Math.max(0, Math.min(area.column_count - 1, Math.floor((d.x - Tokens.space3) / area.breadth)))
+            const line = Math.max(0, Math.min(area.line_count - 1, Math.floor((d.y - Tokens.space3) / area.tallness)))
+            if (target) Icons.dropOnto(d.urls, target, mayMove)
+            else if (d.formats.includes(area.ownFormat)) {
+                // Our icons only change cells: press point and origin travel with the drag
+                const [hx, hy, c, l] = d.getDataAsString(area.ownFormat).split(",").map(Number)
+                Icons.relocate(area.chosen, Math.round((d.x - hx - Tokens.space3) / area.breadth) - c, Math.round((d.y - hy - Tokens.space3) / area.tallness) - l)
+            } else if (program) Icons.addShortcut(d.getDataAsString(area.programFormat), column, line)
+            else Icons.dropped(d.urls, mayMove, column, line)
+            // Never report a move, or the other program could delete the file
+            d.accept(Qt.CopyAction)
         }
     }
     function desktopOffer() {
@@ -97,13 +123,17 @@ FocusScope {
             { text: qsTr("Paste"), hotkey: "Ctrl+V", is_off: !Icons.clipboardHasFiles(), action: () => Icons.insert() },
             { text: qsTr("Arrange icons"), is_off: icons.count === 0, action: () => Icons.arrangeIcons() },
             { text: qsTr("Open the Desktop folder"), action: () => Icons.showFolder() },
-            { text: qsTr("Add widget: Clock"), separated: true, action: () => widgets.add("clock") },
-            { text: qsTr("Add widget: Calendar"), action: () => widgets.add("calendar") },
-            { text: qsTr("Add widget: Note"), action: () => widgets.add("note") },
-            { text: qsTr("Edit widgets"), is_off: Icons.widgets.length === 0, action: () => widgets.edits = true },
+            { text: qsTr("Add widget: Clock"), separated: true, action: () => area.addWidget("clock") },
+            { text: qsTr("Add widget: Calendar"), action: () => area.addWidget("calendar") },
+            { text: qsTr("Add widget: Note"), action: () => area.addWidget("note") },
             { text: qsTr("Change wallpaper"), separated: true, action: () => Computer.openSettings("design") },
             { text: qsTr("Display settings"), action: () => Computer.openSettings("screen") }
         ]
+    }
+    function addWidget(kind) {
+        if (Icons.addWidget(kind)) return
+        messageText = qsTr("There is no room for the widget. Make space on the desktop first.")
+        hideWindow.restart()
     }
     function iconOffer() {
         const v = chosen, one = v.length === 1
@@ -132,9 +162,9 @@ FocusScope {
             readonly property bool chosenItem: area.chosen.includes(file)
             readonly property bool isEditing: area.beingEdited === file
             x: Tokens.space3 + column * area.breadth; y: Tokens.space3 + line * area.tallness
-            width: area.breadth; height: area.tallness; z: mouse.drag.active || isEditing ? 2 : 1
-            Behavior on x { enabled: !Tokens.reduceMotion; NumberAnimation { duration: Tokens.durationMedium; easing.type: Easing.OutCubic } }
-            Behavior on y { enabled: !Tokens.reduceMotion; NumberAnimation { duration: Tokens.durationMedium; easing.type: Easing.OutCubic } }
+            width: area.breadth; height: area.tallness; z: isEditing ? 2 : 1
+            Behavior on x { enabled: !Tokens.reduceMotion; NumberAnimation { duration: Tokens.durationMedium; easing.type: Easing.BezierSpline; easing.bezierCurve: Tokens.moveCurve } }
+            Behavior on y { enabled: !Tokens.reduceMotion; NumberAnimation { duration: Tokens.durationMedium; easing.type: Easing.BezierSpline; easing.bezierCurve: Tokens.moveCurve } }
             Accessible.role: Accessible.ListItem
             Accessible.name: label
             Accessible.selected: chosenItem
@@ -143,8 +173,9 @@ FocusScope {
                 width: parent.width; height: parent.height
                 Rectangle {
                     anchors { fill: parent; margins: 3 }
-                    radius: Tokens.radiusM; color: icon_.chosenItem ? Qt.alpha(Tokens.fill, 0.55) : mouse.containsMouse ? Qt.alpha(Tokens.shadow, 0.25) : "transparent"
-                    border { width: icon_.chosenItem ? 1 : 0; color: Tokens.accent }
+                    radius: Tokens.radiusM
+                    color: icon_.chosenItem || area.dropTarget === icon_.file ? Qt.alpha(Tokens.fill, 0.55) : mouse.containsMouse ? Qt.alpha(Tokens.shadow, 0.25) : "transparent"
+                    border { width: icon_.chosenItem || area.dropTarget === icon_.file ? 1 : 0; color: Tokens.accent }
                 }
                 Image { id: preview; anchors.horizontalCenter: parent.horizontalCenter; y: 12; width: 64; height: 48; source: icon_.picture; sourceSize { width: 128; height: 128 } fillMode: Image.PreserveAspectFit; asynchronous: true; autoTransform: true }
                 Icon { visible: preview.status !== Image.Ready; anchors.horizontalCenter: parent.horizontalCenter; y: 12; extent: 48; sourceRef: icon_.icon }
@@ -158,16 +189,11 @@ FocusScope {
                     layer.effect: MultiEffect { shadowEnabled: true; shadowColor: Tokens.shadow; shadowBlur: 0.35; shadowOpacity: 1; shadowVerticalOffset: 1; shadowScale: 1.02 }
                 }
             }
-            Drag.dragType: Drag.Automatic
-            Drag.supportedActions: Qt.CopyAction | Qt.MoveAction
-            Drag.mimeData: ({ "text/uri-list": area.chosen.map(s => Icons.address(s).toString()).join("\r\n") })
-            Drag.hotSpot { x: 52; y: 40 }
             MouseArea {
                 id: mouse
                 anchors.fill: parent
                 enabled: !icon_.isEditing
                 hoverEnabled: true; acceptedButtons: Qt.LeftButton | Qt.RightButton
-                drag { target: body; threshold: 8 }
                 onPressed: u => {
                     keyCaps.forceActiveFocus(); area.beingEdited = ""
                     if (u.button === Qt.RightButton ? !icon_.chosenItem : !icon_.chosenItem || u.modifiers & Qt.ControlModifier) area.selection(icon_.file, u.modifiers & Qt.ControlModifier)
@@ -177,14 +203,16 @@ FocusScope {
                     else if (!(u.modifiers & Qt.ControlModifier)) area.selection(icon_.file, false)
                 }
                 onDoubleClicked: u => { if (u.button === Qt.LeftButton) Icons.open_up([icon_.file]) }
-                onReleased: {
-                    if (!drag.active) return
-                    const dx = Math.round(body.x / area.breadth), dy = Math.round(body.y / area.tallness)
-                    body.x = 0; body.y = 0
-                    Icons.relocate(area.chosen, dx, dy)
+                DragSource {
+                    grip: mouse
+                    picture: body
+                    actions: Qt.CopyAction | Qt.MoveAction
+                    mimeData: at => {
+                        const m = { "text/uri-list": area.chosen.map(s => Icons.address(s).toString()).join("\r\n") }
+                        m[area.ownFormat] = [Math.round(at.x), Math.round(at.y), icon_.column, icon_.line].join(",")
+                        return m
+                    }
                 }
-                // Dragging over another window needs a system drag, switch when the pointer leaves
-                onPositionChanged: u => { if (drag.active && !containsMouse && !background_mode.contains(mapToItem(background_mode, u.x, u.y))) { body.x = 0; body.y = 0; icon_.Drag.active = true } }
             }
             Field {
                 visible: icon_.isEditing
@@ -197,7 +225,11 @@ FocusScope {
             }
         }
     }
-    Widgets { id: widgets; anchors.fill: parent; below: area.below; wallpaper: area.wallpaper; z: 2 }
+    Widgets {
+        anchors.fill: parent; z: 2
+        breadth: area.breadth; tallness: area.tallness; wallpaper: area.wallpaper
+        onOffer: (index, element, x, y) => { menu.entries = [{ text: qsTr("Remove widget"), action: () => Icons.removeWidget(index) }]; menu.reveal(element, x, y, "") }
+    }
     Rectangle { id: decoration; visible: width > 2 || height > 2; color: Qt.alpha(Tokens.fill, 0.3); border { width: 1; color: Tokens.accent } radius: 2; z: 3 }
     Rectangle {
         visible: area.messageText !== ""
@@ -205,5 +237,5 @@ FocusScope {
         width: sentence.width + 2 * Tokens.space4; height: 40; radius: Tokens.radiusM; color: Tokens.raised; z: 4
         TextLabel { id: sentence; anchors.centerIn: parent; text: area.messageText }
     }
-    PopupMenu { id: menu; z: 5; breadth: 260 }
+    PopupMenu { id: menu; z: 5; breadth: 260; bottomInset: area.below }
 }

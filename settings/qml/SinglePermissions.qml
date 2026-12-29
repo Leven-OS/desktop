@@ -45,10 +45,22 @@ Column {
     Explanation {
         visible: !permissions.isPossible
         headline: qsTr("This app can't be limited.")
-        text: permissions.a.kind === "appimage" ? qsTr("It's from a downloaded file and it can do everything you can. If you don't trust it, remove it in the App Store.") : qsTr("It's installed as part of the system and it can do everything you can.")
+        text: permissions.a.kind === "appimage" ? qsTr("It's from a downloaded file and it can do everything you can. If you don't trust it, remove it in the App Store.")
+            : permissions.a.kind === "wine" ? qsTr("It's a program for Windows added by hand, and it can do everything you can. Remove it with its own uninstaller.")
+            : permissions.a.system ? qsTr("It's part of the system and it can do everything you can.") : qsTr("It's installed on the computer and it can do everything you can.")
     }
     Group {
-        first: true; visible: permissions.isPossible
+        first: true
+        CardRow {
+            visible: !!permissions.a.launcher
+            label: permissions.a.version ? qsTr("Version %1").arg(permissions.a.version) : permissions.a.label ?? ""
+            description: permissions.a.system ? qsTr("Part of the system, removing it is not recommended.") : ""
+            TextButton { visible: !!permissions.a.store && !permissions.a.protect; text: qsTr("Remove…"); onTapped: Access.removeInStore() }
+            TextButton { text: qsTr("Open"); onTapped: Access.openApp() }
+        }
+    }
+    Group {
+        visible: permissions.isPossible
         label: qsTr("Files and folders")
         Permission { permission: "files" }
         Repeater {

@@ -7,6 +7,7 @@
 #include "../src/devices/printing.h"
 #include "../src/devices/cleanup.h"
 #include "../src/devices/message.h"
+#include "../src/arrangement.h"
 #include <filesystem>
 #include <QTemporaryDir>
 #include <QTest>
@@ -17,6 +18,22 @@ class Trial : public QObject
 {
     Q_OBJECT
 private Q_SLOTS:
+    void screensStayEdgeToEdge()
+    {
+        const QRect main(0, 0, 1920, 1080);
+        // Dropped with a gap on the left, sticks to the edge and aligns the top
+        QCOMPARE(arranged({main, QRect(-2600, 40, 1920, 1080)}, 1), (QList<QRect>{{1920, 0, 1920, 1080}, {0, 0, 1920, 1080}}));
+        // Dropped over the other one, goes to the nearest free side
+        QCOMPARE(arranged({main, QRect(150, 700, 1280, 720)}, 1)[1], QRect(150, 1080, 1280, 720));
+        // The main one can be moved too
+        QCOMPARE(arranged({QRect(2100, 0, 1920, 1080), QRect(0, 0, 1920, 1080)}, 0)[0], QRect(1920, 0, 1920, 1080));
+        // Taking the middle one away does not leave a hole
+        const auto three = arranged({main, QRect(1920, 2000, 1920, 1080), QRect(3840, 0, 1920, 1080)}, 1);
+        QVERIFY(three[2].x() == 1920 || three[2].x() == three[1].x() + three[1].width() || three[2].y() == three[1].y() + three[1].height());
+        for (int i = 0; i < 3; ++i)
+            for (int j = i + 1; j < 3; ++j)
+                QVERIFY(!three[i].intersects(three[j]));
+    }
     void reportWithoutPersonalDetails()
     {
         const Message::Who k{u"/home/jan"_s, u"jan"_s, u"Jan Novák"_s, u"obyvak"_s};

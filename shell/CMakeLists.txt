@@ -14,8 +14,8 @@ ecm_add_wayland_client_protocol(leven-shell PROTOCOL ${PLASMA_WAYLAND_PROTOCOLS_
 ecm_add_wayland_client_protocol(leven-shell PROTOCOL ${PLASMA_WAYLAND_PROTOCOLS_DIR}/zkde-screencast-unstable-v1.xml BASENAME zkde-screencast)
 target_include_directories(leven-shell PRIVATE ${CMAKE_CURRENT_BINARY_DIR})
 qt_add_qml_module(leven-shell URI Shell VERSION 1.0 RESOURCE_PREFIX /
-    QML_FILES qml/Main.qml qml/Wallpaper.qml qml/Panel.qml qml/Menu.qml qml/Tiling.qml qml/TilingData.qml qml/TilingBar.qml qml/Quick.qml qml/Status.qml qml/ShellSound.qml qml/ShellMicrophone.qml qml/Sidebar.qml qml/Calendar.qml qml/Player.qml qml/Stash.qml qml/ClipboardStore.qml qml/StashedThing.qml qml/Island.qml qml/ProgramQuestion.qml qml/KeyFeedback.qml qml/ScreenImagePicker.qml qml/Activities.qml qml/Activity.qml qml/NotificationRow.qml qml/ShellNotifications.qml qml/ShellMedia.qml qml/Session.qml qml/Shutdown.qml qml/IconMenu.qml qml/AbovePanel.qml qml/WindowPreview.qml qml/Proxies.qml qml/Widgets.qml qml/GlyphSelection.qml
-    RESOURCES gtk/gtk.css gtk/gtk3.css kwin/shared.js kwin/dragging.js kwin/island.js kwin/spaces.js kwin/tiling.js)
+    QML_FILES qml/Main.qml qml/Wallpaper.qml qml/Panel.qml qml/Menu.qml qml/Tiling.qml qml/SnapAssist.qml qml/WindowCard.qml qml/TilingData.qml qml/TilingBar.qml qml/Quick.qml qml/Status.qml qml/ShellSound.qml qml/ShellMicrophone.qml qml/Sidebar.qml qml/Calendar.qml qml/Player.qml qml/Stash.qml qml/ClipboardStore.qml qml/StashedThing.qml qml/Island.qml qml/ProgramQuestion.qml qml/KeyFeedback.qml qml/ScreenImagePicker.qml qml/Activities.qml qml/Activity.qml qml/NotificationRow.qml qml/ShellNotifications.qml qml/ShellMedia.qml qml/Session.qml qml/Shutdown.qml qml/IconMenu.qml qml/AbovePanel.qml qml/WindowPreview.qml qml/Proxies.qml qml/Widgets.qml qml/GlyphSelection.qml
+    RESOURCES gtk/gtk.css gtk/gtk3.css kwin/shared.js kwin/dragging.js kwin/island.js kwin/spaces.js kwin/tiling.js kwin/assist.js)
 target_link_libraries(leven-shell PRIVATE core design designplugin services KF6::ConfigCore KF6::ConfigGui Qt6::Quick Qt6::DBus KF6::WindowSystem KF6::CoreAddons KF6::GlobalAccel LayerShellQt::Interface Wayland::Client)
 translate(leven-shell shell)
 set(switcher ${CMAKE_BINARY_DIR}/share/kwin-wayland/tabbox/${PROJECT_ID}.switcher)
@@ -24,11 +24,12 @@ configure_file(kwin/switcher/main.qml ${switcher}/contents/ui/main.qml COPYONLY)
 install(DIRECTORY ${switcher} DESTINATION ${KDE_INSTALL_DATADIR}/kwin-wayland/tabbox)
 set(motion ${CMAKE_BINARY_DIR}/share/kwin-wayland/effects/${PROJECT_ID}.motion)
 configure_file(kwin/motion/metadata.json.in ${motion}/metadata.json @ONLY)
-configure_file(kwin/motion/main.js ${motion}/contents/code/main.js COPYONLY)
+include(${CMAKE_SOURCE_DIR}/design/motion.cmake)
+configure_file(kwin/motion/main.js ${motion}/contents/code/main.js @ONLY)
 install(DIRECTORY ${motion} DESTINATION ${KDE_INSTALL_DATADIR}/kwin-wayland/effects)
 set(overview ${CMAKE_BINARY_DIR}/share/kwin-wayland/effects/${PROJECT_ID}.overview)
 configure_file(kwin/overview/metadata.json.in ${overview}/metadata.json @ONLY)
-configure_file(kwin/overview/main.qml ${overview}/contents/ui/main.qml COPYONLY)
+configure_file(kwin/overview/main.qml ${overview}/contents/ui/main.qml @ONLY)
 install(DIRECTORY ${overview} DESTINATION ${KDE_INSTALL_DATADIR}/kwin-wayland/effects)
 # Look for Flathub apps, in a folder added only by our session
 set(portal ${CMAKE_BINARY_DIR}/share/xdg-desktop-portal)

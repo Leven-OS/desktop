@@ -21,7 +21,7 @@ Window {
     readonly property int kraj: 20
 
     width: shadow + Tokens.sizeQuickWidth + beside
-    height: shadow + 480 + margin
+    height: shadow + 532 + margin
     color: "transparent"
     visible: false
     Component.onCompleted: { Frame.enqueue(window, Frame.Quick); settle() }
@@ -69,7 +69,7 @@ Window {
                 // Keyboard focus shows the page with the selected tile
                 readonly property Item chosenItem: Window.activeFocusItem && Window.activeFocusItem.parent === grid ? Window.activeFocusItem : null
                 onChosenItemChanged: if (chosenItem) { const s = Math.floor(chosenItem.y / pageStep); if (s !== side) go(s) }
-                NumberAnimation { id: offset; target: tile; property: "contentY"; duration: Tokens.durationSmall; easing.type: Easing.OutCubic }
+                NumberAnimation { id: offset; target: tile; property: "contentY"; duration: Tokens.durationSmall; easing.type: Easing.BezierSpline; easing.bezierCurve: Tokens.moveCurve }
                 WheelHandler {
                     enabled: tile.pageCount > 1
                     property real total: 0
@@ -139,6 +139,20 @@ Window {
                     onChange: h => window.sound.apply(h)
                 }
                 TextLabel { id: how_many; anchors { right: parent.right; rightMargin: window.kraj; verticalCenter: parent.verticalCenter } width: 46; horizontalAlignment: Text.AlignRight; styleName: "male"; color: Tokens.text; text: qsTr("%1 %").arg(loudness.value); font.features: ({ "tnum": 1 }) }
+            }
+            Item {
+                id: light
+                readonly property var display: Backlight.displays[0] ?? null
+                visible: !window.outputs && display !== null
+                width: parent.width; height: 52
+                Character { x: window.kraj - 8 + (Tokens.sizeControl - width) / 2; anchors.verticalCenter: parent.verticalCenter; name: "sun" }
+                SliderBar {
+                    anchors { left: parent.left; right: brightness.left; leftMargin: window.kraj - 8 + Tokens.sizeControl + Tokens.space1; rightMargin: Tokens.space1; verticalCenter: parent.verticalCenter }
+                    hintLabel: qsTr("Brightness"); withoutDefault: true; step: 5
+                    value: light.display ? light.display.percent : 0
+                    onChange: h => Backlight.setAll(h)
+                }
+                TextLabel { id: brightness; anchors { right: parent.right; rightMargin: window.kraj; verticalCenter: parent.verticalCenter } width: 46; horizontalAlignment: Text.AlignRight; styleName: "male"; color: Tokens.text; text: qsTr("%1 %").arg(light.display ? light.display.percent : 0); font.features: ({ "tnum": 1 }) }
             }
             PushButton {
                 visible: window.outputs

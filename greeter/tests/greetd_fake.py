@@ -26,11 +26,17 @@ def serve(c):
             who, step, opened = z["username"], 0, True
             print("account", who, flush=True)
             if who == "petr": send(c, type="success")
+            elif who == os.environ.get("PIN_USER"): step = -1; ask(c, "PIN: ")
             else: ask(c)
         elif t == "post_auth_message_response":
             step += 1; time.sleep(float(os.environ.get("DELAY", "0.8")))
             success = z.get("response") == "spravne"
-            if who == "tereza" and step == 1 and success: send(c, type="auth_message", auth_message_type="info", auth_message="Heslo vypršelo"); 
+            # The PIN module: an empty answer goes on to the password, "123456" is the PIN
+            if step == 0:
+                if z.get("response") == "": print("skipped", flush=True); ask(c)
+                elif z.get("response") == "123456": print("pin", flush=True); send(c, type="success")
+                else: print("is_bad_pin", flush=True); send(c, type="error", error_type="auth_error", description="AUTH_ERR")
+            elif who == "tereza" and step == 1 and success: send(c, type="auth_message", auth_message_type="info", auth_message="Heslo vypršelo"); 
             elif who == "tereza" and step == 2: ask(c, "Nové heslo: ")
             elif who == "tereza" and step == 3 and z.get("response"): print("newer secret", flush=True); send(c, type="success")
             elif success: print("spravne", flush=True); send(c, type="success")

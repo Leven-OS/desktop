@@ -1,6 +1,11 @@
 // SPDX-FileCopyrightText: 2026 Leven OS contributors
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "screens.h"
+#include "arrangement.h"
+#include <LayerShellQt/Window>
+#include <QGuiApplication>
+#include <QQuickWindow>
+#include <QScreen>
 #include <QRect>
 #include <algorithm>
 #include <cstring>
@@ -36,7 +41,7 @@ struct Screens::Listeners {
         // KWin 6.6 sends it even to older versions, the app would crash without a listener
         .flags = [](void *, kde_output_device_mode_v2 *, uint32_t) {},
     };
-    // Bound to version 2, KWin sends no newer events
+    // Bound up to version 13, KWin sends no newer events
     static constexpr kde_output_device_v2_listener devices = {
         .geometry = [](void *d, kde_output_device_v2 *, int32_t x, int32_t y, int32_t, int32_t, int32_t, const char *vendor, const char *model, int32_t turn_angle) {
             o(d)->spot = {x, y};
@@ -52,7 +57,7 @@ struct Screens::Listeners {
         .scale = [](void *d, kde_output_device_v2 *, wl_fixed_t f) { o(d)->scaleFactor = wl_fixed_to_double(f); },
         .edid = nothing,
         .enabled = [](void *d, kde_output_device_v2 *, int32_t yes) { o(d)->isOn = yes; },
-        .uuid = nothing,
+        .uuid = [](void *d, kde_output_device_v2 *, const char *j) { o(d)->uuid = QString::fromUtf8(j); },
         .serial_number = nothing,
         .eisa_id = nothing,
         .capabilities = nothing,
@@ -60,6 +65,19 @@ struct Screens::Listeners {
         .vrr_policy = nothing,
         .rgb_range = nothing,
         .name = [](void *d, kde_output_device_v2 *, const char *j) { o(d)->connector = QString::fromUtf8(j); },
+        .high_dynamic_range = nothing,
+        .sdr_brightness = nothing,
+        .wide_color_gamut = nothing,
+        .auto_rotate_policy = nothing,
+        .icc_profile_path = nothing,
+        .brightness_metadata = nothing,
+        .brightness_overrides = nothing,
+        .sdr_gamut_wideness = nothing,
+        .color_profile_source = nothing,
+        .brightness = nothing,
+        .color_power_tradeoff = nothing,
+        .dimming = nothing,
+        .replication_source = [](void *d, kde_output_device_v2 *, const char *j) { o(d)->source = QString::fromUtf8(j); },
     };
     static constexpr kde_output_order_v1_listener order = {
         .output = [](void *d, kde_output_order_v1 *, const char *j) { static_cast<Screens *>(d)->m_newNames << QString::fromUtf8(j); },
@@ -73,12 +91,12 @@ struct Screens::Listeners {
         .global = [](void *d, wl_registry *r, uint32_t id, const char *j, uint32_t version) {
             auto *ja = static_cast<Screens *>(d);
             if (!strcmp(j, kde_output_management_v2_interface.name)) {
-                ja->m_management = static_cast<kde_output_management_v2 *>(wl_registry_bind(r, id, &kde_output_management_v2_interface, std::min(version, 2u)));
+                ja->m_management = static_cast<kde_output_management_v2 *>(wl_registry_bind(r, id, &kde_output_management_v2_interface, std::min(version, 13u)));
             } else if (!strcmp(j, kde_output_order_v1_interface.name)) {
                 ja->m_order = static_cast<kde_output_order_v1 *>(wl_registry_bind(r, id, &kde_output_order_v1_interface, 1));
                 kde_output_order_v1_add_listener(ja->m_order, &order, ja);
             } else if (!strcmp(j, kde_output_device_v2_interface.name)) {
-                auto *z = static_cast<kde_output_device_v2 *>(wl_registry_bind(r, id, &kde_output_device_v2_interface, std::min(version, 2u)));
+                auto *z = static_cast<kde_output_device_v2 *>(wl_registry_bind(r, id, &kde_output_device_v2_interface, std::min(version, 13u)));
                 auto &freshOne = ja->m_screens.emplace_back(new ScreenView{.ja = ja, .id = id, .devices = z});
                 kde_output_device_v2_add_listener(z, &devices, freshOne.get());
             }
@@ -107,6 +125,7 @@ struct Screens::Listeners {
     static constexpr kde_output_configuration_v2_listener change = {
         .applied = [](void *d, kde_output_configuration_v2 *k) { done(d, k, false); },
         .failed = [](void *d, kde_output_configuration_v2 *k) { done(d, k, true); },
+        .failure_reason = [](void *, kde_output_configuration_v2 *, const char *) {},
     };
 };
 
@@ -208,14 +227,11 @@ QVariantList Screens::list() const
             resolution << QVariantMap{{u"id"_s, u"%1x%2"_s.arg(wh.first).arg(wh.second)}, {u"label"_s, (recommendedSize ? tr("%1 × %2 (recommended)") : tr("%1 × %2")).arg(wh.first).arg(wh.second)}};
         for (const auto &[whole, mhz] : hz)
             allFrequencies << QVariantMap{{u"id"_s, QString::number(whole)}, {u"label"_s, tr("%1 Hz").arg(whole)}, {u"mhz"_s, mhz}};
-        QString spot = u"toRight"_s;
-        if (first && first != ob.get()) {
-            const QRect a(first->spot, first->onDesktopArea()), b(ob->spot, ob->onDesktopArea());
-            spot = b.right() < a.left() + 1 ? u"toLeft"_s : b.left() > a.right() - 1 ? u"toRight"_s : b.center().y() < a.center().y() ? u"onTop"_s : u"below"_s;
-        }
+        const QSize area = ob->onDesktopArea();
         s << QVariantMap{{u"id"_s, ob->id}, {u"label"_s, ob->label.isEmpty() ? ob->connector : ob->label}, {u"isOn"_s, ob->isOn}, {u"main"_s, first == ob.get()},
                          {u"breadth"_s, v.width()}, {u"tallness"_s, v.height()}, {u"scaleFactor"_s, ted}, {u"options"_s, options}, {u"resolution"_s, resolution}, {u"frequency"_s, allFrequencies},
-                         {u"hz"_s, QString::number(qRound(frequency / 1000.0))}, {u"spot"_s, spot}};
+                         {u"hz"_s, QString::number(qRound(frequency / 1000.0))}, {u"number"_s, int(s.size()) + 1}, {u"connector"_s, ob->connector},
+                         {u"turn"_s, ob->turn_angle % 4}, {u"x"_s, ob->spot.x()}, {u"y"_s, ob->spot.y()}, {u"areaWidth"_s, area.width()}, {u"areaHeight"_s, area.height()}};
     }
     return s;
 }
@@ -227,8 +243,15 @@ void Screens::proved(bool confirmButton, const std::function<void(kde_output_con
     if (confirmButton && m_back.empty())
         for (const auto &o : m_screens) {
             const auto r = std::ranges::find(o->modes, o->mode, [](const auto &r) { return r->mode; });
-            m_back.push_back({o->id, o->extent(), r == o->modes.end() ? 0 : (*r)->frequency, o->isOn, o->spot});
+            m_back.push_back({o->id, o->extent(), r == o->modes.end() ? 0 : (*r)->frequency, o->isOn, o->spot, o->turn_angle, o->source});
         }
+    apply(co);
+}
+
+void Screens::apply(const std::function<void(kde_output_configuration_v2 *)> &co)
+{
+    if (!m_management)
+        return;
     auto *k = kde_output_management_v2_create_configuration(m_management);
     kde_output_configuration_v2_add_listener(k, &Listeners::change, this);
     co(k);
@@ -278,28 +301,94 @@ void Screens::setMain(uint id)
         proved(false, [&](auto *k) { kde_output_configuration_v2_set_primary_output(k, o->devices); });
 }
 
-// Relative to the primary screen, aligned top or left; KWin wants the layout to start at zero
-void Screens::setSpot(uint id, const QString &kde)
+void Screens::arrange(const QVariantList &places)
 {
-    const auto *o = find(id), *first = main();
-    if (!o || !first || o == first)
+    std::vector<std::pair<const ScreenView *, QPoint>> moves;
+    for (const QVariant &v : places) {
+        const auto p = v.toMap();
+        const auto *o = find(p.value(u"id"_s).toUInt());
+        const QPoint spot(p.value(u"x"_s).toInt(), p.value(u"y"_s).toInt());
+        if (o && o->isOn)
+            moves.push_back({o, spot});
+    }
+    if (std::ranges::all_of(moves, [](const auto &m) { return m.first->spot == m.second; }))
         return;
-    const QSize a = first->onDesktopArea(), b = o->onDesktopArea();
-    std::map<const ScreenView *, QPoint> newer;
-    for (const auto &x : m_screens)
-        if (x->isOn)
-            newer[x.get()] = x->spot - first->spot;
-    newer[o] = kde == u"toLeft"_s ? QPoint(-b.width(), 0) : kde == u"onTop"_s ? QPoint(0, -b.height()) : kde == u"below"_s ? QPoint(0, a.height()) : QPoint(a.width(), 0);
-    for (auto &[x, p] : newer)
-        while (x != o && x != first && std::ranges::any_of(newer, [&](const auto &d) { return d.first != x && QRect(d.second, d.first->onDesktopArea()).intersects(QRect(p, x->onDesktopArea())); }))
-            p.rx() += kde == u"toLeft"_s ? -b.width() : b.width();
-    QPoint corner;
-    for (const auto &[x, p] : newer)
-        corner = {std::min(corner.x(), p.x()), std::min(corner.y(), p.y())};
-    proved(false, [&](auto *k) {
-        for (const auto &[x, p] : newer)
-            kde_output_configuration_v2_position(k, x->devices, (p - corner).x(), (p - corner).y());
+    proved(true, [&](auto *k) {
+        for (const auto &[o, p] : moves)
+            kde_output_configuration_v2_position(k, o->devices, p.x(), p.y());
     });
+}
+
+QVariantList Screens::settled(const QVariantList &screens, int moved) const
+{
+    QList<QRect> rects;
+    for (const QVariant &v : screens) {
+        const auto p = v.toMap();
+        rects << QRect(p.value(u"x"_s).toInt(), p.value(u"y"_s).toInt(), p.value(u"width"_s).toInt(), p.value(u"height"_s).toInt());
+    }
+    QVariantList result;
+    for (const QRect &r : arranged(rects, moved))
+        result << QVariantMap{{u"x"_s, r.x()}, {u"y"_s, r.y()}, {u"width"_s, r.width()}, {u"height"_s, r.height()}};
+    return result;
+}
+
+void Screens::setTurn(uint id, int quarters)
+{
+    const auto *o = find(id);
+    if (!o || !o->isOn || quarters < 0 || quarters > 3 || quarters == o->turn_angle % 4)
+        return;
+    proved(true, [&](auto *k) {
+        kde_output_configuration_v2_transform(k, o->devices, quarters);
+        const QSize v = o->extent();
+        align(k, o, (quarters % 2 ? v.transposed() : v) / o->scaleFactor);
+    });
+}
+
+bool Screens::mirrored() const
+{
+    return std::ranges::any_of(m_screens, [](const auto &o) { return o->isOn && !o->source.isEmpty(); });
+}
+
+bool Screens::canMirror() const
+{
+    return m_management && kde_output_management_v2_get_version(m_management) >= 13
+        && std::ranges::count_if(m_screens, [](const auto &o) { return o->isOn; }) > 1;
+}
+
+void Screens::setMirrored(bool yes)
+{
+    const auto *first = main();
+    if (!first || !canMirror() || yes == mirrored())
+        return;
+    proved(true, [&](auto *k) {
+        int right = first->spot.x() + first->onDesktopArea().width();
+        for (const auto &o : m_screens) {
+            if (!o->isOn || o.get() == first)
+                continue;
+            kde_output_configuration_v2_set_replication_source(k, o->devices, yes ? first->uuid.toUtf8().constData() : "");
+            if (!yes) {
+                kde_output_configuration_v2_position(k, o->devices, right, first->spot.y());
+                right += o->onDesktopArea().width();
+            }
+        }
+    });
+}
+
+void Screens::pin(QQuickWindow *window, const QString &connector) const
+{
+    auto *v = LayerShellQt::Window::get(window);
+    v->setScope(u"identify"_s);
+    v->setLayer(LayerShellQt::Window::LayerOverlay);
+    v->setAnchors(LayerShellQt::Window::Anchors(LayerShellQt::Window::AnchorBottom) | LayerShellQt::Window::AnchorLeft);
+    v->setMargins({48, 48, 48, 96});
+    v->setExclusiveZone(-1);
+    v->setKeyboardInteractivity(LayerShellQt::Window::KeyboardInteractivityNone);
+    v->setWantsToBeOnActiveScreen(false);
+    for (QScreen *s : QGuiApplication::screens())
+        if (s->name() == connector) {
+            window->setScreen(s);
+            v->setScreen(s);
+        }
 }
 
 void Screens::turn_on(uint id, bool yes)
@@ -328,6 +417,9 @@ void Screens::undoButton()
                 if (auto *r = mode(*o, p.extent, p.frequency))
                     kde_output_configuration_v2_mode(k, o->devices, r->mode);
                 kde_output_configuration_v2_position(k, o->devices, p.spot.x(), p.spot.y());
+                kde_output_configuration_v2_transform(k, o->devices, p.turn_angle);
+                if (canMirror())
+                    kde_output_configuration_v2_set_replication_source(k, o->devices, p.source.toUtf8().constData());
             }
     });
     Q_EMIT changed();
@@ -347,20 +439,19 @@ void Screens::setHighestFrequency(uint id)
                 best = r.get();
         if (best == ted->get())
             continue;
-        auto *k = kde_output_management_v2_create_configuration(m_management);
-        kde_output_configuration_v2_add_listener(k, &Listeners::change, this);
-        kde_output_configuration_v2_mode(k, ob->devices, best->mode);
-        kde_output_configuration_v2_apply(k);
+        apply([&](auto *k) { kde_output_configuration_v2_mode(k, ob->devices, best->mode); });
     }
 }
 
 void Screens::setScaleFactor(uint id, int percent)
 {
-    for (const auto &ob : m_screens)
-        if (ob->id == id && m_management && qRound(ob->scaleFactor * 100) != percent) {
-            auto *k = kde_output_management_v2_create_configuration(m_management);
-            kde_output_configuration_v2_add_listener(k, &Listeners::change, this);
-            kde_output_configuration_v2_scale(k, ob->devices, wl_fixed_from_double(percent / 100.0));
-            kde_output_configuration_v2_apply(k);
-        }
+    const auto *o = find(id);
+    if (!o || qRound(o->scaleFactor * 100) == percent)
+        return;
+    apply([&](auto *k) {
+        const double factor = percent / 100.0;
+        kde_output_configuration_v2_scale(k, o->devices, wl_fixed_from_double(factor));
+        const QSize v = o->extent();
+        align(k, o, (o->turn_angle % 2 ? v.transposed() : v) / factor);
+    });
 }

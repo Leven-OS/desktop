@@ -65,7 +65,9 @@ void Greetd::respond(const QString &text)
 {
     if (m_status != Asking)
         return;
-    ++m_replies;
+    // Skipping the PIN with an empty answer is not an attempt
+    if (!text.isEmpty() || !pin())
+        ++m_replies;
     m_message.clear();
     apply(Verifying);
     send(Answer, {{u"type"_s, u"post_auth_message_response"_s}, {u"response"_s, text}});
@@ -158,9 +160,9 @@ void Greetd::process(Kind kind, const QJsonObject &o)
     if (typ == u"auth_message") {
         const QString how = o[u"auth_message_type"_s].toString(), text = o[u"auth_message"_s].toString().trimmed();
         if (how == u"secret" || how == u"visible") {
-            // The first secret question is the password, we name it ourselves
+            // The first secret question is the password and we name it, unless it asks for the PIN
             m_isSecret = how == u"secret";
-            m_question = m_isSecret && m_replies == 0 ? QString() : text;
+            m_question = m_isSecret && m_replies == 0 && !text.startsWith(u"PIN"_s) ? QString() : text;
             m_asked = true;
             apply(Asking);
         } else {

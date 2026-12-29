@@ -19,7 +19,7 @@ Column {
         // Switching to manual starts with the current values
         address.text = u.address || u.currentAddress || ""; mask.text = u.address ? u.mask : u.currentMask || "255.255.255.0"; gateway.text = u.address ? u.gateway : u.currentGateway || ""
     }
-    Component.onCompleted: load()
+    Component.onCompleted: { Profile.hidePassword(); load() }
     Connections { target: Profile; function onAttemptChanged() { if (Profile.attempt === "nothing") Qt.callLater(specifics.load) } }
 
     Notice { text: Profile.error; onClosed: Profile.closeError() }
@@ -40,6 +40,11 @@ Column {
             width: parent.width
             label: qsTr("Metered network"); description: qsTr("Saves data, for example on a phone hotspot. Apps put off large downloads.")
             is_on: !!specifics.u.metered; onChange: yes => Profile.setMetered(yes)
+        }
+        CardRow {
+            visible: !!specifics.u.hasPassword
+            label: qsTr("Password"); description: Profile.password !== "" ? Profile.password : qsTr("To tell a visitor.")
+            TextButton { text: Profile.password === "" ? qsTr("Show") : qsTr("Hide"); hintLabel: Profile.password === "" ? qsTr("Show the password") : qsTr("Hide the password"); onTapped: Profile.password === "" ? Profile.showPassword() : Profile.hidePassword() }
         }
     }
     Group {

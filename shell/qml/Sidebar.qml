@@ -43,6 +43,8 @@ Window {
         id: area
         x: window.shadow; y: window.margin; width: Tokens.sizeDrawerWidth; height: window.height - 2 * window.margin
         expanded: window.opened; message: true
+        // Slides out of the screen edge; with reduced motion it only fades
+        travel: Settings.reduceMotion ? 0 : width; fades: Settings.reduceMotion
         onShownChanged: if (window.opened) window.blur()
         Keys.onEscapePressed: Computer.closeUp()
         Rectangle {

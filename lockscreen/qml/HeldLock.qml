@@ -17,6 +17,10 @@ Item {
     // Password typed before the system is ready again after an error
     property string prepared
     property bool waiting: false
+    readonly property bool pin: pinWords.asks(authenticator.promptForSecret)
+    // What the last answer was, the question may be gone by the time it fails
+    property bool pinTried: false
+    PinWords { id: pinWords }
     // Card visible; the field always has the keyboard so no first letter is lost
     property bool uncovered: false
     property bool hint: false
@@ -33,7 +37,8 @@ Item {
     readonly property string name: typeof kscreenlocker_userName === "undefined" ? "" : kscreenlocker_userName
     readonly property string picture: typeof kscreenlocker_userImage === "undefined" || !kscreenlocker_userImage ? "" : "file://" + kscreenlocker_userImage.split("/").map(encodeURIComponent).join("/")
     function erase() { secret.text = ""; prepared = ""; waiting = false }
-    function unlock() { if (waiting) return; waiting = true; message = ""; if (again.running) prepared = secret.text; else authenticator.respond(secret.text) }
+    function unlock() { if (waiting) return; waiting = true; message = ""; if (again.running) prepared = secret.text; else { pinTried = pin; authenticator.respond(secret.text) } }
+    function usePassword() { pinTried = false; message = ""; authenticator.respond("") }
     Component.onCompleted: { authenticator.startAuthenticating(); secret.takeFocus() }
 
     Connections {
@@ -41,12 +46,12 @@ Item {
         function onFailed(kind) {
             // Nonzero kind is a fingerprint reader etc. with its own attempts
             if (kind !== 0) return
-            lockscreen.erase(); lockscreen.reveal(); lockscreen.message = qsTr("Wrong password. Try again."); secret.reject(); again.restart()
+            lockscreen.erase(); lockscreen.reveal(); lockscreen.message = lockscreen.pinTried ? qsTr("Wrong PIN. Try again.") : qsTr("Wrong password. Try again."); secret.reject(); again.restart()
         }
         function onSucceeded() { Qt.quit() }
-        function onPromptForSecretChanged() { secret.takeFocus(); if (lockscreen.prepared) { const h = lockscreen.prepared; lockscreen.prepared = ""; authenticator.respond(h) } }
-        function onInfoMessageChanged() { if (authenticator.infoMessage) lockscreen.telling = authenticator.infoMessage }
-        function onErrorMessageChanged() { if (authenticator.errorMessage) lockscreen.telling = authenticator.errorMessage }
+        function onPromptForSecretChanged() { secret.takeFocus(); if (lockscreen.prepared) { const h = lockscreen.prepared; lockscreen.prepared = ""; if (lockscreen.pin) { lockscreen.waiting = false; secret.reject() } else authenticator.respond(h) } }
+        function onInfoMessageChanged() { if (authenticator.infoMessage) lockscreen.telling = pinWords.say(authenticator.infoMessage) }
+        function onErrorMessageChanged() { if (authenticator.errorMessage) lockscreen.telling = pinWords.say(authenticator.errorMessage) }
     }
     // The system waits after an error to block brute force
     Timer { id: again; interval: 3000; onTriggered: { authenticator.startAuthenticating(); secret.takeFocus() } }
@@ -56,7 +61,7 @@ Item {
         id: scene
         anchors.fill: parent
         scale: lockscreen.uncovered && !Tokens.reduceMotion ? 1.05 : 1
-        Behavior on scale { NumberAnimation { duration: Tokens.durationLarge; easing.type: Easing.OutCubic } }
+        Behavior on scale { NumberAnimation { duration: Tokens.durationLarge; easing.type: Easing.BezierSpline; easing.bezierCurve: Tokens.moveCurve } }
         readonly property bool ours: custom.status !== Image.Ready
         Image { id: custom; anchors.fill: parent; source: Settings.wallpaper; fillMode: Image.PreserveAspectCrop; sourceSize.width: 3840; asynchronous: true }
         Image { id: defaults; anchors.fill: parent; visible: scene.ours; source: Tokens.wallpaper; fillMode: Image.PreserveAspectCrop; asynchronous: true }
@@ -70,7 +75,7 @@ Item {
             y: Math.round(lockscreen.height * 0.27) - (lockscreen.uncovered && !Tokens.reduceMotion ? 48 : 0)
             opacity: lockscreen.uncovered ? 0 : 1; visible: opacity > 0
             Behavior on opacity { NumberAnimation { duration: Tokens.durationMedium } }
-            Behavior on y { NumberAnimation { duration: Tokens.durationLarge; easing.type: Easing.OutCubic } }
+            Behavior on y { NumberAnimation { duration: Tokens.durationLarge; easing.type: Easing.BezierSpline; easing.bezierCurve: Tokens.moveCurve } }
             layer.enabled: true
             layer.effect: MultiEffect { autoPaddingEnabled: true; shadowEnabled: true; shadowColor: Tokens.shadow; shadowOpacity: 0.22; shadowBlur: 1; shadowVerticalOffset: 4 }
             Text {
@@ -79,14 +84,14 @@ Item {
                 text: lockscreen.ted.toLocaleTimeString(Qt.locale(), "H:mm"); color: Tokens.fillText
                 font { family: Tokens.strongFont; pixelSize: time.digit; weight: Tokens.weightClock; letterSpacing: -time.digit * 0.04 }
             }
-            Text { anchors.horizontalCenter: parent.horizontalCenter; topPadding: Math.round(lockscreen.height * 0.022); readonly property string den: lockscreen.ted.toLocaleDateString(Qt.locale(), "dddd d. MMMM"); text: den.charAt(0).toUpperCase() + den.slice(1); color: Tokens.fillText; font { family: Tokens.strongFont; pixelSize: Math.round(lockscreen.height * 0.0315); weight: Tokens.weightStrong } }
+            Text { anchors.horizontalCenter: parent.horizontalCenter; topPadding: Math.round(lockscreen.height * 0.022); readonly property string den: lockscreen.ted.toLocaleDateString(Qt.locale(), qsTr("dddd, MMMM d")); text: den.charAt(0).toUpperCase() + den.slice(1); color: Tokens.fillText; font { family: Tokens.strongFont; pixelSize: Math.round(lockscreen.height * 0.0315); weight: Tokens.weightStrong } }
         }
     }
     // Blur a downscaled image, cheap at any screen size
     Item {
         anchors.fill: parent; clip: true
         opacity: lockscreen.uncovered ? 1 : 0; visible: opacity > 0
-        Behavior on opacity { NumberAnimation { duration: Tokens.durationLarge; easing.type: Easing.OutCubic } }
+        Behavior on opacity { NumberAnimation { duration: Tokens.durationLarge; easing.type: Easing.BezierSpline; easing.bezierCurve: Tokens.moveCurve } }
         Image { id: small; anchors.fill: parent; visible: false; source: scene.ours ? Tokens.wallpaper : Settings.wallpaper; fillMode: Image.PreserveAspectCrop; sourceSize.width: 480; asynchronous: true }
         MultiEffect { anchors { fill: parent; margins: -72 } source: small; autoPaddingEnabled: false; blurEnabled: true; blur: 1; blurMax: 64; blurMultiplier: 1; saturation: 0.12 }
         Rectangle { anchors.fill: parent; color: Tokens.shadow; opacity: 0.18 }
@@ -114,8 +119,8 @@ Item {
         anchors { centerIn: parent; verticalCenterOffset: lockscreen.uncovered ? 0 : Tokens.entranceOffset * 2 }
         opacity: lockscreen.uncovered ? 1 : 0
         Behavior on opacity { NumberAnimation { duration: Tokens.durationMedium } }
-        Behavior on scale { NumberAnimation { duration: Tokens.durationLarge; easing.type: Easing.OutCubic } }
-        Behavior on anchors.verticalCenterOffset { NumberAnimation { duration: Tokens.durationLarge; easing.type: Easing.OutCubic } }
+        Behavior on scale { NumberAnimation { duration: Tokens.durationLarge; easing.type: Easing.BezierSpline; easing.bezierCurve: Tokens.moveCurve } }
+        Behavior on anchors.verticalCenterOffset { NumberAnimation { duration: Tokens.durationLarge; easing.type: Easing.BezierSpline; easing.bezierCurve: Tokens.moveCurve } }
         RectangularShadow { anchors.fill: parent; radius: Tokens.radiusL; offset.y: 24; blur: 64; spread: -8; color: Qt.alpha(Tokens.shadow, 0.6) }
         Rectangle { anchors.fill: parent; radius: Tokens.radiusL; color: lockscreen.sheetColor }
         // Hidden card must not catch clicks; not enabled, the field must keep the keyboard
@@ -145,7 +150,8 @@ Item {
                 SignInField {
                     id: secret
                     anchors.fill: parent; textFont: Tokens.fontText
-                    hint: qsTr("Password"); hintLabel: qsTr("Unlock"); canReveal: true
+                    hint: lockscreen.pin ? qsTr("PIN") : qsTr("Password"); hintLabel: qsTr("Unlock"); canReveal: true
+                    otherWay: lockscreen.pin ? qsTr("Use password") : ""; onOtherWayChosen: lockscreen.usePassword()
                     message: lockscreen.message; error: lockscreen.message !== ""; verifying: lockscreen.waiting
                     caps: capsStatus.item !== null && capsStatus.item.locked
                     // Space only wakes the screen, not part of the password

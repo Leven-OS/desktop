@@ -63,8 +63,14 @@ private:
         m_who = who;
         m_waiting = false;
         m_authSession = new P::Agent::Session(m_people[who], m_cookie, m_result, this);
-        connect(m_authSession, &P::Agent::Session::request, this, [this](const QString &, bool) {
+        connect(m_authSession, &P::Agent::Session::request, this, [this](const QString &question, bool) {
             m_waiting = true;
+            const bool pin = question.startsWith(u"PIN"_s);
+            // Typed before the question arrived it was meant as a password, not a PIN
+            if (pin && m_hasPassword && !m_secret.isEmpty())
+                m_hasPassword = false;
+            if (!m_hasPassword)
+                send({{u"pin"_s, pin}});
             handOver();
         });
         connect(m_authSession, &P::Agent::Session::completed, this, [this](bool yes) {
@@ -88,7 +94,8 @@ private:
         if (!m_waiting || !m_hasPassword)
             return;
         m_waiting = m_hasPassword = false;
-        m_hasAttempted = true;
+        // An empty answer only skips the PIN
+        m_hasAttempted = !m_secret.isEmpty();
         m_authSession->setResponse(m_secret);
         m_secret.fill(u'\0');
         m_secret.clear();

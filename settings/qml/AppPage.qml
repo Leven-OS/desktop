@@ -8,17 +8,29 @@ SettingsPage {
     id: page
     canRestoreLook: false
     // Subpage "app:" + id, the Store links to it directly: app/org.mozilla.firefox
-    parts: Access.list.reduce((v, a) => { v["app:" + a.id] = a.label; return v }, { standIns: qsTr("Programs from Windows"), permissions: qsTr("What apps may do"), others: qsTr("Apps without limits") })
-    whereToSearch: Access.list.reduce((v, a) => { v[a.id] = "app:" + a.id; return v }, { [qsTr("Programs from Windows")]: "standIns", [qsTr("What apps may do")]: "permissions" })
-    parentPart: !cast.startsWith("app:") ? cast === "others" ? "permissions" : "" : ["flatpak", "windows"].includes(Access.revealed.kind) ? "permissions" : "others"
+    parts: Access.list.reduce((v, a) => { v["app:" + a.id] = a.label; return v }, { standIns: qsTr("Programs from Windows"), permissions: qsTr("What apps may do"), others: qsTr("Apps without limits"), installed: qsTr("Installed apps") })
+    whereToSearch: Access.list.reduce((v, a) => { v[a.id] = "app:" + a.id; return v }, { [qsTr("Programs from Windows")]: "standIns", [qsTr("What apps may do")]: "permissions", [qsTr("Installed apps")]: "installed" })
+    // An app's page goes back to the list it was opened from
+    property string cameFrom: "permissions"
+    parentPart: !cast.startsWith("app:") ? cast === "others" ? "permissions" : "" : cameFrom
     onCastChanged: if (cast.startsWith("app:")) Access.reveal(cast.slice(4))
-    Loader { width: parent.width; active: page.cast === "permissions" || page.cast === "others"; visible: active; sourceComponent: PermissionList { width: page.contentBreadth; withoutBounds: page.cast === "others"; onReveal: destination => page.cast = destination } }
+    Loader {
+        width: parent.width; active: ["permissions", "others", "installed"].includes(page.cast); visible: active
+        sourceComponent: PermissionList {
+            width: page.contentBreadth; withoutBounds: page.cast === "others"; everything: page.cast === "installed"
+            onReveal: destination => { page.cameFrom = destination === "others" ? "permissions" : page.cast; page.cast = destination }
+        }
+    }
     Loader { width: parent.width; active: page.cast.startsWith("app:"); visible: active; sourceComponent: SinglePermissions { width: page.contentBreadth } }
     Loader { width: parent.width; active: page.cast === "standIns"; visible: active; sourceComponent: StandIns { width: page.contentBreadth } }
     Column {
         visible: page.cast === ""; width: parent.width
         Group {
-            first: true; label: qsTr("What opens what")
+            first: true; label: qsTr("Apps")
+            CardRow { label: qsTr("Installed apps"); description: qsTr("Everything on this computer, with removing and permissions."); further: true; onTapped: page.cast = "installed" }
+        }
+        Group {
+            label: qsTr("What opens what")
             Notice { text: Defaults.error; onClosed: Defaults.closeError() }
             Repeater {
                 model: Defaults.kinds.length

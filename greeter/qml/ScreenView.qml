@@ -29,8 +29,9 @@ Item {
     readonly property bool success: Greetd.status === Greetd.Allowed || Greetd.status === Greetd.Launches
     readonly property bool withoutPassword: Greetd.status === Greetd.WithoutPassword
     readonly property bool caps: capsStatus.item !== null && capsStatus.item.locked
-    readonly property string hint: !person.id && !manualName ? qsTr("User name") : Greetd.status === Greetd.Asking && Greetd.question ? Greetd.question : qsTr("Password")
-    readonly property string messageText: Greetd.status === Greetd.Unreachable ? qsTr("Sign-in is starting…") : message || Greetd.message
+    readonly property string hint: !person.id && !manualName ? qsTr("User name") : Greetd.status === Greetd.Asking && Greetd.pin ? qsTr("PIN") : Greetd.status === Greetd.Asking && Greetd.question ? Greetd.question : qsTr("Password")
+    readonly property string messageText: Greetd.status === Greetd.Unreachable ? qsTr("Sign-in is starting…") : message || pinWords.say(Greetd.message)
+    PinWords { id: pinWords }
     // A password typed before being asked waits
     property string prepared
     signal reject()
@@ -58,11 +59,18 @@ Item {
     Connections {
         target: Greetd
         enabled: o.main
-        function onChanged() { if (Greetd.status === Greetd.Asking && o.prepared) { const h = o.prepared; o.prepared = ""; Greetd.respond(h) } }
+        function onChanged() {
+            if (Greetd.status !== Greetd.Asking || !o.prepared) return
+            const h = o.prepared; o.prepared = ""
+            // Typed ahead it was meant as a password, never hand it over as a PIN
+            if (Greetd.pin) o.reject(); else Greetd.respond(h)
+        }
         function onRejected() {
             o.is_bad++; o.prepared = ""; o.error = true
-            o.message = o.caps ? qsTr("Wrong password, Caps Lock is on") : o.is_bad > 2 ? qsTr("Check the keyboard language") : qsTr("Wrong password, try again")
+            o.message = Greetd.pin ? qsTr("Wrong PIN, try again") : o.caps ? qsTr("Wrong password, Caps Lock is on") : o.is_bad > 2 ? qsTr("Check the keyboard language") : qsTr("Wrong password, try again")
             if (!o.person.id) { o.manualName = ""; o.message = qsTr("Wrong name or password") }
+            // The PIN module says more, such as how long the PIN is locked
+            if (Greetd.pin && Greetd.message) o.message = ""
             o.reject()
         }
         function onNotLaunched() { leaving.stop(); contents.opacity = 1; dark.opacity = 0; o.error = true; o.message = qsTr("The desktop did not start"); Greetd.begin(o.person.id || o.manualName) }
@@ -73,7 +81,7 @@ Item {
         id: leaving
         ParallelAnimation {
             NumberAnimation { target: contents; property: "opacity"; to: 0; duration: Tokens.durationLarge }
-            NumberAnimation { target: scene; property: "scale"; to: Tokens.reduceMotion ? 1 : 1.05; duration: Tokens.durationLarge; easing.type: Easing.OutCubic }
+            NumberAnimation { target: scene; property: "scale"; to: Tokens.reduceMotion ? 1 : 1.05; duration: Tokens.durationLarge; easing.type: Easing.BezierSpline; easing.bezierCurve: Tokens.moveCurve }
             NumberAnimation { target: dark; property: "opacity"; to: 0.35; duration: Tokens.durationLarge }
         }
         ScriptAction { script: Greetd.launch(Environment.command(), Environment.variables()) }
@@ -81,7 +89,7 @@ Item {
     ParallelAnimation {
         id: entrance
         NumberAnimation { target: contents; property: "opacity"; from: 0; to: 1; duration: Tokens.durationLarge }
-        NumberAnimation { target: lift; property: "y"; from: Tokens.entranceOffset * 2; to: 0; duration: Tokens.durationLarge * 2; easing.type: Easing.OutCubic }
+        NumberAnimation { target: lift; property: "y"; from: Tokens.entranceOffset * 2; to: 0; duration: Tokens.durationLarge * 2; easing.type: Easing.BezierSpline; easing.bezierCurve: Tokens.moveCurve }
     }
 
     Rectangle { anchors.fill: parent; color: Tokens.underWallpaper }

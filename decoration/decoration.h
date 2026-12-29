@@ -18,6 +18,7 @@ public:
 private:
     void arrange();
     void tvar();
+    bool ownHeader() const;
     int corner() const;
     void tiling();
     std::shared_ptr<Settings> m_settings;

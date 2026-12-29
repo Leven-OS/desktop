@@ -18,20 +18,24 @@ Window {
     readonly property int order: Math.max(0, activities.list.indexOf(ted))
     readonly property bool ringing: activities.count > 0 && activities.list[0] === activities.alarm
     readonly property bool onlyStrip: Settings.islandStrip
-    // Opened by the user
+    // Opened by a click
     property bool expanded: false
-    property bool leaned: false
+    // The mouse rests on the island
+    property bool hovering: false
+    readonly property bool opened: expanded || hovering
     property bool isDragging: false
 
     enum Look { Nothing, Strip, SmallCalendar, Big }
-    readonly property int look: !ted ? Island.Nothing : ringing ? Island.Big : isDragging || Computer.topStatus === 2 ? Island.Nothing : expanded ? Island.Big
-        : ted.isLarge && !onlyStrip ? Island.Big : onlyStrip ? (leaned ? Island.Big : Island.Strip) : Computer.topStatus === 1 && !leaned ? Island.Strip : Island.SmallCalendar
+    readonly property int look: !ted ? Island.Nothing : ringing ? Island.Big : isDragging || Computer.topStatus === 2 ? Island.Nothing : opened ? Island.Big
+        : ted.isLarge && !onlyStrip ? Island.Big : onlyStrip || Computer.topStatus === 1 ? Island.Strip : Island.SmallCalendar
     property int tvar: Island.SmallCalendar
-    readonly property bool stuck: !Tokens.spaces || tvar === Island.Strip
+    // Opening always floats; at rest it follows the gaps setting
+    readonly property bool stuck: tvar === Island.Strip || !(Tokens.spaces || opened)
+    property bool growing: true
 
     // Last shown item, so content does not vanish before the cutout
     property var revealed: null
-    onTedChanged: { if (ted) { revealed = ted; hideLater.restart() } else { expanded = false; leaned = false } }
+    onTedChanged: { if (ted) { revealed = ted; hideLater.restart() } else { expanded = false; hovering = false } }
     // Do not show before stacking is set, or an alarm at startup makes it an ordinary window
     property bool enqueued: false
     onEnqueuedChanged: revealSelf()
@@ -40,6 +44,7 @@ Window {
         if (!enqueued) return
         if (look === Island.Nothing) { end.restart(); return }
         end.stop()
+        growing = !visible || look > tvar
         tvar = look
         if (!visible) { toScreen(); visible = true }
         hideLater.restart()
@@ -55,11 +60,12 @@ Window {
     }
     Timer { id: end; interval: Tokens.durationMedium; onTriggered: window.visible = false }
     Timer { id: hideLater; interval: Math.max(1, window.ted ? window.ted.forTime : 1); running: !!window.ted && window.ted.forTime > 0 && !mouse.hovered; onTriggered: if (window.ted) window.ted.ranOut() }
-    Timer { interval: 300; running: mouse.hovered && window.look === Island.Strip; onTriggered: window.leaned = true }
-    Timer { interval: 500; running: !mouse.hovered && window.leaned; onTriggered: window.leaned = false }
+    // The strip waits longer, so reaching for a tab under it does not open the island
+    Timer { interval: window.look === Island.Strip ? 300 : Tokens.durationSmall; running: mouse.hovered && !window.hovering; onTriggered: window.hovering = true }
+    Timer { interval: 400; running: !mouse.hovered && window.hovering; onTriggered: window.hovering = false }
     Timer { interval: 8000; running: window.expanded && !mouse.hovered; onTriggered: window.expanded = false }
 
-    width: cutout.largeWidth + 2 * Tokens.space4; height: 160
+    width: cutout.largeWidth + 2 * Tokens.space4; height: 200
     color: "transparent"
     visible: false
     title: qsTr("In progress")
@@ -85,7 +91,17 @@ Window {
         onTargetYChanged: Qt.callLater(window.clicks)
         x: Math.round((window.width - width) / 2); y: targetY
         width: targetWidth; height: targetHeight
-        component Motion: NumberAnimation { duration: Tokens.durationMedium; easing.type: Easing.BezierSpline; easing.bezierCurve: Tokens.moveCurve }
+        property real lift: window.stuck ? 0 : 1
+        component Motion: NumberAnimation { duration: window.growing ? Tokens.durationLarge : Tokens.durationMedium; easing.type: Easing.BezierSpline; easing.bezierCurve: window.growing ? Tokens.entranceCurve : Tokens.moveCurve }
+        // New content waits for room, old content leaves at once
+        component Fade: Behavior {
+            id: fade
+            SequentialAnimation {
+                PauseAnimation { duration: fade.targetValue > 0 ? Tokens.durationInstant : 0 }
+                NumberAnimation { duration: fade.targetValue > 0 ? Tokens.durationSmall : Tokens.durationInstant }
+            }
+        }
+        Behavior on lift { Motion {} }
         Behavior on width { Motion {} }
         Behavior on height { Motion {} }
         Behavior on y { Motion {} }
@@ -112,12 +128,12 @@ Window {
                 PathArc { x: 0; y: 0; radiusX: Tokens.radiusL; radiusY: Tokens.radiusL; direction: PathArc.Counterclockwise }
             }
         }
-        Fusion { x: -width; y: -cutout.y; tint: window.colors.island; visible: window.stuck && !cutout.strip }
-        Fusion { x: cutout.width; y: -cutout.y; toLeft: false; tint: window.colors.island; visible: window.stuck && !cutout.strip }
+        Fusion { x: -width; y: -cutout.y; tint: window.colors.island; opacity: 1 - cutout.lift; visible: opacity > 0 && !cutout.strip }
+        Fusion { x: cutout.width; y: -cutout.y; toLeft: false; tint: window.colors.island; opacity: 1 - cutout.lift; visible: opacity > 0 && !cutout.strip }
         Rectangle {
             id: backdrop
             readonly property int below: Math.min(Tokens.radiusL, height / 2)
-            readonly property int topRadius: window.stuck ? 0 : below
+            readonly property real topRadius: below * cutout.lift
             anchors.fill: parent; color: window.colors.island; clip: true
             topLeftRadius: topRadius; topRightRadius: topRadius; bottomLeftRadius: below; bottomRightRadius: below
             border { width: Tokens.frame; color: window.colors.margin }
@@ -133,7 +149,7 @@ Window {
                 anchors.centerIn: parent
                 height: 30; spacing: Tokens.space2
                 opacity: window.tvar === Island.SmallCalendar ? 1 : 0; visible: opacity > 0
-                Behavior on opacity { NumberAnimation { duration: Tokens.durationInstant } }
+                Fade on opacity {}
                 Loader { anchors.verticalCenter: parent.verticalCenter; sourceComponent: picture; property int side: 16 }
                 TextLabel {
                     anchors.verticalCenter: parent.verticalCenter; styleName: "emphasis"; font.pixelSize: Tokens.fontSmall; color: window.colors.text
@@ -146,25 +162,35 @@ Window {
             MouseArea {
                 anchors.fill: parent
                 cursorShape: Qt.ArrowCursor
-                onClicked: if (!cutout.big) { window.chosenItem = window.ted; window.expanded = true } else if (window.ted && window.ted.canOpen) { window.expanded = false; window.ted.open_up() }
+                onClicked: if (cutout.big && window.ted && window.ted.canOpen) { window.expanded = false; window.hovering = false; window.ted.open_up() } else { window.chosenItem = window.ted; window.expanded = true }
             }
             Item {
                 id: largeContents
-                readonly property var buttonList: window.revealed ? window.revealed.buttonList : []
+                readonly property var buttonList: window.revealed && window.revealed.buttonList ? window.revealed.buttonList.concat(window.opened && window.revealed.moreButtons || []).slice(-3) : []
+                // Shown only after the person opens the island
+                readonly property var facts: window.opened && window.revealed && window.revealed.facts || []
+                readonly property int factsHeight: facts.length ? factLines.height + Tokens.space1 : 0
                 // One button fits beside the text, more get their own row; alarm has two short ones
-                readonly property bool belowText: buttonList.length > 1 && !window.ringing
-                width: cutout.largeWidth; height: 68 + (belowText ? Tokens.sizeTargetMin + Tokens.space3 : 0)
+                readonly property bool belowText: !window.ringing && (buttonList.length > 1 || buttonList.length === 1 && facts.length > 0)
+                width: cutout.largeWidth; height: 68 + factsHeight + (belowText ? Tokens.sizeTargetMin + Tokens.space2 : 0)
                 anchors.horizontalCenter: parent.horizontalCenter
                 opacity: cutout.big ? 1 : 0; visible: opacity > 0
-                Behavior on opacity { NumberAnimation { duration: Tokens.durationInstant } }
+                Fade on opacity {}
+                transform: Translate { y: (largeContents.opacity - 1) * Tokens.entranceOffset }
                 Loader { id: shot_card; x: 14; y: (68 - height) / 2; sourceComponent: picture; property int side: 28 }
                 Column {
+                    id: words
                     anchors { left: shot_card.right; leftMargin: Tokens.space3; right: beside.visible ? beside.left : vertical.visible ? vertical.left : parent.right; rightMargin: beside.visible || vertical.visible ? Tokens.space3 : 14 }
                     y: (68 - height) / 2
                     TextLabel { width: parent.width; elide: Text.ElideRight; styleName: "emphasis"; color: window.colors.text; text: window.revealed ? window.revealed.headline : "" }
-                    TextLabel { visible: text !== ""; width: parent.width; elide: Text.ElideRight; wrapMode: Text.Wrap; maximumLineCount: progress.visible ? 1 : 2; styleName: "male"; color: window.colors.text2; text: window.revealed ? window.revealed.text : "" }
+                    TextLabel { visible: text !== ""; width: parent.width; elide: Text.ElideRight; wrapMode: Text.Wrap; maximumLineCount: progress.visible ? 1 : 2; styleName: "male"; color: window.colors.text2; text: !window.revealed ? "" : window.opened && window.revealed.what ? window.revealed.what : window.revealed.text || "" }
                     Item { visible: progress.visible; width: 1; height: 7 }
                     Indicator { id: progress; visible: !!window.revealed && window.revealed.ratio >= 0; height: 4; ratio: window.revealed ? window.revealed.ratio : 0; color: window.colors.is_active; tint: window.colors.accent }
+                }
+                Column {
+                    id: factLines
+                    x: 14 + 28 + Tokens.space3; y: 58; width: parent.width - x - 14
+                    Repeater { model: largeContents.facts.length; delegate: TextLabel { required property int index; width: parent.width; elide: Text.ElideRight; styleName: "male"; font.features: ({ "tnum": 1 }); color: window.colors.text2; text: largeContents.facts[index] ?? "" } }
                 }
                 Row {
                     id: beside
@@ -175,8 +201,8 @@ Window {
                 }
                 Row {
                     visible: largeContents.belowText
-                    x: 14 + 28 + Tokens.space3; y: 60; spacing: Tokens.space2
-                    Repeater { model: largeContents.belowText ? Math.min(3, largeContents.buttonList.length) : 0; delegate: Action { colors: window.colors; co: largeContents.buttonList[index] ?? ({ text: "" }); onTapped: { window.expanded = false; co.action() } } }
+                    x: 14 + 28 + Tokens.space3; y: 60 + largeContents.factsHeight; spacing: Tokens.space2
+                    Repeater { model: largeContents.belowText ? largeContents.buttonList.length : 0; delegate: Action { colors: window.colors; co: largeContents.buttonList[index] ?? ({ text: "" }); onTapped: { window.expanded = false; co.action() } } }
                 }
                 Dots { id: vertical; verticalBar: true; count: activities.count; order: window.order; tint: window.colors.text; anchors { right: parent.right; rightMargin: 14 } y: (68 - height) / 2 }
             }

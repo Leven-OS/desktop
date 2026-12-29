@@ -1,5 +1,6 @@
 // SPDX-FileCopyrightText: 2026 Leven OS contributors
 // SPDX-License-Identifier: GPL-3.0-or-later
+import QtQml.Models
 import QtQuick
 import Design
 import Design.Core
@@ -10,46 +11,112 @@ SettingsPage {
     canRestoreLook: false
     readonly property var screens: Screens.list
 
-    Repeater {
-        model: page.screens.length
-        delegate: Column {
-            id: single
-            required property int index
-            readonly property var details: page.screens[index] ?? ({ "label": "", "options": [], "resolution": [], "frequency": [], "isOn": true, "main": true })
-            readonly property bool more: page.screens.length > 1
-            width: parent.width
-            Group {
-                first: single.index === 0; label: single.more ? single.details.label : qsTr("Picture")
-                SwitcherRow {
-                    visible: single.more && !single.details.main; width: page.contentBreadth
-                    label: qsTr("Use this display"); is_on: single.details.isOn; onChange: yes => Screens.turn_on(single.details.id, yes)
-                }
-                SelectionRow {
-                    visible: single.details.isOn; width: page.contentBreadth
-                    label: qsTr("Resolution"); description: qsTr("Text is sharpest at the recommended one."); picked: single.details.breadth + "x" + single.details.tallness
-                    entries: single.details.resolution; onChosenCount: id => Screens.setResolution(single.details.id, id)
-                }
-                SelectionRow {
-                    visible: single.details.isOn; width: page.contentBreadth
-                    label: qsTr("Refresh rate"); description: qsTr("Higher makes movement smoother."); picked: single.details.hz ?? ""
-                    entries: single.details.frequency; onChosenCount: id => Screens.setFrequency(single.details.id, single.details.frequency.find(f => f.id === id).mhz)
-                }
-                SwitcherRow {
-                    visible: single.more && single.details.isOn; width: page.contentBreadth; enabled: !single.details.main
-                    label: qsTr("Main display"); description: qsTr("New windows and sign-in appear here."); is_on: single.details.main; onChange: yes => { if (yes) Screens.setMain(single.details.id) }
-                }
-                SelectionRow {
-                    visible: single.more && !single.details.main && single.details.isOn; width: page.contentBreadth
-                    label: qsTr("Where it stands"); description: qsTr("Seen from the main display, so the pointer goes the right way."); picked: single.details.spot ?? "toRight"
-                    entries: [{ id: "toLeft", label: qsTr("Left") }, { id: "toRight", label: qsTr("Right") }, { id: "onTop", label: qsTr("Above") }, { id: "below", label: qsTr("Below") }]
-                    onChosenCount: id => Screens.setSpot(single.details.id, id)
-                }
+    readonly property bool more: screens.length > 1
+    // Index of the screen whose settings are shown, the main one until another is clicked
+    property int chosen: -1
+    readonly property int current: !Screens.mirrored && chosen >= 0 && chosen < screens.length ? chosen : Math.max(0, screens.findIndex(s => s.main))
+    readonly property var details: screens[current] ?? ({ "number": 1, "label": "", "options": [], "resolution": [], "frequency": [], "isOn": true, "main": true, "turn": 0 })
+
+    Group {
+        visible: page.more
+        first: true; label: qsTr("Arrangement of displays")
+        SelectionRow {
+            visible: Screens.canMirror; width: page.contentBreadth
+            label: qsTr("Multiple displays"); picked: Screens.mirrored ? "same" : "extend"
+            entries: [{ id: "extend", label: qsTr("Extend the desktop") }, { id: "same", label: qsTr("Same picture on all") }]
+            onChosenCount: id => Screens.setMirrored(id === "same")
+        }
+        ScreenArrangement {
+            visible: !Screens.mirrored
+            id: arrangement
+            width: page.contentBreadth; height: 240
+            screens: page.screens; current: page.current
+            onPicked: index => page.chosen = index
+        }
+        TextLabel {
+            visible: !Screens.mirrored
+            x: Tokens.space4; width: page.contentBreadth - 2 * x; wrapMode: Text.WordWrap; color: Tokens.text2
+            text: qsTr("Drag the displays to match how they stand on your desk.")
+        }
+        Item {
+            visible: !Screens.mirrored
+            width: page.contentBreadth; height: Tokens.sizeControl + 2 * Tokens.space3
+            Row {
+                anchors { right: parent.right; rightMargin: Tokens.space4; verticalCenter: parent.verticalCenter }
+                spacing: Tokens.space2
+                TextButton { visible: !Screens.mirrored; text: qsTr("Identify"); onTapped: page.identify() }
+                TextButton { visible: !Screens.mirrored; text: qsTr("Apply"); main: enabled; enabled: arrangement.changed; onTapped: arrangement.apply() }
             }
-            Group {
-                visible: single.details.isOn
-                vacant: true
-                label: single.more ? qsTr("Size of text and controls: %1").arg(single.details.label) : qsTr("Size of text and controls")
-                ScaleOptions { width: parent.width; details: single.details }
+        }
+    }
+    Group {
+        visible: page.screens.length > 0
+        first: !page.more; label: page.more ? qsTr("Display %1: %2").arg(page.details.number).arg(page.details.label) : qsTr("Picture")
+        SwitcherRow {
+            visible: page.more && !page.details.main && !Screens.mirrored; width: page.contentBreadth
+            label: qsTr("Use this display"); is_on: page.details.isOn; onChange: yes => Screens.turn_on(page.details.id, yes)
+        }
+        SwitcherRow {
+            visible: page.more && page.details.isOn && !Screens.mirrored; width: page.contentBreadth; enabled: !page.details.main
+            label: qsTr("Main display"); description: qsTr("New windows and sign-in appear here."); is_on: page.details.main; onChange: yes => { if (yes) Screens.setMain(page.details.id) }
+        }
+        SelectionRow {
+            visible: page.details.isOn; width: page.contentBreadth
+            label: qsTr("Resolution"); description: qsTr("Text is sharpest at the recommended one."); picked: page.details.breadth + "x" + page.details.tallness
+            entries: page.details.resolution; onChosenCount: id => Screens.setResolution(page.details.id, id)
+        }
+        SelectionRow {
+            visible: page.details.isOn; width: page.contentBreadth
+            label: qsTr("Refresh rate"); description: qsTr("Higher makes movement smoother."); picked: page.details.hz ?? ""
+            entries: page.details.frequency; onChosenCount: id => Screens.setFrequency(page.details.id, page.details.frequency.find(f => f.id === id).mhz)
+        }
+        SelectionRow {
+            visible: page.details.isOn; width: page.contentBreadth
+            label: qsTr("Orientation"); description: qsTr("For a display turned on its side."); picked: String(page.details.turn ?? 0)
+            entries: [{ id: "0", label: qsTr("Landscape") }, { id: "1", label: qsTr("Portrait") }, { id: "2", label: qsTr("Landscape, upside down") }, { id: "3", label: qsTr("Portrait, upside down") }]
+            onChosenCount: id => Screens.setTurn(page.details.id, Number(id))
+        }
+    }
+    Group {
+        visible: page.screens.length > 0 && page.details.isOn
+        vacant: true
+        label: page.more ? qsTr("Size of text and controls: %1").arg(page.details.label) : qsTr("Size of text and controls")
+        ScaleOptions { width: parent.width; details: page.details }
+    }
+
+    property bool identifying: false
+    function identify() { identifying = false; identifying = true; identifyTime.restart() }
+    Timer { id: identifyTime; interval: 4000; onTriggered: page.identifying = false }
+    Instantiator {
+        model: page.identifying ? page.screens.filter(s => s.isOn) : []
+        delegate: Window {
+            id: number
+            required property var modelData
+            flags: Qt.FramelessWindowHint | Qt.WindowTransparentForInput
+            color: "transparent"
+            width: 200; height: 200
+            Rectangle {
+                anchors.fill: parent; radius: Tokens.radiusL; color: Tokens.raised
+                border { width: Tokens.focusWidth; color: Tokens.accent }
+                TextLabel { anchors.centerIn: parent; text: number.modelData.number; styleName: "headline"; font.pixelSize: 112 }
+            }
+            Component.onCompleted: { Screens.pin(number, number.modelData.connector); visible = true }
+        }
+    }
+    Group {
+        visible: Backlight.displays.length > 0
+        label: qsTr("Brightness")
+        Repeater {
+            model: Backlight.displays.length
+            delegate: SliderRow {
+                id: light
+                required property int index
+                readonly property var display: Backlight.displays[index] ?? ({ id: "", label: "", percent: 0 })
+                width: page.contentBreadth
+                character: "sun"; label: Backlight.displays.length > 1 ? display.label : qsTr("This display")
+                sliderBar.withoutDefault: true; sliderBar.step: 5; sliderBar.value: display.percent
+                valueText: qsTr("%1 %").arg(display.percent)
+                onChange: h => Backlight.set(light.display.id, h)
             }
         }
     }

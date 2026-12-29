@@ -13,7 +13,7 @@ Window {
     visible: false
     Component.onCompleted: Frame.enqueue(window, Frame.OverlayLayer)
     Connections { target: Computer; function onWantsShutdown() { window.session ? window.open_up() : Computer.shutDownViaKde() } }
-    function open_up() { Computer.closeUp(); Frame.onActivation(window); visible = true; shouldReveal = true; line.children[options.count - 1].forceActiveFocus() }
+    function open_up() { Computer.closeUp(); Frame.onActivation(window); visible = true; shouldReveal = true; appear.restart(); line.children[options.count - 1].forceActiveFocus() }
     function closeUp() { shouldReveal = false; visible = false }
     readonly property var menu: session === null ? [] : [
         { character: "lockscreen", name: qsTr("Lock"), isPossible: true, action: () => Computer.lock() },
@@ -25,7 +25,10 @@ Window {
 
     Rectangle { anchors.fill: parent; color: Tokens.shadow; opacity: window.shouldReveal ? 0.6 : 0; Behavior on opacity { NumberAnimation { duration: Tokens.durationMedium } } }
     MouseArea { anchors.fill: parent; acceptedButtons: Qt.AllButtons; onPressed: window.closeUp() }
+    Appear { id: appear; item: question; shift: slide; from: Tokens.entranceOffset }
     Rectangle {
+        id: question
+        transform: Translate { id: slide }
         anchors.centerIn: parent
         width: line.width + 2 * Tokens.space6; height: contents.height + 2 * Tokens.space6
         radius: Tokens.radiusL; color: Tokens.raised

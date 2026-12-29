@@ -18,7 +18,7 @@ Item {
         if (v.length || !isToday) return v
         for (const k in Reminders.days) if (k > key) {
             const u = Reminders.days[k][0], p = k.split("-"), den = new Date(p[0], p[1] - 1, p[2]), o = Math.round((den - new Date(today.getFullYear(), today.getMonth(), today.getDate())) / 86400000)
-            return o > 14 ? [] : [{ label: u.label || qsTr("Untitled"), when: o === 1 ? qsTr("Tomorrow") : den.toLocaleDateString(localTime, "ddd d. M."), den: den }]
+            return o > 14 ? [] : [{ label: u.label || qsTr("Untitled"), when: o === 1 ? qsTr("Tomorrow") : den.toLocaleDateString(localTime, qsTr("ddd M/d")), den: den }]
         }
         return []
     }
@@ -33,7 +33,7 @@ Item {
             Column {
                 anchors { right: parent.right; rightMargin: 20; verticalCenter: parent.verticalCenter }
                 TextLabel { anchors.right: parent.right; text: { const d = cast.today.toLocaleDateString(cast.localTime, "dddd"); return d.charAt(0).toUpperCase() + d.slice(1) } }
-                TextLabel { anchors.right: parent.right; color: Tokens.text2; text: cast.today.toLocaleDateString(cast.localTime, "d. MMMM") }
+                TextLabel { anchors.right: parent.right; color: Tokens.text2; text: cast.today.toLocaleDateString(cast.localTime, qsTr("MMMM d")) }
             }
         }
         Month { id: month; width: parent.width; height: implicitHeight; today: cast.today; days: Reminders.days }

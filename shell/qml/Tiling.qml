@@ -21,6 +21,7 @@ Window {
             if (s) window.screen = s
             window.goal = c
             window.visible = true
+            appear.restart()
             card.forceActiveFocus()
             window.blur()
         }
@@ -32,8 +33,10 @@ Window {
     onActiveChanged: if (!active && visible) closeUp()
 
     MouseArea { anchors.fill: parent; acceptedButtons: Qt.AllButtons; onPressed: window.closeUp() }
+    Appear { id: appear; item: card; shift: slide }
     Area {
         id: card
+        transform: Translate { id: slide }
         onHeightChanged: Qt.callLater(window.blur)
         onXChanged: Qt.callLater(window.blur)
         onYChanged: Qt.callLater(window.blur)

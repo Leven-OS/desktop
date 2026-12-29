@@ -41,6 +41,11 @@ SettingsPage {
         }
         SwitcherRow {
             width: page.contentBreadth
+            label: qsTr("Offer other windows"); description: qsTr("After snapping a window, pick another one for the free space.")
+            is_on: Settings.snapAssist; onChange: yes => Settings.apply("snapAssist", yes)
+        }
+        SwitcherRow {
+            width: page.contentBreadth
             label: qsTr("Layouts while dragging"); description: qsTr("A strip with layouts appears at the top of the screen.")
             is_on: Settings.tilingBar; onChange: yes => Settings.apply("tilingBar", yes)
         }

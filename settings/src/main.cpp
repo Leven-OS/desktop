@@ -1,6 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Leven OS contributors
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "apps/after-startup.h"
+#include "account/hello.h"
 #include "account/welcome.h"
 #include "programs.h"
 #include "apps/defaults.h"
@@ -15,8 +16,11 @@
 #include "network/proxy.h"
 #include "network/vpn.h"
 #include "sharing.h"
+#include "backlight.h"
+#include "compressed-memory.h"
 #include "connection.h"
 #include "account/accounts.h"
+#include "account/online.h"
 #include "devices/bluetooth.h"
 #include "devices/computer.h"
 #include "devices/message.h"
@@ -94,12 +98,16 @@ int main(int argc, char **argv)
     expose<Proxy>("Proxy");
     expose<Protection>("Protection");
     expose<Accounts>("Accounts");
+    expose<Hello>("Hello");
+    expose<Online>("Online");
     expose<Welcome>("Welcome");
     expose<Language>("Language");
     expose<Keyboard>("Keyboard");
     expose<Cas>("Cas");
     expose<Bluetooth>("Bluetooth");
     expose<Sharing>("Sharing");
+    expose<Backlight>("Backlight");
+    expose<CompressedMemory>("CompressedMemory");
     expose<Defaults>("Defaults");
     expose<Programs>("Programs");
     expose<AfterStartup>("AfterStartup");

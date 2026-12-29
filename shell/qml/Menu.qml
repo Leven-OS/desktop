@@ -65,6 +65,7 @@ Window {
     Results { id: results; app: allItems }
     App { id: pinned; onlyKind: Settings.pinnedMenu }
 
+    function following(i) { return i + 1 < pinned.count ? pinned.ids[i + 1] : "" }
     function launch(model, line) { if (model.launch(line)) closeUp() }
 
     Area {
@@ -140,6 +141,13 @@ Window {
                             hintLabel: name
                             onTapped: window.launch(pinned, index)
                             onRightClick: (x, y) => menu.reveal(tile, x, y, ident)
+                            dragData: ({ "application/x-leven-app": ident })
+                            // Dropping another app here moves it to this place
+                            DropArea {
+                                anchors.fill: parent
+                                keys: ["application/x-leven-app"]
+                                onDropped: d => { const id = d.getDataAsString("application/x-leven-app"); Settings.placeInMenu(id, d.x < width / 2 ? tile.ident : window.following(tile.index)); d.accept(Qt.CopyAction) }
+                            }
                             Icon { id: marker; anchors.horizontalCenter: parent.horizontalCenter; y: Tokens.space3; sourceRef: tile.marker; extent: Tokens.iconTile }
                             TextLabel { anchors { top: marker.bottom; topMargin: Tokens.space2; left: parent.left; right: parent.right; margins: 1 } text: tile.name; wrapMode: Text.Wrap; maximumLineCount: 2; lineHeight: 0.95; elide: Text.ElideRight; horizontalAlignment: Text.AlignHCenter; styleName: "male"; color: Tokens.text }
                         }
@@ -183,6 +191,7 @@ Window {
                     id: line
                     anchors { fill: parent; leftMargin: window.kraj; rightMargin: window.kraj }
                     chosen: entry.ListView.isCurrentItem
+                    dragData: entry.kind === 0 ? ({ "application/x-leven-app": entry.ident }) : null
                     hintLabel: entry.kind ? entry.name + ", " + entry.description : entry.name
                     onTapped: window.launch(results, entry.index)
                     onRightClick: (x, y) => { if (entry.kind !== 1 && entry.kind !== 2) menu.reveal(line, x, y, entry.ident) }

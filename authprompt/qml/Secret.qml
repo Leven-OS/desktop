@@ -26,7 +26,7 @@ Window {
         opacity: 0
         NumberAnimation on opacity { to: 1; duration: Tokens.durationMedium }
         breadth: 480
-        headline: window.who.ja ? qsTr("Confirm it with your password") : qsTr("An administrator has to allow this")
+        headline: !window.who.ja ? qsTr("An administrator has to allow this") : window.request.pin ? qsTr("Confirm it with your PIN") : qsTr("Confirm it with your password")
         text: window.request.message
         Column {
             x: Tokens.space5; width: parent.width - 2 * x; spacing: Tokens.space3
@@ -63,7 +63,7 @@ Window {
                 PasswordField {
                     id: secret
                     width: parent.width - (keyboard.width > 0 ? keyboard.width + parent.spacing : 0)
-                    hint: window.who.ja ? qsTr("Your password") : qsTr("Password of %1").arg(window.who.name)
+                    hint: window.request.pin ? (window.who.ja ? qsTr("Your PIN") : qsTr("PIN of %1").arg(window.who.name)) : window.who.ja ? qsTr("Your password") : qsTr("Password of %1").arg(window.who.name)
                     input.readOnly: window.request.verifying
                     error: window.request.is_bad > 0 && text === ""
                     onConfirmed: window.send()
@@ -77,7 +77,7 @@ Window {
                 color: secret.error ? Tokens.error : Tokens.warning
                 Accessible.role: Accessible.AlertMessage
                 Accessible.name: text
-                text: [secret.error ? qsTr("The password didn't match. Check the keyboard language and try again.") : "", isLarge ? qsTr("Caps Lock is on.") : ""].filter(Boolean).join(" ")
+                text: [secret.error ? (window.request.pin ? qsTr("The PIN didn't match. Try again.") : qsTr("The password didn't match. Check the keyboard language and try again.")) : "", isLarge ? qsTr("Caps Lock is on.") : ""].filter(Boolean).join(" ")
             }
             TextLabel { styleName: "male"; color: Tokens.text2; width: parent.width; wrapMode: Text.WordWrap; text: qsTr("Type it only if you just started something yourself. If this came out of nowhere, choose Cancel.") }
             Column {
@@ -92,6 +92,7 @@ Window {
         }
         buttonList: [
             TextButton { visible: window.request.specifics.length > 0; backdrop: "transparent"; text: window.detailed ? qsTr("Hide details") : qsTr("Details"); onTapped: window.detailed = !window.detailed },
+            TextButton { visible: window.request.pin; enabled: !window.request.verifying; backdrop: "transparent"; text: qsTr("Use password"); onTapped: { secret.text = ""; window.request.respond(""); secret.takeFocus() } },
             TextButton { text: qsTr("Cancel"); onTapped: window.request.cancel() },
             TextButton { id: confirmButton; main: true; enabled: secret.text !== "" && !window.request.verifying; text: window.request.verifying ? qsTr("Checking…") : qsTr("Allow"); onTapped: window.send() }
         ]

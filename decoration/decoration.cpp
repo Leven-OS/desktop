@@ -62,9 +62,15 @@ bool WindowFrame::init()
     connect(w, &DecoratedWindow::maximizedChanged, this, &WindowFrame::tvar);
     connect(w, &DecoratedWindow::adjacentScreenEdgesChanged, this, &WindowFrame::tvar);
     connect(m_settings.get(), &Settings::changed, this, &WindowFrame::tvar);
-    setBorders(QMarginsF(0, Colors::TitleBar, 0, 0));
     tvar();
     return true;
+}
+
+// Calendar and Files draw their own top row, see tokens.json
+bool WindowFrame::ownHeader() const
+{
+    const QString name = window()->windowClass();
+    return name.contains(QStringLiteral(PROJECT_ID)) && std::ranges::any_of(Colors::OwnHeader, [&](const char *o) { return name.endsWith(QLatin1String(o)); });
 }
 
 int WindowFrame::corner() const
@@ -78,6 +84,7 @@ void WindowFrame::tvar()
 {
     const auto &b = Colors::pack(m_settings->palette(), m_settings->dark(), m_settings->contrast());
     const bool maximized = window()->isMaximized();
+    setBorders(QMarginsF(0, ownHeader() ? 0 : Colors::TitleBar, 0, 0));
     setBorderRadius(BorderRadius(corner()));
     // Thin border; KWin cannot draw it translucent, so premix the color with the surface
     const bool is_active = window()->isActive();
@@ -93,12 +100,12 @@ void WindowFrame::tvar()
 
 void WindowFrame::arrange()
 {
-    const qreal s = size().width(), v = Colors::TitleBar;
+    const qreal s = size().width(), v = borderTop();
     setTitleBar(QRectF(0, 0, s, v));
     m_closeAction->setGeometry(QRectF(s - 40, 0, 40, v));
     m_maximizeButton->setGeometry(QRectF(s - 72, 0, 32, v));
     m_minimizeButton->setGeometry(QRectF(s - (m_maximizeButton->isVisible() ? 104 : 72), 0, 32, v));
-    if (m_settings->blurring() > 0) {
+    if (m_settings->blurring() > 0 && v > 0) {
         QPainterPath path;
         path.addRoundedRect(QRectF(0, 0, s, v + 2 * corner()), corner(), corner());
         setBlurRegion(QRegion(path.toFillPolygon().toPolygon()) & QRegion(0, 0, int(s), int(v)));
@@ -110,6 +117,8 @@ void WindowFrame::arrange()
 
 void WindowFrame::paint(QPainter *p, const QRectF &area)
 {
+    if (borderTop() <= 0)
+        return;
     const auto *w = window();
     const auto &b = Colors::pack(m_settings->palette(), m_settings->dark(), m_settings->contrast());
     const int transparency = m_settings->transparency(), r = corner();

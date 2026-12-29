@@ -26,6 +26,7 @@ public:
     Q_INVOKABLE void lock();
     Q_INVOKABLE void turnOff() { Q_EMIT wantsShutdown(); }
     Q_INVOKABLE void shutDownViaKde();
+    Q_INVOKABLE QString appIcon(const QString &id) const;
     Q_INVOKABLE void launch(const QString &id);
     Q_INVOKABLE void openSettings(const QString &page = {});
 public Q_SLOTS:
@@ -44,6 +45,8 @@ public Q_SLOTS:
     Q_SCRIPTABLE void top(const QString &screen, int status) { m_topScreen = screen; m_topStatus = status; Q_EMIT topEdited(); }
     Q_SCRIPTABLE void search(const QString &text);
     Q_SCRIPTABLE void tiling() { Q_EMIT wantsTiling(); }
+    // A window snapped to a part of the screen; empty = withdraw the offer
+    Q_SCRIPTABLE void snapped(const QString &description) { Q_EMIT windowSnapped(description); }
     Q_SCRIPTABLE void showTiling(const QString &description) { Q_EMIT tilingPrepared(description); }
 Q_SIGNALS:
     void openedEdited();
@@ -52,6 +55,7 @@ Q_SIGNALS:
     void isDraggingChanged();
     void topEdited();
     void windowDrag(const QString &description);
+    void windowSnapped(const QString &description);
     void loudness(int o);
     void searching(const QString &text);
     void wantsTiling();

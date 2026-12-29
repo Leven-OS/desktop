@@ -33,8 +33,8 @@ Item {
                 visible: ja || !r.narrow
                 width: ja ? (r.o.isLow ? Math.min(620, r.width * 0.9) : r.largeWidth) : r.smallWidth
                 height: ja ? series.height : Math.round(series.height * 0.74); anchors.verticalCenter: parent ? parent.verticalCenter : undefined
-                Behavior on width { enabled: !Tokens.reduceMotion && !r.narrow; NumberAnimation { duration: Tokens.durationLarge; easing.type: Easing.OutCubic } }
-                Behavior on height { enabled: !Tokens.reduceMotion && !r.narrow; NumberAnimation { duration: Tokens.durationLarge; easing.type: Easing.OutCubic } }
+                Behavior on width { enabled: !Tokens.reduceMotion && !r.narrow; NumberAnimation { duration: Tokens.durationLarge; easing.type: Easing.BezierSpline; easing.bezierCurve: Tokens.moveCurve } }
+                Behavior on height { enabled: !Tokens.reduceMotion && !r.narrow; NumberAnimation { duration: Tokens.durationLarge; easing.type: Easing.BezierSpline; easing.bezierCurve: Tokens.moveCurve } }
                 RectangularShadow { visible: d.ja; anchors.fill: parent; radius: Tokens.radiusL; offset.y: 24; blur: 60; spread: -14; color: Qt.alpha(Tokens.shadow, 0.7) }
                 Cutout {
                     anchors.fill: parent
@@ -46,7 +46,7 @@ Item {
                         color: Tokens.accent
                         TextLabel { anchors.centerIn: parent; visible: photo.status !== Image.Ready; styleName: "docTitle"; font.pixelSize: Math.round(Tokens.fontDisplay * r.o.u); color: Tokens.dark ? Tokens.shadow : Tokens.fillText; text: d.who.name.charAt(0).toUpperCase() }
                         Image { id: photo; anchors.fill: parent; source: d.who.picture; fillMode: Image.PreserveAspectCrop; sourceSize.height: 1200; asynchronous: true; clip: true }
-                        Rectangle { anchors.bottom: parent.bottom; height: 4; color: Tokens.accent; visible: d.ja && r.o.success; width: visible ? parent.width : 0; Behavior on width { NumberAnimation { duration: Tokens.reduceMotion ? 0 : 360; easing.type: Easing.InOutCubic } } }
+                        Rectangle { anchors.bottom: parent.bottom; height: 4; color: Tokens.accent; visible: d.ja && r.o.success; width: visible ? parent.width : 0; Behavior on width { NumberAnimation { duration: Tokens.durationLarge; easing.type: Easing.BezierSpline; easing.bezierCurve: Tokens.moveCurve } } }
                     }
                     Item {
                         id: description

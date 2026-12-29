@@ -96,7 +96,9 @@ int main(int argc, char **argv)
                 app.exit(1);
                 return;
             }
-            if (o[u"yes"_s].toBool())
+            if (o.contains(u"pin"_s))
+                request.asked(o[u"pin"_s].toBool());
+            else if (o[u"yes"_s].toBool())
                 app.exit(0);
             else
                 request.result(false);

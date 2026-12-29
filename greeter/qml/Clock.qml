@@ -17,7 +17,7 @@ Item {
         id: dayDate
         x: clock.beside ? time.width + Tokens.space5 : (clock.width - width) / 2
         y: clock.beside ? time.baselineOffset - baselineOffset : time.height + Tokens.space2
-        readonly property string text1: clock.ted.toLocaleDateString(Qt.locale(), "dddd d. MMMM")
+        readonly property string text1: clock.ted.toLocaleDateString(Qt.locale(), qsTr("dddd, MMMM d"))
         text: text1.charAt(0).toUpperCase() + text1.slice(1); color: Tokens.fillText; font { family: Tokens.strongFont; pixelSize: clock.den; weight: Tokens.weightLarge }
     }
 }

@@ -8,6 +8,8 @@ SettingsPage {
     canRestoreLook: false
     Loader { id: loadingResult; source: "SoundSettings.qml" }
     readonly property var sound: loadingResult.item
+    Loader { id: microphoneResult; source: "MicrophoneLevel.qml" }
+    readonly property var microphone: microphoneResult.item
 
     Group {
         first: true
@@ -25,5 +27,24 @@ SettingsPage {
     Group {
         label: qsTr("Sound output")
         SoundOutputs { width: page.contentBreadth; sound: page.sound }
+    }
+    Group {
+        visible: !!apps.item && apps.item.count > 0
+        label: qsTr("Apps playing now")
+        Loader { id: apps; width: page.contentBreadth; source: "AppVolumes.qml" }
+    }
+    Group {
+        label: qsTr("Microphone")
+        SliderRow {
+            width: page.contentBreadth
+            enabled: page.microphone !== null && page.microphone.output !== null
+            opacity: enabled ? 1 : 0.45
+            label: qsTr("Input level")
+            character: "microphone"; description: page.microphone && page.microphone.output ? page.microphone.output.description : qsTr("No microphone was found.")
+            valueText: !enabled ? "" : page.microphone.isMuted ? qsTr("Muted") : qsTr("%1 %").arg(page.microphone.loudness)
+            sliderBar { withoutDefault: true; step: 2; value: page.microphone ? page.microphone.loudness : 0 }
+            onChange: h => page.microphone.apply(h)
+        }
+        SoundOutputs { visible: !!page.microphone && page.microphone.output !== null; width: page.contentBreadth; sound: page.microphone }
     }
 }

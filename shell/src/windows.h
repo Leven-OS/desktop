@@ -23,6 +23,8 @@ public:
     void detectActive();
     Q_INVOKABLE void place(const QString &window, int tiling, int cast);
     Q_INVOKABLE void release(const QString &window);
+    // Moves a window into a free part of the screen, described by the offer
+    Q_INVOKABLE void fill(const QString &window, const QString &zone);
     Q_INVOKABLE void hideWindow(const QString &window);
     Q_INVOKABLE void goToDesktop(const QString &id);
     // Raise the window that demands attention within the next second
@@ -39,6 +41,6 @@ private:
     int m_order = 0;
     int m_todo = 0;
     int m_blurring = 0;
-    void turnOnEffect(const QString &name, const QString &spot);
+    void turnOnEffect(const QString &name, const QStringList &spots);
     bool m_motion = false;
 };

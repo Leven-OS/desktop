@@ -33,7 +33,7 @@ SettingsPage {
             label: qsTr("Make it yours")
             CardRow { further: true; character: "picture"; label: qsTr("Wallpaper"); value: page.ownWallpaper ? qsTr("Your picture") : qsTr("Matches the color"); onTapped: page.cast = "wallpaper" }
             CardRow { further: true; character: "textFont"; label: qsTr("Font"); value: Tokens.fontOption.label; onTapped: page.cast = "textFont" }
-            CardRow { further: true; character: "grid"; label: qsTr("Icons"); value: (IconSets.sets.find(s => s.id === Settings.icons) ?? IconSets.sets[IconSets.sets.length - 1]).label; onTapped: page.cast = "icons" }
+            CardRow { further: true; character: "grid"; label: qsTr("Icons"); value: (IconSets.sets.find(s => s.id === Settings.icons) ?? IconSets.sets[0]).label; onTapped: page.cast = "icons" }
             CardRow { further: true; character: "design"; label: qsTr("Transparency and blur"); value: Settings.transparency === 0 ? qsTr("Off") : qsTr("%1 %").arg(Settings.transparency); onTapped: page.cast = "transparency" }
             CardRow { further: true; character: "windows"; label: qsTr("Windows and gaps"); value: Settings.spaces ? qsTr("With gaps") : qsTr("Without gaps"); onTapped: page.window.page = "windows" }
             CardRow { further: true; character: "panel"; label: qsTr("Panel and menu"); value: (Settings.panelDock ? qsTr("Dock") : qsTr("Full width")) + ", " + (Settings.panelAutohide ? qsTr("hides itself") : qsTr("always visible")); onTapped: page.window.page = "panel" }

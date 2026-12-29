@@ -15,6 +15,8 @@ Item {
         hint: h.o.hint; message: h.o.messageText; error: h.o.error; verifying: h.o.verifying || h.o.prepared !== ""; success: h.o.success; caps: h.o.caps
         secret: (h.o.person.id !== "" || h.o.manualName !== "") && Greetd.isSecret
         onConfirmed: t => h.o.send(t)
+        otherWay: Greetd.status === Greetd.Asking && Greetd.pin ? qsTr("Use password") : ""
+        onOtherWayChosen: h.o.send("")
         onWriter: { h.o.message = ""; h.o.error = false }
         onCancelled: text = ""
         Component.onCompleted: takeFocus()

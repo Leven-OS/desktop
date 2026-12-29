@@ -119,6 +119,12 @@ static void call(QObject *owner, const QString &service, const QString &path, co
 void System::lock() { call(this, u"org.freedesktop.ScreenSaver"_s, u"/ScreenSaver"_s, u"org.freedesktop.ScreenSaver"_s, u"Lock"_s); }
 void System::shutDownViaKde() { call(this, u"org.kde.LogoutPrompt"_s, u"/LogoutPrompt"_s, u"org.kde.LogoutPrompt"_s, u"promptAll"_s); }
 
+QString System::appIcon(const QString &id) const
+{
+    const auto s = KService::serviceByDesktopName(id);
+    return s ? s->icon() : id;
+}
+
 void System::launch(const QString &id)
 {
     if (const auto s = KService::serviceByDesktopName(id))

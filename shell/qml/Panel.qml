@@ -36,6 +36,20 @@ Window {
     readonly property bool autohide: Settings.panelAutohide
     onAutohideChanged: settle()
     function settle() { Frame.size(window, autohide ? 0 : height) }
+    // Tells KWin where each icon is, so minimized windows fly to it
+    Timer {
+        id: places
+        interval: 300
+        onTriggered: {
+            for (let i = 0; i < icons.count; ++i) {
+                const item = icons.itemAt(i)
+                if (!item) continue
+                const p = item.mapToGlobal(0, 0)
+                tasks.requestPublishDelegateGeometry(tasks.makeModelIndex(i), Qt.rect(p.x, p.y, item.width, item.height), item)
+            }
+        }
+    }
+    Connections { target: tasks; function onDataChanged() { places.restart() } function onRowsInserted() { places.restart() } function onRowsRemoved() { places.restart() } function onRowsMoved() { places.restart() } }
     function restore() {
         if (width <= 0) return
         const outside = toolRow.y < Tokens.panelDimension
@@ -51,6 +65,25 @@ Window {
     }
 
     App { id: pinned; onlyKind: Settings.pinnedPanel }
+    readonly property string programFormat: "application/x-leven-app"
+    readonly property string rowFormat: "application/x-leven-panel"
+    // A program dragged here: its id, or a shortcut file from the desktop
+    function droppedProgram(d) {
+        if (d.formats.includes(programFormat)) return d.getDataAsString(programFormat)
+        const u = d.hasUrls && d.urls.length === 1 ? String(d.urls[0]) : ""
+        return u.endsWith(".desktop") ? decodeURIComponent(u.slice(u.lastIndexOf("/") + 1, -8)) : ""
+    }
+    function iconId(line) { return String(tasks.data(tasks.makeModelIndex(line), TaskManager.AbstractTasksModel.AppId) || "").replace(/\.desktop$/, "") }
+    // Puts the program before or after the icon at line; -1 is the end
+    function placeProgram(d, id, line, after) {
+        const from = d.formats.includes(rowFormat) ? Number(d.getDataAsString(rowFormat)) : -1
+        let to = line < 0 ? icons.count : line + (after ? 1 : 0)
+        let before = ""
+        for (let i = to; i < icons.count && !before; ++i) if (i !== from && Settings.pinnedPanel.includes(iconId(i))) before = iconId(i)
+        // Pinned ones move through the saved list; moving them in the model too splits icon and window
+        if (from >= 0 && !Settings.pinnedPanel.includes(id)) { if (line >= 0 && from !== line) tasks.move(from, line) }
+        else Settings.placeOnPanel(id, before)
+    }
     AbovePanel {
         id: above_
         screen: window.screen
@@ -86,9 +119,9 @@ Window {
         y: window.shown ? 0 : window.height
         width: window.dock ? Math.min(window.width - 2 * window.margin, app.width + toRight.width + 9) : window.width - 2 * window.margin
         height: Tokens.panelDimension
-        onXChanged: Qt.callLater(window.restore)
+        onXChanged: { Qt.callLater(window.restore); places.restart() }
         onYChanged: window.restore()
-        onWidthChanged: Qt.callLater(window.restore)
+        onWidthChanged: { Qt.callLater(window.restore); places.restart() }
         Behavior on y { NumberAnimation { duration: Tokens.durationMedium; easing.type: Easing.BezierSpline; easing.bezierCurve: Tokens.moveCurve } }
 
         Rectangle { anchors.fill: parent; radius: window.corner; color: Tokens.panel }
@@ -98,6 +131,12 @@ Window {
             onClicked: m => window.menu.reveal([
                 { text: qsTr("Task Manager"), action: () => Computer.launch(Windows.id + ".tasks") },
                 { text: qsTr("Panel settings"), action: () => Computer.openSettings("panel") }], toolRow.x + m.x)
+        }
+
+        // Free room of the panel takes a program too
+        DropArea {
+            anchors.fill: parent
+            onDropped: d => { const id = window.droppedProgram(d); if (!id) { d.accepted = false; return } window.placeProgram(d, id, -1, false); d.accept(Qt.CopyAction) }
         }
 
         Row {
@@ -145,6 +184,22 @@ Window {
                         else tasks.requestActivate(i)
                     }
                     onMiddle: tasks.requestNewInstance(tasks.makeModelIndex(index))
+                    readonly property string programId: String(model.AppId || "").replace(/\.desktop$/, "")
+                    dragData: { if (!programId) return null; const m = {}; m[window.programFormat] = programId; m[window.rowFormat] = String(index); return m }
+                    // Files held over an icon bring its window up, a program dropped here takes this place
+                    DropArea {
+                        anchors.fill: parent
+                        onEntered: d => { if (!window.droppedProgram(d) && !job.model.IsLauncher) raise.restart() }
+                        onExited: raise.stop()
+                        onDropped: d => {
+                            raise.stop()
+                            const id = window.droppedProgram(d)
+                            if (!id) { d.accepted = false; return }
+                            window.placeProgram(d, id, job.index, d.x > width / 2)
+                            d.accept(Qt.CopyAction)
+                        }
+                        Timer { id: raise; interval: 500; onTriggered: { above_.closeUp(); tasks.requestActivate(tasks.makeModelIndex(job.index)) } }
+                    }
                     Icon { anchors.centerIn: parent; sourceRef: job.model.decoration; extent: Tokens.panelIcon; opacity: job.model.IsStartup ? 0.55 : 1 }
                     Indicator {
                         readonly property var how_many: Progresses.ratios[String(job.model.AppId || "").replace(/\.desktop$/, "")]
@@ -158,7 +213,7 @@ Window {
                         anchors { bottom: parent.bottom; horizontalCenter: parent.horizontalCenter }
                         width: job.is_active ? parent.width : 16; height: 2
                         color: job.is_active ? Tokens.accent : Tokens.text2
-                        Behavior on width { NumberAnimation { duration: Tokens.durationSmall; easing.type: Easing.OutCubic } }
+                        Behavior on width { NumberAnimation { duration: Tokens.durationSmall; easing.type: Easing.BezierSpline; easing.bezierCurve: Tokens.moveCurve } }
                     }
                 }
             }
@@ -356,7 +411,7 @@ Window {
                     x: Tokens.space3 + 1; anchors.verticalCenter: parent.verticalCenter
                     readonly property date ted: Minutes.ted
                     TextLabel { id: time; anchors.right: parent.right; styleName: "emphasis"; text: clock.ted.toLocaleTimeString(Qt.locale(), Settings.clockSeconds ? "H:mm:ss" : "H:mm"); font.features: ({ "tnum": 1 }) }
-                    TextLabel { id: dayDate; visible: Settings.clockDate; anchors.right: parent.right; styleName: "male"; text: clock.ted.toLocaleDateString(Qt.locale(), "ddd d. M."); font.features: ({ "tnum": 1 }) }
+                    TextLabel { id: dayDate; visible: Settings.clockDate; anchors.right: parent.right; styleName: "male"; text: clock.ted.toLocaleDateString(Qt.locale(), qsTr("ddd M/d")); font.features: ({ "tnum": 1 }) }
                 }
             }
         }
