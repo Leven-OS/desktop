@@ -28,3 +28,6 @@ install(CODE "file(MAKE_DIRECTORY \"\$ENV{DESTDIR}\${CMAKE_INSTALL_PREFIX}/${uni
 foreach(s shell authprompt)
     file(CREATE_LINK ../leven-\${s}.service \"\$ENV{DESTDIR}\${CMAKE_INSTALL_PREFIX}/${units}/plasma-core.target.wants/leven-\${s}.service\" SYMBOLIC)
 endforeach()")
+
+# Default apps, in a folder only our session adds so Plasma is unaffected
+install(FILES kde-mimeapps.list DESTINATION ${KDE_INSTALL_DATADIR}/${PROJECT_ID}/applications)
