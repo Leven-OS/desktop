@@ -2,6 +2,12 @@
 
 Leven Desktop, running over KWin.
 
+![Desktop](docs/screenshot.png)
+
+![Menu](docs/menu.png)
+
+![Settings](docs/settings.png)
+
 | Folder | Contents |
 |---|---|
 | `shell/` | panel, menu, side panel, notifications, widgets |
