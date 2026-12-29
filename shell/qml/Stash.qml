@@ -8,6 +8,9 @@ Item {
     id: cast
     signal done()
     property int copied: -1
+    property bool taking: false
+    readonly property alias draggedOver: dropArea.containsDrag
+    signal kept()
     Timer { id: back; interval: 1500; onTriggered: cast.copied = -1 }
     DropArea {
         id: dropArea
@@ -20,6 +23,7 @@ Item {
         Computer.clipboard = false
         if (d.hasUrls) Stashed.addFiles(d.urls); else if (d.hasText) Stashed.addText(d.text)
         d.accept(Qt.CopyAction)
+        kept()
     }
     function copy(i) { Stashed.copy(i); copied = i; back.restart() }
     function take() { if (Computer.clipboard) clipboard.take() }
@@ -61,7 +65,7 @@ Item {
                 id: tile
                 x: 20; width: parent.width - 2 * x; spacing: 10
                 topPadding: Stashed.count > Stashed.textCount ? Tokens.space4 : 0; bottomPadding: topPadding
-                Repeater { model: Stashed; delegate: StashedThing { width: (tile.width - tile.spacing) / 2; copiedOne: cast.copied === index; onCopy: cast.copy(index); onDoPin: Stashed.pin(index); onRemoveButton: Stashed.remove(index) } }
+                Repeater { model: Stashed; delegate: StashedThing { width: (tile.width - tile.spacing) / 2; copiedOne: cast.copied === index; onCopy: cast.copy(index); onDoPin: Stashed.pin(index); onRemoveButton: Stashed.remove(index); onTaken: yes => cast.taking = yes } }
             }
             Bar {
                 visible: Stashed.textCount > 0
@@ -70,7 +74,7 @@ Item {
             }
             Column {
                 x: Tokens.space3; width: parent.width - 2 * x; spacing: Tokens.space2; topPadding: Tokens.space3
-                Repeater { model: Stashed; delegate: StashedThing { texts: true; width: parent.width; copiedOne: cast.copied === index; onCopy: cast.copy(index); onDoPin: Stashed.pin(index); onRemoveButton: Stashed.remove(index) } }
+                Repeater { model: Stashed; delegate: StashedThing { texts: true; width: parent.width; copiedOne: cast.copied === index; onCopy: cast.copy(index); onDoPin: Stashed.pin(index); onRemoveButton: Stashed.remove(index); onTaken: yes => cast.taking = yes } }
             }
         }
     }

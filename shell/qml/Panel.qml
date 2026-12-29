@@ -301,6 +301,16 @@ Window {
                 Character { anchors.centerIn: parent; name: "screen" }
             }
             PushButton {
+                id: visibleToAll
+                visible: Sharing.mode === "everyone"
+                width: visible ? 40 : 0; height: parent.height
+                overhangBottom: window.margin; corner: 0
+                hintLabel: qsTr("Everyone nearby can see this computer. Click to turn it off.")
+                onIsHoveredChanged: isHovered ? above_.wait(visibleToAll, hintLabel, () => []) : above_.leave(visibleToAll)
+                onTapped: { above_.closeUp(); Sharing.setMode("mine") }
+                Character { anchors.centerIn: parent; name: "share" }
+            }
+            PushButton {
                 id: viewer
                 visible: Camera.who.length > 0
                 width: visible ? 40 : 0; height: parent.height

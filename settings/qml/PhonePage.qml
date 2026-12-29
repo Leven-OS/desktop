@@ -14,11 +14,14 @@ SettingsPage {
     }
     Group {
         first: true
-        SwitcherRow {
+        SelectionRow {
             width: page.contentBreadth
-            character: "phone"; label: qsTr("Receive from my devices")
-            description: Sharing.is_on ? qsTr("Photos, files and texts from a connected phone are saved to Downloads and the computer lets you know.") : qsTr("Turned off, nobody can send anything here.")
-            is_on: Sharing.is_on; onChange: yes => Sharing.turn_on(yes)
+            character: "share"; label: qsTr("Sharing")
+            entries: [{ id: "off", label: qsTr("Off") }, { id: "mine", label: qsTr("My devices") }, { id: "everyone", label: qsTr("Everyone") }]
+            picked: Sharing.mode
+            description: picked === "everyone" ? qsTr("Anyone on the same network sees this computer and can offer you files with LocalSend. Each time you are asked first. Turns off when you sign out.")
+                : picked === "mine" ? qsTr("Photos, files and texts from a connected phone are saved to Downloads and the computer lets you know.") : qsTr("Turned off, nobody can send anything here.")
+            onChosenCount: id => Sharing.setMode(id)
         }
     }
     Group {

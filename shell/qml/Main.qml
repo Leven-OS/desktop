@@ -3,6 +3,7 @@
 import QtQuick
 import QtQml
 import Design
+import Design.Core
 import Shell.Core
 
 QtObject {
@@ -50,6 +51,20 @@ QtObject {
     }
     // Use Instantiator, a Loader outside a window would keep the window hidden
     readonly property Instantiator programQuestion: Instantiator { model: Object.keys(ProgramQuestions.ted).length > 0 ? 1 : 0; delegate: ProgramQuestion {} }
+    // A stranger's file: asked about, unless that would disturb
+    readonly property var offer: Sharing.offer
+    readonly property bool watched: Picture.who.length > 0
+    // Rejections in a row, then the question also offers to turn sharing off
+    property int refusals: 0
+    readonly property string offerId: offer.id ?? ""
+    onOfferIdChanged: if (watched && offerId !== "") Sharing.answer(offerId, false)
+    readonly property Instantiator nearbyQuestion: Instantiator {
+        model: main.offerId !== "" && !main.watched && !Settings.doNotDisturb && Computer.topStatus !== 2 ? 1 : 0
+        delegate: NearbyQuestion {
+            offer: main.offer; offerStop: main.refusals >= 2
+            onAnswered: yes => main.refusals = yes ? 0 : main.refusals + 1
+        }
+    }
     readonly property IconMenu iconMenu: IconMenu { abovePanel: main.first ? Tokens.panelDimension + Tokens.space : 0 }
     readonly property Sidebar sidebar: Sidebar { sound: main.sound; media: main.media; management: main.management }
     readonly property Island island: Island { management: main.management }

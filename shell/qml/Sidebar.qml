@@ -36,9 +36,12 @@ Window {
     function blur() { Glass.blur(window, opened ? area.shown : Qt.rect(0, 0, 0, 0), Tokens.radiusL, true) }
     onActiveChanged: if (!active && opened && visible) closing.restart(); else closing.stop()
     // Fetching a file for the Shelf takes the focus, it must stay open for the drop
-    readonly property bool holding: Computer.sidebarPart === 2 && !Computer.clipboard
+    readonly property bool fetching: Computer.sidebarPart === 2 && !Computer.clipboard
+    readonly property bool holding: fetching && Settings.shelfStays
+    readonly property bool dragged: Computer.isDragging || over.containsDrag || stash.draggedOver || stash.taking
     // The window briefly loses focus after a drop, that is not a click elsewhere
-    Timer { id: closing; interval: 120; onTriggered: if (!window.active && window.opened && !window.holding && !Computer.isDragging) Computer.closeUp() }
+    // A drag started in another window gets longer to arrive
+    Timer { id: closing; interval: window.fetching ? 1000 : 120; onTriggered: if (!window.active && window.opened && !window.holding && !window.dragged) Computer.closeUp() }
     Timer { id: end; interval: Tokens.durationSmall; onTriggered: window.visible = false }
 
     Area {
@@ -50,7 +53,7 @@ Window {
         onShownChanged: if (window.opened) window.blur()
         Keys.onEscapePressed: Computer.closeUp()
         // The top bar of the open Shelf takes a drop too
-        DropArea { width: parent.width; height: parent.height; enabled: Computer.sidebarPart === 2; onDropped: d => stash.keep(d) }
+        DropArea { id: over; width: parent.width; height: parent.height; enabled: Computer.sidebarPart === 2; onDropped: d => stash.keep(d) }
         Rectangle {
             id: tabs
             width: parent.width; height: 64; color: Tokens.bar
@@ -84,7 +87,7 @@ Window {
             anchors { left: parent.left; right: parent.right; top: tabs.bottom; bottom: parent.bottom }
             Calendar { id: calendar; anchors.fill: parent; visible: Computer.sidebarPart === 0; management: window.management }
             Player { anchors.fill: parent; visible: Computer.sidebarPart === 1; media: window.media; sound: window.sound }
-            Stash { id: stash; anchors.fill: parent; visible: Computer.sidebarPart === 2 }
+            Stash { id: stash; anchors.fill: parent; visible: Computer.sidebarPart === 2; onKept: closing.stop() }
         }
     }
 }
