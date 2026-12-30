@@ -96,11 +96,54 @@ QString Language::label(const QString &code)
 
 void Language::load()
 {
+    file()->reparseConfiguration();
     const auto g = file()->group(u"Formats"_s);
     const QString desktop = QString::fromLocal8Bit(qgetenv("LANG"));
     m_language = withoutEncoding(g.readEntry("LANG", desktop));
     m_formats = withoutEncoding(g.readEntry("LC_TIME", g.readEntry("LANG", qEnvironmentVariable("LC_TIME", desktop))));
+    m_separateFormats.clear();
+    for (const char *k : {"LC_TIME", "LC_NUMERIC", "LC_MONETARY", "LC_MEASUREMENT", "LC_PAPER"}) {
+        const QString key = QString::fromLatin1(k);
+        m_separateFormats[key] = withoutEncoding(g.readEntry(k, m_formats));
+    }
     Q_EMIT changed();
+}
+
+int Language::separateFormatChanges() const
+{
+    int n = 0;
+    for (const auto &v : m_separateFormats)
+        if (v.toString() != m_formats)
+            n++;
+    return n;
+}
+
+void Language::setFormatKey(const QString &key, const QString &code)
+{
+    static const QStringList allowed{u"LC_TIME"_s, u"LC_NUMERIC"_s, u"LC_MONETARY"_s, u"LC_MEASUREMENT"_s, u"LC_PAPER"_s};
+    if (!allowed.contains(key))
+        return;
+    prepare(code, [=, this] {
+        auto g = file()->group(u"Formats"_s);
+        if (code == m_language && m_formats == m_language)
+            g.deleteEntry(key);
+        else
+            g.writeEntry(key, withEncoding(code));
+        m_error = file()->sync() ? QString() : tr("The settings couldn't be saved to the disk.");
+        load();
+    });
+}
+
+void Language::resetSeparateFormats()
+{
+    auto g = file()->group(u"Formats"_s);
+    for (const char *k : {"LC_TIME", "LC_NUMERIC", "LC_MONETARY", "LC_MEASUREMENT", "LC_PAPER"})
+        if (m_formats == m_language)
+            g.deleteEntry(k);
+        else
+            g.writeEntry(k, withEncoding(m_formats));
+    m_error = file()->sync() ? QString() : tr("The settings couldn't be saved to the disk.");
+    load();
 }
 
 void Language::loadSystem()
@@ -189,18 +232,22 @@ void Language::save(const QString &language, const QString &formats)
 {
     auto g = file()->group(u"Formats"_s);
     g.writeEntry("LANG", withEncoding(language));
-    for (const char *k : FormatKeys)
+    for (const char *k : FormatKeys) {
+        const QString key = QString::fromLatin1(k);
+        const QString cur = m_separateFormats.value(key).toString();
+        // Preserve individual overrides unless they previously matched the shared format region
+        if (!cur.isEmpty() && cur != m_formats)
+            continue;
         if (formats == language)
             g.deleteEntry(k);
         else
             g.writeEntry(k, withEncoding(formats));
+    }
     // Translations use short codes, only a few languages have country variants
     static const QStringList byCountry{u"pt_BR"_s, u"zh_CN"_s, u"zh_TW"_s, u"zh_HK"_s, u"en_GB"_s, u"en_US"_s};
     file()->group(u"Translations"_s).writeEntry("LANGUAGE", byCountry.contains(language) ? language : language.section(u'_', 0, 0));
     m_error = file()->sync() ? QString() : tr("The settings couldn't be saved to the disk.");
-    m_language = language;
-    m_formats = formats;
-    Q_EMIT changed();
+    load();
 }
 
 void Language::setSystem()

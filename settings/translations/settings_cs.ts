@@ -164,6 +164,106 @@
   <message><source>Pictures</source><translation>Obrázky</translation></message>
 </context>
 <context><name>WindowsPage</name>
+    <message>
+        <source>Restore defaults</source>
+        <translation>Obnovit výchozí</translation>
+    </message>
+    <message>
+        <source>Only current display</source>
+        <translation>Jen aktuální obrazovku</translation>
+    </message>
+    <message>
+        <source>Only current desktop</source>
+        <translation>Jen aktuální plochu</translation>
+    </message>
+    <message>
+        <source>All windows</source>
+        <translation>Všechna okna</translation>
+    </message>
+    <message>
+        <source>Which windows appear when you switch with Alt + Tab.</source>
+        <translation>Která okna se ukážou při přepínání klávesami Alt + Tab.</translation>
+    </message>
+    <message>
+        <source>Alt + Tab shows</source>
+        <translation>Alt + Tab ukazuje</translation>
+    </message>
+    <message>
+        <source>Switching windows</source>
+        <translation>Přepínání oken</translation>
+    </message>
+    <message>
+        <source>Hold Super and drag anywhere inside a window to move it.</source>
+        <translation>Podržením klávesy Super a tažením kdekoli v okně ho přesunete.</translation>
+    </message>
+    <message>
+        <source>Move window with Super + drag</source>
+        <translation>Přesouvat okno pomocí Super + tažení</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Zavřít</translation>
+    </message>
+    <message>
+        <source>Send to back</source>
+        <translation>Poslat dozadu</translation>
+    </message>
+    <message>
+        <source>Middle-click on title bar</source>
+        <translation>Prostřední klik na lištu okna</translation>
+    </message>
+    <message>
+        <source>Do nothing</source>
+        <translation>Nedělat nic</translation>
+    </message>
+    <message>
+        <source>Minimize</source>
+        <translation>Skrýt do panelu</translation>
+    </message>
+    <message>
+        <source>Maximize</source>
+        <translation>Zvětšit na obrazovku</translation>
+    </message>
+    <message>
+        <source>Double-click on title bar</source>
+        <translation>Dvojklik na lištu okna</translation>
+    </message>
+    <message>
+        <source>Brings the window under the pointer to the front after a moment.</source>
+        <translation>Po chvilce přenese okno pod myší do popředí.</translation>
+    </message>
+    <message>
+        <source>Raise window on hover</source>
+        <translation>Zvednout okno najetím</translation>
+    </message>
+    <message>
+        <source>Focus follows mouse</source>
+        <translation>Podle ukazatele myši</translation>
+    </message>
+    <message>
+        <source>Click to focus</source>
+        <translation>Kliknutím</translation>
+    </message>
+    <message>
+        <source>How a window becomes active.</source>
+        <translation>Jak se okno stane aktivním.</translation>
+    </message>
+    <message>
+        <source>Window focus</source>
+        <translation>Zaměření okna</translation>
+    </message>
+    <message>
+        <source>Focus and clicks</source>
+        <translation>Zaměření a klikání</translation>
+    </message>
+    <message>
+        <source>Changed: %1</source>
+        <translation>Změněno: %1</translation>
+    </message>
+    <message>
+        <source>Focus, title bar clicks and Alt + Tab</source>
+        <translation>Zaměření, klikání na záhlaví a Alt + Tab</translation>
+    </message>
   <message><source>Arranging windows</source><translation>Rozmístění oken</translation></message>
   <message><source>Snap to edges</source><translation>Přichytávat k okrajům</translation></message>
   <message><source>Drag a window to an edge or corner to fill that part of the screen.</source><translation>Okno přetažené ke kraji nebo do rohu vyplní tu část obrazovky.</translation></message>
@@ -719,6 +819,70 @@
     </message>
 </context>
 <context><name>LanguagePage</name>
+    <message>
+        <source>Paper size</source>
+        <translation>Formát papíru</translation>
+    </message>
+    <message>
+        <source>Units of measurement</source>
+        <translation>Jednotky měření</translation>
+    </message>
+    <message>
+        <source>Currency format</source>
+        <translation>Formát měny</translation>
+    </message>
+    <message>
+        <source>Numbers format</source>
+        <translation>Formát čísel</translation>
+    </message>
+    <message>
+        <source>Time format</source>
+        <translation>Formát času</translation>
+    </message>
+    <message>
+        <source>Separate formats</source>
+        <translation>Oddělené formáty</translation>
+    </message>
+    <message>
+        <source>Held keys, Caps Lock, special characters and separate formats</source>
+        <translation>Podržené klávesy, Caps Lock, zvláštní znaky a oddělené formáty</translation>
+    </message>
+    <message>
+        <source>Sunday</source>
+        <translation>Neděle</translation>
+    </message>
+    <message>
+        <source>Monday</source>
+        <translation>Pondělí</translation>
+    </message>
+    <message>
+        <source>Automatic (by region)</source>
+        <translation>Automaticky (podle oblasti)</translation>
+    </message>
+    <message>
+        <source>Applies to the calendar in the side panel and the Calendar app.</source>
+        <translation>Platí pro kalendář v bočním panelu i v aplikaci Kalendář.</translation>
+    </message>
+    <message>
+        <source>First day of week</source>
+        <translation>První den týdne</translation>
+    </message>
+    <message>
+        <source>12-hour (2:30 PM)</source>
+        <translation>12 hodin (2:30 PM)</translation>
+    </message>
+    <message>
+        <source>24-hour (14:30)</source>
+        <translation>24 hodin (14:30)</translation>
+    </message>
+    <message>
+        <source>Applies to the panel, side panel and desktop clock.</source>
+        <translation>Platí pro hodiny v panelu, bočním panelu i na ploše.</translation>
+    </message>
+    <message>
+        <source>Clock format</source>
+        <translation>Formát hodin</translation>
+    </message>
   <message><source>Language of the system</source><translation>Jazyk systému</translation></message>
   <message><source>Dates, numbers and currency</source><translation>Datum, čísla a měna</translation></message>
   <message><source>Add a layout</source><translation>Přidat rozložení</translation></message>
@@ -1040,6 +1204,58 @@
   <message><source>The change didn't work. Try it again.</source><translation>Změna se nepovedla. Zkuste to znovu.</translation></message>
 </context>
 <context><name>TextLookup</name>
+    <message>
+        <source>lc_paper a4 letter</source>
+        <translation>formát papíru a4 tisk lc_paper</translation>
+    </message>
+    <message>
+        <source>lc_measurement metric imperial</source>
+        <translation>jednotky metrické palce lc_measurement</translation>
+    </message>
+    <message>
+        <source>lc_monetary money currency</source>
+        <translation>formát měny peníze lc_monetary</translation>
+    </message>
+    <message>
+        <source>lc_numeric decimal separator</source>
+        <translation>formát čísel desetinná čárka lc_numeric</translation>
+    </message>
+    <message>
+        <source>lc_time date time format</source>
+        <translation>formát času data lc_time</translation>
+    </message>
+    <message>
+        <source>monday sunday calendar week</source>
+        <translation>pondělí neděle první den týdne kalendář</translation>
+    </message>
+    <message>
+        <source>12 24 hour am pm clock</source>
+        <translation>12 24 hodin hodiny čas</translation>
+    </message>
+    <message>
+        <source>task switcher desktop screen alt tab</source>
+        <translation>přepínač oken plocha obrazovka alt tab</translation>
+    </message>
+    <message>
+        <source>meta drag move window</source>
+        <translation>super tažení přesun okna</translation>
+    </message>
+    <message>
+        <source>titlebar lower close</source>
+        <translation>lišta okna prostřední klik zavřít dozadu</translation>
+    </message>
+    <message>
+        <source>titlebar maximize minimize</source>
+        <translation>lišta okna dvojklik zvětšit skrýt</translation>
+    </message>
+    <message>
+        <source>auto raise hover front</source>
+        <translation>zvednutí okna najetím popředí</translation>
+    </message>
+    <message>
+        <source>focus follows mouse click to focus active window</source>
+        <translation>zaměření okna myší aktivní okno</translation>
+    </message>
     <message>
         <source>left right balance audio hearing</source>
         <translation>vyvážení levý pravý zvuk sluch</translation>
@@ -2428,5 +2644,12 @@ Hesla a programy přenést nejdou. Pokud máte v prohlížeči ve Windows zapnut
 <message><source>The drives will be disconnected and the password forgotten. Nothing is deleted on the server.</source><translation>Disky se odpojí a heslo se zapomene. Na serveru se nic nesmaže.</translation></message>
 <message><source>Remove</source><translation>Odebrat</translation></message>
 <message><source>By ID %1, through the server&apos;s private network (ZeroTier). This computer stays in it until you remove the account.</source><translation>Podle ID %1, přes soukromou síť serveru (ZeroTier). Počítač v ní zůstává, dokud účet neodeberete.</translation></message>
+</context>
+<context>
+    <name>WindowBehavior</name>
+    <message>
+        <source>The change couldn't be saved. The disk may be full.</source>
+        <translation>Změnu se nepodařilo uložit. Možná je plný disk.</translation>
+    </message>
 </context>
 </TS>

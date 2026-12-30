@@ -8,7 +8,7 @@ find_package(KF6I18n REQUIRED)
 find_package(LayerShellQt REQUIRED)
 set(services)
 foreach(s network/network network/addresses network/internet network/profile network/vpn network/proxy network/protection account/secret account/accounts account/hello account/online account/welcome language/language
-        devices/pairing devices/bluetooth devices/computer devices/mice devices/power devices/accessibility devices/printing devices/printers devices/cleanup devices/message apps/notifiers apps/privacy apps/permissions apps/updates apps/system apps/backup intro/cinnamon apps/defaults apps/after-startup)
+        devices/pairing devices/bluetooth devices/computer devices/mice devices/power devices/accessibility devices/window-behavior devices/printing devices/printers devices/cleanup devices/message apps/notifiers apps/privacy apps/permissions apps/updates apps/system apps/backup intro/cinnamon apps/defaults apps/after-startup)
     list(APPEND services src/${s}.cpp src/${s}.h)
 endforeach()
 qt_add_executable(leven-settings src/main.cpp src/connection.cpp src/connection.h src/screens.cpp src/screens.h src/arrangement.cpp src/arrangement.h ${services})
