@@ -2014,7 +2014,7 @@
     </message>
     <message>
         <source>Shifts sound toward the left or right speaker.</source>
-        <translation>Posune zvuk víc do levého nebo pravého reproduktoru.</translation>
+        <translation>Posune zvuk doleva nebo doprava.</translation>
     </message>
     <message>
         <source>Sound balance</source>
