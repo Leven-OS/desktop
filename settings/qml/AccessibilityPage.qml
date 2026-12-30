@@ -71,6 +71,6 @@ SettingsPage {
         ChoiceRow { option: "stickyKeys"; label: qsTr("Press shortcuts one key at a time"); description: qsTr("Press Shift, Ctrl or Alt first, let go, then press the other key.") }
         ChoiceRow { option: "slowKeys"; label: qsTr("Ignore short presses"); description: qsTr("A key works only when you hold it for a moment. Helps with shaky hands.") }
         ChoiceRow { option: "bounceKeys"; label: qsTr("Ignore repeated presses"); description: qsTr("Pressing the same key twice in a row by accident counts once.") }
-        ChoiceRow { option: "virtualKeyboard"; label: qsTr("On-screen keyboard"); description: qsTr("Shows a keyboard on the screen for touch or mouse typing.") }
+        ChoiceRow { option: "virtualKeyboard"; label: qsTr("On-screen keyboard"); description: qsTr("Appears when you tap a text field on a touch screen.") }
     }
 }

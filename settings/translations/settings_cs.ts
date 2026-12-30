@@ -1948,6 +1948,7 @@
         <source>custom shortcut launch command hotkey</source>
         <translation>vlastní zkratka spustit program příkaz</translation>
     </message>
+  <message><source>how long notification stays</source><translation>jak dlouho oznámení zmizí doba</translation></message>
 </context>
 <context><name>AfterStartup</name>
   <message><source>The change couldn't be saved to the disk.</source><translation>Změnu se nepodařilo uložit na disk.</translation></message>
@@ -2441,6 +2442,7 @@
         <source>Shows a keyboard on the screen for touch or mouse typing.</source>
         <translation>Zobrazí klávesnici na obrazovce pro dotyk nebo myš.</translation>
     </message>
+  <message><source>Appears when you tap a text field on a touch screen.</source><translation>Objeví se, když na dotykové obrazovce klepnete do textového pole.</translation></message>
 </context>
 <context><name>PrintersPage</name>
   <message><source>Ready</source><translation>Připravená</translation></message>
@@ -2696,6 +2698,9 @@
   <message><source>Who may send notifications</source><translation>Kdo smí posílat oznámení</translation></message>
   <message><source>No app has sent a notification yet.</source><translation>Zatím žádná aplikace oznámení neposlala.</translation></message>
   <message><source>Each one shows up here after its first notification.</source><translation>Každá se tu objeví po svém prvním oznámení.</translation></message>
+  <message><source>How long a notification stays</source><translation>Jak dlouho zůstane oznámení vidět</translation></message>
+  <message><source>Then it waits in the list.</source><translation>Pak počká v seznamu.</translation></message>
+  <message><source>%1 s</source><translation>%1 s</translation></message>
 </context>
 <context><name>ColorSelection</name>
   <message><source>Color</source><translation>Barva</translation></message>

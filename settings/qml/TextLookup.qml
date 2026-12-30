@@ -181,6 +181,7 @@ QtObject {
         { page: "ports", label: qsTranslate("PortsPage", "Share a folder"), words: qsTr("samba smb network share folder") },
         { page: "mouse", label: qsTranslate("MousePage", "Double-click speed"), words: qsTr("double click interval mouse") },
         { page: "mouse", label: qsTranslate("MousePage", "Open files with a single click"), words: qsTr("single click double click") },
+        { page: "notification", label: qsTranslate("NotificationPage", "How long a notification stays"), words: qsTr("how long notification stays") },
         { page: "power", label: qsTranslate("PowerPage", "Lock after waking from sleep"), words: qsTr("lock resume suspend password") },
         { page: "power", label: qsTranslate("PowerPage", "Dim display before turning off"), words: qsTr("dim idle screen power") },
         { page: "power", label: qsTranslate("PowerPage", "Keyboard backlight"), words: qsTr("keyboard light backlight brightness") },
