@@ -234,10 +234,11 @@ void Shortcuts::resetShortcut(const QString &id)
 
 void Shortcuts::resetAll()
 {
-    for (const auto &entry : std::as_const(m_list))
+    // Each reset reloads both lists, so walk copies
+    const QVariantList list = m_list, custom = m_custom;
+    for (const auto &entry : list)
         if (const auto map = entry.toMap(); map.value(u"changed"_s).toBool())
             resetShortcut(map.value(u"id"_s).toString());
-    const QVariantList custom = m_custom;
     for (const auto &entry : custom)
         removeCustom(entry.toMap().value(u"id"_s).toString());
 }
@@ -263,8 +264,13 @@ void Shortcuts::addCustom(const QString &name, const QString &command, const QSt
     }
     const QStringList action{component, u"_launch"_s, name.trimmed(), name.trimmed()};
     ask(u"doRegister"_s, {action});
-    if (release(keyOf(canonical), action))
-        assign(action, {{{keyOf(canonical), 0, 0, 0}}});
+    // The service only takes keys for a new action as its owner: present, not loaded from the file
+    if (release(keyOf(canonical), action)) {
+        const QList<Chord> keys{{{keyOf(canonical), 0, 0, 0}}};
+        const QDBusMessage reply = ask(u"setShortcutKeys"_s, {action, QVariant::fromValue(keys), uint(2 | 4)});
+        if (reply.type() == QDBusMessage::ErrorMessage)
+            m_error = tr("The shortcut couldn't be saved.") + u' ' + reply.errorMessage();
+    }
     reload();
 }
 
