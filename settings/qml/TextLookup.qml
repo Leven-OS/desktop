@@ -191,6 +191,7 @@ QtObject {
         { page: "account", label: qsTranslate("AccountPage", "Fingerprint sign-in"), words: qsTr("fingerprint fprintd biometric") },
         { page: "computer", label: qsTranslate("ComputerPage", "When a drive is plugged in"), words: qsTr("usb drive flash automount open") },
         { page: "computer", label: qsTranslate("ComputerPage", "Restart into firmware setup (UEFI)"), words: qsTr("bios uefi firmware setup") },
+        { page: "language", label: qsTranslate("ShortcutsView", "Run a program with a shortcut"), words: qsTr("own shortcut start program") },
         { page: "language", label: qsTranslate("LanguagePage", "Keyboard shortcuts"), words: qsTr("hotkeys keybindings shortcuts list") },
         { page: "language", label: qsTranslate("LanguagePage", "Edit keyboard shortcuts"), words: qsTr("custom shortcut launch command hotkey") }]
 

@@ -1227,6 +1227,7 @@
     </message>
   <message><source>Which keys open and do what.</source><translation>Které klávesy co otevírají a dělají.</translation></message>
   <message><source>Change system shortcuts or add one that starts a program.</source><translation>Změňte zkratky systému nebo přidejte vlastní, která spustí program.</translation></message>
+  <message><source>Run a program with a shortcut</source><translation>Spustit program zkratkou</translation></message>
 </context>
 <context><name>TimePage</name>
   <message><source>Time zone</source><translation>Časové pásmo</translation></message>
@@ -1949,6 +1950,7 @@
         <translation>vlastní zkratka spustit program příkaz</translation>
     </message>
   <message><source>how long notification stays</source><translation>jak dlouho oznámení zmizí doba</translation></message>
+  <message><source>own shortcut start program</source><translation>vlastní zkratka spustit program</translation></message>
 </context>
 <context><name>AfterStartup</name>
   <message><source>The change couldn't be saved to the disk.</source><translation>Změnu se nepodařilo uložit na disk.</translation></message>

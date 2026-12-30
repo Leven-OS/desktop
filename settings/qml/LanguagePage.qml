@@ -11,7 +11,8 @@ SettingsPage {
     parts: ({ more: qsTr("More options"), shortcuts: qsTr("Keyboard shortcuts"), editShortcuts: qsTr("Edit keyboard shortcuts") })
     whereToSearch: ({ [qsTr("Repeat a held key")]: "more", [qsTr("Num Lock after starting")]: "more", [qsTr("Caps Lock key")]: "more", [qsTr("Key for special characters")]: "more",
                       [qsTr("Time format")]: "more", [qsTr("Numbers format")]: "more", [qsTr("Currency format")]: "more", [qsTr("Units of measurement")]: "more", [qsTr("Paper size")]: "more",
-                      [qsTr("Keyboard shortcuts")]: "shortcuts", [qsTr("Edit keyboard shortcuts")]: "editShortcuts" })
+                      [qsTr("Keyboard shortcuts")]: "shortcuts", [qsTr("Edit keyboard shortcuts")]: "editShortcuts",
+                      [qsTr("Run a program with a shortcut")]: "editShortcuts" })
     parentPart: cast === "editShortcuts" ? "more" : ""
     readonly property int moreChanges: Keyboard.typingChanges + Language.separateFormatChanges + Shortcuts.changedCount
     readonly property var typing: Keyboard.typing
