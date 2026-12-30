@@ -55,14 +55,16 @@ static QStringList owner(int key) { return QDBusReply<QStringList>(ask(u"action"
 
 struct Known {
     QString component, action, label;
+    // Set where the system registers the combination without a default
+    int fixed = 0;
 };
 
 static QList<Known> known()
 {
-    const QString shell = QStringLiteral(PROJECT_ID ".shell.desktop");
+    const QString shell = QStringLiteral(PROJECT_ID);
     return {
         {shell, u"menu"_s, Shortcuts::tr("Open main menu")},
-        {u"kwin"_s, u"Prostredi Prehled"_s, Shortcuts::tr("Overview of windows and desktops")},
+        {u"kwin"_s, u"Prostredi Prehled"_s, Shortcuts::tr("Overview of windows and desktops"), (Qt::META | Qt::Key_Tab).toCombined()},
         {u"kwin"_s, u"Walk Through Windows"_s, Shortcuts::tr("Switch window")},
         {shell, u"files"_s, Shortcuts::tr("Open Files")},
         {shell, u"settings"_s, Shortcuts::tr("Open Settings")},
@@ -90,6 +92,18 @@ static QStringList actionOf(const QString &id)
     return {component, action, component, action};
 }
 
+// The combinations an action returns to, without those the system gives to another one
+static QList<Chord> usualOf(const QString &id)
+{
+    QList<Chord> usual = keysOf(u"defaultShortcutKeys"_s, actionOf(id));
+    for (const Known &k : known())
+        if (k.fixed && k.component + u'/' + k.action != id)
+            usual.removeIf([&k](const Chord &c) { return c.keys.value(0) == k.fixed; });
+        else if (k.fixed && usual.isEmpty())
+            usual = {{{k.fixed, 0, 0, 0}}};
+    return usual;
+}
+
 Shortcuts::Shortcuts(QObject *parent) : QObject(parent)
 {
     qDBusRegisterMetaType<Chord>();
@@ -102,11 +116,13 @@ void Shortcuts::reload()
     m_list.clear();
     for (const Known &k : known()) {
         const QString id = k.component + u'/' + k.action;
-        const QList<Chord> usual = keysOf(u"defaultShortcutKeys"_s, actionOf(id)), now = keysOf(u"shortcutKeys"_s, actionOf(id));
+        const QList<Chord> usual = usualOf(id), now = keysOf(u"shortcutKeys"_s, actionOf(id));
         // Nothing is listed for a part of the system that is not running
         if (usual.isEmpty() && now.isEmpty())
             continue;
-        m_list << QVariantMap{{u"id"_s, id}, {u"label"_s, k.label}, {u"key"_s, shown(now)}, {u"changed"_s, shown(now) != shown(usual)}};
+        const bool kept = now.isEmpty() ? usual.isEmpty()
+            : std::any_of(usual.begin(), usual.end(), [&now](const Chord &c) { return c.keys.value(0) == now.first().keys.value(0); });
+        m_list << QVariantMap{{u"id"_s, id}, {u"label"_s, k.label}, {u"key"_s, shown(now)}, {u"changed"_s, !kept}};
     }
     m_custom.clear();
     const QDir folder(customFolder());
@@ -209,7 +225,7 @@ void Shortcuts::resetShortcut(const QString &id)
 {
     m_error.clear();
     const QStringList action = actionOf(id);
-    const QList<Chord> usual = keysOf(u"defaultShortcutKeys"_s, action);
+    const QList<Chord> usual = usualOf(id);
     for (const Chord &c : usual)
         release(c.keys.value(0), action);
     assign(action, usual);
