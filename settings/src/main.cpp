@@ -7,6 +7,7 @@
 #include "apps/defaults.h"
 #include "language/time.h"
 #include "language/language.h"
+#include "language/shortcuts.h"
 #include "language/keyboard.h"
 #include "settings.h"
 #include "screens.h"
@@ -103,6 +104,7 @@ int main(int argc, char **argv)
     expose<Online>("Online");
     expose<Welcome>("Welcome");
     expose<Language>("Language");
+    expose<Shortcuts>("Shortcuts");
     expose<Keyboard>("Keyboard");
     expose<Cas>("Cas");
     expose<Bluetooth>("Bluetooth");

@@ -7,7 +7,7 @@ find_package(ICU REQUIRED COMPONENTS uc i18n)
 find_package(KF6I18n REQUIRED)
 find_package(LayerShellQt REQUIRED)
 set(services)
-foreach(s network/network network/addresses network/internet network/profile network/vpn network/proxy network/protection account/secret account/accounts account/hello account/online account/welcome language/language
+foreach(s network/network network/addresses network/internet network/profile network/vpn network/proxy network/protection account/secret account/accounts account/hello account/online account/welcome language/language language/shortcuts language/shortcuts
         devices/pairing devices/bluetooth devices/computer devices/mice devices/power devices/accessibility devices/window-behavior devices/printing devices/printers devices/cleanup devices/message apps/notifiers apps/privacy apps/permissions apps/updates apps/system apps/backup intro/cinnamon apps/defaults apps/after-startup)
     list(APPEND services src/${s}.cpp src/${s}.h)
 endforeach()
