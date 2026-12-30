@@ -17,6 +17,7 @@ Depends: ${shlibs:Depends}, ${misc:Depends}, leven-design (>= 26.12), qml6-modul
  qml6-module-org-kde-kirigami, qml6-module-org-kde-pipewire, baloo6, libkf6service-bin, pipewire, pipewire-pulse, pipewire-bin, wireplumber,
  network-manager, pkexec, dconf-cli, udisks2, upower, locales, xkb-data, pci.ids, plasma-desktop-data,
  gvfs-backends, gvfs-fuse, libglib2.0-bin, iproute2,
+ libkf6kcmutils-bin, fprintd, libpam-fprintd, bolt, maliit-keyboard, samba, krdp,
 Recommends: leven-greeter, orca, bluez, cups, firewalld, power-profiles-daemon, leven-zerotier-one
 Description: Desktop environment: panel, menu, desktop, windows, lock screen and Settings
  Desktop environment on top of KWin and Plasma services. On the login screen it

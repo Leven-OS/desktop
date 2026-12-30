@@ -173,7 +173,27 @@ QtObject {
         { page: "computer", label: qsTranslate("DiskSpace", "Can be cleaned up"), words: qsTr("clean cache trash space delete") },
         { page: "computer", label: qsTranslate("ComputerPage", "Report for a helper"), words: qsTr("help error problem log crash") },
         { page: "computer", label: qsTranslate("ComputerPage", "Disk space"), words: qsTr("free full") },
-        { page: "computer", label: qsTranslate("ComputerPage", "Versions"), words: "linux kernel qt" }]
+        { page: "computer", label: qsTranslate("ComputerPage", "Versions"), words: "linux kernel qt" },
+        { page: "design", label: qsTranslate("DesignPage", "Wallpaper placement"), words: qsTr("wallpaper fit fill center tile stretch") },
+        { page: "screen", label: qsTranslate("ScreenPage", "Variable refresh rate"), words: qsTr("vrr freesync gsync variable refresh rate") },
+        { page: "screen", label: qsTranslate("ScreenPage", "HDR"), words: qsTr("high dynamic range hdr") },
+        { page: "screen", label: qsTranslate("ScreenPage", "Color profile"), words: qsTr("icc color profile calibration") },
+        { page: "ports", label: qsTranslate("PortsPage", "Share a folder"), words: qsTr("samba smb network share folder") },
+        { page: "mouse", label: qsTranslate("MousePage", "Double-click speed"), words: qsTr("double click interval mouse") },
+        { page: "mouse", label: qsTranslate("MousePage", "Open files with a single click"), words: qsTr("single click double click") },
+        { page: "notification", label: qsTranslate("NotificationPage", "How long a notification stays"), words: qsTr("how long notification stays") },
+        { page: "power", label: qsTranslate("PowerPage", "Lock after waking from sleep"), words: qsTr("lock resume suspend password") },
+        { page: "power", label: qsTranslate("PowerPage", "Dim display before turning off"), words: qsTr("dim idle screen power") },
+        { page: "power", label: qsTranslate("PowerPage", "Keyboard backlight"), words: qsTr("keyboard light backlight brightness") },
+        { page: "printers", label: qsTranslate("PrintersPage", "Add a printer by address"), words: qsTr("add printer ipp network manual") },
+        { page: "accessibility", label: qsTranslate("AccessibilityPage", "Visual alert instead of sound"), words: qsTr("visual bell flash deaf") },
+        { page: "accessibility", label: qsTranslate("AccessibilityPage", "On-screen keyboard"), words: qsTr("virtual keyboard touch") },
+        { page: "account", label: qsTranslate("AccountPage", "Fingerprint sign-in"), words: qsTr("fingerprint fprintd biometric") },
+        { page: "computer", label: qsTranslate("ComputerPage", "When a drive is plugged in"), words: qsTr("usb drive flash automount open") },
+        { page: "computer", label: qsTranslate("ComputerPage", "Restart into firmware setup (UEFI)"), words: qsTr("bios uefi firmware setup") },
+        { page: "language", label: qsTranslate("ShortcutsView", "Run a program with a shortcut"), words: qsTr("own shortcut start program") },
+        { page: "language", label: qsTranslate("LanguagePage", "Keyboard shortcuts"), words: qsTr("hotkeys keybindings shortcuts list") },
+        { page: "language", label: qsTranslate("LanguagePage", "Edit keyboard shortcuts"), words: qsTr("custom shortcut launch command hotkey") }]
 
     function find(query) {
         const everything = pages.concat(options), order = v => Searching.matches(v.label, query) ? 0 : 1

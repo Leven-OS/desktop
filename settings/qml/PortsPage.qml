@@ -1,6 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Leven OS contributors
 // SPDX-License-Identifier: GPL-3.0-or-later
 import QtQuick
+import QtQuick.Dialogs
 import Design
 import SettingsApp.Core
 
@@ -76,6 +77,49 @@ SettingsPage {
             }
         }
         Explanation { headline: qsTr("Does somebody need to connect from the internet?"); text: qsTr("Then the port has to be opened on your router too. Its address is usually in the details of your network on the Internet page as Router.") }
+    }
+    Column {
+        width: parent.width
+        Group {
+            visible: SystemExtras.hasSharing
+            label: qsTr("Folders shared with Windows")
+            Notice { text: SystemExtras.error; onClosed: SystemExtras.closeError() }
+            Repeater {
+                model: SystemExtras.shares.length
+                delegate: CardRow {
+                    id: shareRow
+                    required property int index
+                    readonly property var details: SystemExtras.shares[index] ?? ({})
+                    label: details.name ?? ""; description: qsTr("On the other computer: %1").arg(SystemExtras.address + "\\" + (details.name ?? ""))
+                    IconButton { enabled: !SystemExtras.sharingBusy; character: "trash"; hintLabel: qsTr("Stop sharing %1").arg(shareRow.label); onTapped: SystemExtras.removeShare(shareRow.details.name) }
+                }
+            }
+            CardRow {
+                label: qsTr("Share a folder"); description: qsTr("Computers on your home network open it with your name %1 and a password you choose.").arg(SystemExtras.user)
+                TextButton { enabled: !SystemExtras.sharingBusy; text: qsTr("Share…"); onTapped: sharedFolder.open() }
+            }
+        }
+        KdeLinks {
+            links: [
+                { id: "kcm_krdpserver", label: qsTr("Remote desktop"), description: qsTr("See and control this computer from another one. Off until you set it up.") },
+            ]
+        }
+    }
+
+    FolderDialog { id: sharedFolder; title: qsTr("Choose a folder to share"); onAccepted: { shareForm.folder = selectedFolder; shareForm.open_up() } }
+    Form {
+        id: shareForm
+        property url folder
+        headline: qsTr("Share %1").arg(decodeURIComponent(folder.toString().split("/").pop()))
+        text: qsTr("Choose a password that the other computer will ask for. It is used for all your shared folders.")
+        confirmButton: qsTr("Share"); canConfirm: sharePassword.text.length >= 4
+        onOpened: { sharePassword.text = ""; writable.checked = false; sharePassword.takeFocus() }
+        onConfirmed: { SystemExtras.addShare(folder, sharePassword.text, writable.checked); sharePassword.text = "" }
+        Column {
+            x: Tokens.space5; width: parent.width - 2 * x; spacing: Tokens.space2
+            PasswordField { id: sharePassword; width: parent.width; hint: qsTr("Password, at least 4 characters"); onConfirmed: if (shareForm.canConfirm) shareForm.confirm(); onCancelled: shareForm.closeUp() }
+            SwitcherRow { id: writable; property bool checked; width: parent.width; label: qsTr("Others may change files"); is_on: checked; onChange: yes => checked = yes }
+        }
     }
 
     Form {

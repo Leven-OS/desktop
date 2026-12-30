@@ -25,6 +25,7 @@ public:
     Q_INVOKABLE void load();
     Q_INVOKABLE void setDefault(const QString &id);
     Q_INVOKABLE void tryOut(const QString &id);
+    Q_INVOKABLE void addManual(const QString &name, const QString &uri);
     Q_INVOKABLE void cancel(const QString &job);
     Q_INVOKABLE void closeError() { m_error.clear(); Q_EMIT changed(); }
 Q_SIGNALS:

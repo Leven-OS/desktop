@@ -60,16 +60,16 @@ struct Screens::Listeners {
         .uuid = [](void *d, kde_output_device_v2 *, const char *j) { o(d)->uuid = QString::fromUtf8(j); },
         .serial_number = nothing,
         .eisa_id = nothing,
-        .capabilities = nothing,
+        .capabilities = [](void *d, kde_output_device_v2 *, uint32_t flags) { o(d)->capabilities = flags; },
         .overscan = nothing,
-        .vrr_policy = nothing,
+        .vrr_policy = [](void *d, kde_output_device_v2 *, uint32_t policy) { o(d)->vrrPolicy = policy; },
         .rgb_range = nothing,
         .name = [](void *d, kde_output_device_v2 *, const char *j) { o(d)->connector = QString::fromUtf8(j); },
-        .high_dynamic_range = nothing,
+        .high_dynamic_range = [](void *d, kde_output_device_v2 *, uint32_t enabled) { o(d)->hdr = enabled; },
         .sdr_brightness = nothing,
         .wide_color_gamut = nothing,
         .auto_rotate_policy = nothing,
-        .icc_profile_path = nothing,
+        .icc_profile_path = [](void *d, kde_output_device_v2 *, const char *path) { o(d)->iccProfile = QString::fromUtf8(path); },
         .brightness_metadata = nothing,
         .brightness_overrides = nothing,
         .sdr_gamut_wideness = nothing,
@@ -231,9 +231,41 @@ QVariantList Screens::list() const
         s << QVariantMap{{u"id"_s, ob->id}, {u"label"_s, ob->label.isEmpty() ? ob->connector : ob->label}, {u"isOn"_s, ob->isOn}, {u"main"_s, first == ob.get()},
                          {u"breadth"_s, v.width()}, {u"tallness"_s, v.height()}, {u"scaleFactor"_s, ted}, {u"options"_s, options}, {u"resolution"_s, resolution}, {u"frequency"_s, allFrequencies},
                          {u"hz"_s, QString::number(qRound(frequency / 1000.0))}, {u"number"_s, int(s.size()) + 1}, {u"connector"_s, ob->connector},
-                         {u"turn"_s, ob->turn_angle % 4}, {u"x"_s, ob->spot.x()}, {u"y"_s, ob->spot.y()}, {u"areaWidth"_s, area.width()}, {u"areaHeight"_s, area.height()}};
+                         {u"turn"_s, ob->turn_angle % 4}, {u"x"_s, ob->spot.x()}, {u"y"_s, ob->spot.y()}, {u"areaWidth"_s, area.width()}, {u"areaHeight"_s, area.height()},
+                         {u"supportsVrr"_s, (ob->capabilities & KDE_OUTPUT_DEVICE_V2_CAPABILITY_VRR) != 0}, {u"vrrPolicy"_s, int(ob->vrrPolicy)},
+                         {u"supportsHdr"_s, (ob->capabilities & KDE_OUTPUT_DEVICE_V2_CAPABILITY_HIGH_DYNAMIC_RANGE) != 0}, {u"hdr"_s, ob->hdr},
+                         {u"supportsIcc"_s, (ob->capabilities & KDE_OUTPUT_DEVICE_V2_CAPABILITY_ICC_PROFILE) != 0}, {u"iccProfile"_s, ob->iccProfile}};
     }
     return s;
+}
+
+void Screens::setVrrPolicy(uint id, int policy)
+{
+    if (const auto *o = find(id); o && uint32_t(policy) != o->vrrPolicy)
+        apply([&](auto *k) { kde_output_configuration_v2_set_vrr_policy(k, o->devices, uint32_t(policy)); });
+}
+
+void Screens::setHdr(uint id, bool yes)
+{
+    // A display that cannot show it could stay black, so the change has to be confirmed
+    if (const auto *o = find(id); o && yes != o->hdr)
+        proved(true, [&](auto *k) {
+            kde_output_configuration_v2_set_high_dynamic_range(k, o->devices, yes);
+            kde_output_configuration_v2_set_wide_color_gamut(k, o->devices, yes);
+        });
+}
+
+void Screens::setIccProfile(uint id, const QUrl &file)
+{
+    const auto *o = find(id);
+    if (!o || !m_management)
+        return;
+    const QByteArray path = file.toLocalFile().toUtf8();
+    apply([&](auto *k) {
+        kde_output_configuration_v2_set_icc_profile_path(k, o->devices, path.constData());
+        if (kde_output_management_v2_get_version(m_management) >= KDE_OUTPUT_CONFIGURATION_V2_SET_COLOR_PROFILE_SOURCE_SINCE_VERSION)
+            kde_output_configuration_v2_set_color_profile_source(k, o->devices, path.isEmpty() ? KDE_OUTPUT_CONFIGURATION_V2_COLOR_PROFILE_SOURCE_SRGB : KDE_OUTPUT_CONFIGURATION_V2_COLOR_PROFILE_SOURCE_ICC);
+    });
 }
 
 void Screens::proved(bool confirmButton, const std::function<void(kde_output_configuration_v2 *)> &co)

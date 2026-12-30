@@ -28,6 +28,12 @@ SettingsPage {
             label: qsTr("Only a thin strip"); description: qsTr("Notifications and progress don't open by themselves. Hold the pointer at the top edge to see them. Alarms always open.")
             is_on: Settings.islandStrip; onChange: yes => Settings.apply("islandStrip", yes)
         }
+        SelectionRow {
+            width: page.contentBreadth
+            label: qsTr("How long a notification stays"); description: qsTr("Then it waits in the list.")
+            entries: [3, 6, 10, 15, 30].map(s => ({ id: String(s), label: qsTr("%1 s").arg(s) }))
+            picked: String(Settings.notificationTimeout); onChosenCount: id => Settings.apply("notificationTimeout", Number(id))
+        }
     }
     Group {
         visible: page.app.length > 0

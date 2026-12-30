@@ -17,7 +17,33 @@ Mice::Mice(QObject *parent) : QObject(parent)
     s.connect(KWin, Root, Administrator, u"deviceAdded"_s, this, SLOT(load()));
     s.connect(KWin, Root, Administrator, u"deviceRemoved"_s, this, SLOT(load()));
     m_middleClickPaste = KSharedConfig::openConfig(u"kwinrc"_s, KConfig::NoGlobals)->group(u"Wayland"_s).readEntry("EnablePrimarySelection", true);
+    const auto kde = KSharedConfig::openConfig(u"kdeglobals"_s, KConfig::NoGlobals)->group(u"KDE"_s);
+    m_doubleClickInterval = kde.readEntry("DoubleClickInterval", 400);
+    m_singleClick = kde.readEntry("SingleClick", false);
     load();
+}
+
+void Mice::setDoubleClickInterval(int ms)
+{
+    const int v = qBound(100, ms, 1200);
+    if (m_doubleClickInterval == v)
+        return;
+    auto cfg = KSharedConfig::openConfig(u"kdeglobals"_s, KConfig::NoGlobals);
+    cfg->group(u"KDE"_s).writeEntry("DoubleClickInterval", v);
+    cfg->sync();
+    m_doubleClickInterval = v;
+    Q_EMIT changed();
+}
+
+void Mice::setSingleClick(bool yes)
+{
+    if (m_singleClick == yes)
+        return;
+    auto cfg = KSharedConfig::openConfig(u"kdeglobals"_s, KConfig::NoGlobals);
+    cfg->group(u"KDE"_s).writeEntry("SingleClick", yes);
+    cfg->sync();
+    m_singleClick = yes;
+    Q_EMIT changed();
 }
 
 void Mice::setMiddleClickPaste(bool yes)

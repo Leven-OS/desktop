@@ -8,10 +8,13 @@ import SettingsApp.Core
 SettingsPage {
     id: page
     canRestoreLook: false
-    parts: ({ more: qsTr("More options") })
+    parts: ({ more: qsTr("More options"), shortcuts: qsTr("Keyboard shortcuts"), editShortcuts: qsTr("Edit keyboard shortcuts") })
     whereToSearch: ({ [qsTr("Repeat a held key")]: "more", [qsTr("Num Lock after starting")]: "more", [qsTr("Caps Lock key")]: "more", [qsTr("Key for special characters")]: "more",
-                      [qsTr("Time format")]: "more", [qsTr("Numbers format")]: "more", [qsTr("Currency format")]: "more", [qsTr("Units of measurement")]: "more", [qsTr("Paper size")]: "more" })
-    readonly property int moreChanges: Keyboard.typingChanges + Language.separateFormatChanges
+                      [qsTr("Time format")]: "more", [qsTr("Numbers format")]: "more", [qsTr("Currency format")]: "more", [qsTr("Units of measurement")]: "more", [qsTr("Paper size")]: "more",
+                      [qsTr("Keyboard shortcuts")]: "shortcuts", [qsTr("Edit keyboard shortcuts")]: "editShortcuts",
+                      [qsTr("Run a program with a shortcut")]: "editShortcuts" })
+    parentPart: cast === "editShortcuts" ? "more" : ""
+    readonly property int moreChanges: Keyboard.typingChanges + Language.separateFormatChanges + Shortcuts.changedCount
     readonly property var typing: Keyboard.typing
     readonly property var languageOffer: Language.languages.map(j => ({ id: j.id, label: j.label, description: j.finished ? j.description : qsTr("will be downloaded") }))
     readonly property var hotkeys: [
@@ -85,6 +88,10 @@ SettingsPage {
                 label: qsTr("Keyboard of the sign-in screen"); description: Keyboard.systemIsSame ? qsTr("Has the same layouts.") : qsTr("Has different layouts. The password could come out differently there.")
                 TextButton { visible: !Keyboard.systemIsSame; text: qsTr("Use the same layouts"); onTapped: Keyboard.setSystem() }
             }
+            CardRow {
+                label: qsTr("Keyboard shortcuts"); description: qsTr("Which keys open and do what."); further: true
+                onTapped: page.cast = "shortcuts"
+            }
         }
         Group {
             CardRow {
@@ -144,16 +151,25 @@ SettingsPage {
             SelectionRow { label: qsTr("Units of measurement"); enabled: !Language.working && entries.length > 0; entries: page.languageOffer; picked: Language.separateFormats.LC_MEASUREMENT ?? Language.formats; valueTitle: Language.label(picked); onChosenCount: id => Language.setFormatKey("LC_MEASUREMENT", id) }
             SelectionRow { label: qsTr("Paper size"); enabled: !Language.working && entries.length > 0; entries: page.languageOffer; picked: Language.separateFormats.LC_PAPER ?? Language.formats; valueTitle: Language.label(picked); onChosenCount: id => Language.setFormatKey("LC_PAPER", id) }
         }
+        Group {
+            label: qsTr("Shortcuts")
+            CardRow {
+                label: qsTr("Edit keyboard shortcuts"); description: qsTr("Change system shortcuts or add one that starts a program."); further: true
+                value: Shortcuts.changedCount ? qsTr("Changed: %1").arg(Shortcuts.changedCount) : qsTr("Default")
+                onTapped: page.cast = "editShortcuts"
+            }
+        }
         KdeLinks {
             links: [
-                { id: "kcm_keys", label: qsTr("Keyboard shortcuts"), description: qsTr("View and change system shortcuts.") },
                 { id: "kcmspellchecking", label: qsTr("Spell checking"), description: qsTr("Languages and dictionary options.") },
             ]
         }
         Item {
             visible: page.moreChanges > 0; width: parent.width; height: restoreButton.height + Tokens.space3
-            TextButton { id: restoreButton; anchors.bottom: parent.bottom; character: "back"; text: qsTr("Restore defaults"); onTapped: { Keyboard.restoreTyping(); Language.resetSeparateFormats() } }
+            TextButton { id: restoreButton; anchors.bottom: parent.bottom; character: "back"; text: qsTr("Restore defaults"); onTapped: { Keyboard.restoreTyping(); Language.resetSeparateFormats(); Shortcuts.resetAll() } }
         }
     }
+    Loader { width: parent.width; active: page.cast === "shortcuts"; visible: active; sourceComponent: ShortcutsView { width: page.contentBreadth; editable: false } }
+    Loader { width: parent.width; active: page.cast === "editShortcuts"; visible: active; sourceComponent: ShortcutsView { width: page.contentBreadth; editable: true } }
     SelectionList { id: layoutList; headline: qsTr("Add a layout"); entries: Keyboard.allLayouts; onChosenCount: id => Keyboard.add(id) }
 }

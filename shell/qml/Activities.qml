@@ -71,7 +71,7 @@ QtObject {
             property bool seen: false
             readonly property bool quiet: (Settings.doNotDisturb || Picture.who.length > 0) && !urgent
             isValid: !prior && !quiet
-            fontWeight: seen ? 60 : 80; isLarge: !seen; forTime: seen ? 0 : 6000
+            fontWeight: seen ? 60 : 80; isLarge: !seen; forTime: seen ? 0 : Settings.notificationTimeout * 1000
             icon: model.image || model.iconName || model.applicationIconName || "preferences-desktop-notification"
             headline: model.summary || model.applicationName || ""
             text: { const t = String(model.body || "").replace(/<br\s*\/?>/gi, " ").replace(/<[^>]*>/g, "").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, "\"").replace(/&amp;/g, "&").replace(/\s+/g, " ").trim(); return older.length ? qsTr("%n more", "", older.length) + " · " + t : t }

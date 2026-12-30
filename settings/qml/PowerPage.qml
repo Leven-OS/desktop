@@ -68,10 +68,29 @@ SettingsPage {
         label: qsTr("On battery")
         Duration { option: "Battery/screen"; label: qsTr("Turn off the display") }
         Duration { visible: Power.canSuspend; option: "Battery/suspend"; label: qsTr("Put the computer to sleep"); minutes: [5, 10, 15, 30, 60, 120] }
+        SliderRow {
+            visible: Power.hasKeyboardBacklight; width: page.contentBreadth
+            label: qsTr("Keyboard backlight")
+            sliderBar { withoutDefault: true; step: 10; value: Power.keyboardBacklight }
+            valueText: qsTr("%1 %").arg(Power.keyboardBacklight)
+            onChange: h => Power.setKeyboardBacklight(h)
+        }
     }
     Group {
         label: qsTr("Security")
         Duration { option: "lock"; label: qsTr("Lock the screen when not in use") }
+        SwitcherRow {
+            width: page.contentBreadth
+            label: qsTr("Lock after waking from sleep")
+            is_on: (Power.options.lockOnResume ?? 1) !== 0
+            onChange: yes => Power.apply("lockOnResume", yes ? 1 : 0)
+        }
+        SwitcherRow {
+            visible: Power.is_running; width: page.contentBreadth
+            label: qsTr("Dim display before turning off")
+            is_on: (Power.options.dimIdle ?? 1) !== 0
+            onChange: yes => Power.apply("dimIdle", yes ? 1 : 0)
+        }
     }
     Group {
         visible: Power.is_running
