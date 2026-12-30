@@ -65,6 +65,7 @@ QtObject {
         { page: "screen", label: qsTranslate("ScreenPage", "Orientation"), words: qsTr("rotate portrait landscape turn") },
         { page: "screen", label: qsTranslate("ScreenPage", "Mirror main display"), words: qsTr("duplicate clone projector mirror") },
         { page: "screen", label: qsTranslate("ScreenPage", "Night light"), words: qsTr("blue light evening night color") },
+        { page: "screen", label: qsTranslate("ScreenPage", "Night light warmth"), words: qsTr("night color temperature warmer colder") },
         { page: "sound", label: qsTranslate("SoundPage", "Volume"), words: qsTr("loudness audio") },
         { page: "sound", label: qsTranslate("SoundPage", "Sound output"), words: qsTr("headphones speakers playback device") },
         { page: "sound", label: qsTranslate("SoundPage", "Microphone"), words: qsTr("input level recording calls") },

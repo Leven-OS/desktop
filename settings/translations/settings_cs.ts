@@ -1249,6 +1249,10 @@
 </context>
 <context><name>TextLookup</name>
     <message>
+        <source>night color temperature warmer colder</source>
+        <translation>noční barvy teplota teplejší studenější</translation>
+    </message>
+    <message>
         <source>lc_paper a4 letter</source>
         <translation>formát papíru a4 tisk lc_paper</translation>
     </message>
