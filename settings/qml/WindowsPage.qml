@@ -3,6 +3,7 @@
 import QtQuick
 import Design
 import Design.Core
+import SettingsApp.Core
 
 SettingsPage {
     id: page
