@@ -26,7 +26,8 @@ share)
     case "$path" in *'
 '*|*'%'*) fail "The folder name has characters that cannot be shared." ;; esac
     case "$3" in rw) readonly=no ;; ro) readonly=yes ;; *) fail "Unknown access." ;; esac
-    name=$(basename -- "$path" | tr -cd '[:alnum:] _.-' | cut -c1-32)
+    # sed, unlike tr and cut, keeps accented letters whole
+    name=$(basename -- "$path" | sed 's/[^[:alnum:] _.-]//g; s/^\(.\{32\}\).*/\1/')
     [ -n "$name" ] || name=Shared
     mkdir -p "$dir"
     file="$dir/$PKEXEC_UID-$(printf %s "$path" | sha256sum | cut -c1-12).conf"
