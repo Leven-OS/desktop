@@ -16,7 +16,7 @@ public:
     // Layout bar dimensions for pointer hit testing in the script, "null" = disabled
     Q_INVOKABLE void setBar(const QString &description);
     void setSnapping(bool yes);
-    void setNight(bool yes);
+    void setNight(bool yes, int temperature = 4000);
     void setMotion(bool limit);
     // Blur strength 1 to 15, shared by all windows in KWin; with 0 our windows handle it
     void setBlur(int strength);

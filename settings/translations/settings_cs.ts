@@ -75,6 +75,30 @@
   <message><source>The sign-in screen couldn't be changed. It stays as it was.</source><translation>Přihlašovací obrazovku se nepovedlo změnit. Zůstala, jaká byla.</translation></message>
 </context>
 <context><name>DesignPage</name>
+    <message>
+        <source>Tile</source>
+        <translation>Dlaždice</translation>
+    </message>
+    <message>
+        <source>Center</source>
+        <translation>Na střed</translation>
+    </message>
+    <message>
+        <source>Fit whole picture</source>
+        <translation>Přizpůsobit celý obrázek</translation>
+    </message>
+    <message>
+        <source>Fill screen</source>
+        <translation>Vyplnit obrazovku</translation>
+    </message>
+    <message>
+        <source>How your picture fits on the screen.</source>
+        <translation>Jak se váš obrázek přizpůsobí obrazovce.</translation>
+    </message>
+    <message>
+        <source>Wallpaper placement</source>
+        <translation>Umístění tapety</translation>
+    </message>
   <message><source>Another screen greets you after turning on: %1.</source><translation>Po zapnutí vítá jiná obrazovka: %1.</translation></message>
   <message><source>It can't be told which screen greets you after turning on.</source><translation>Nejde zjistit, která obrazovka po zapnutí vítá.</translation></message>
   <message><source>Ours isn't installed in this system.</source><translation>Naše v tomhle systému není.</translation></message>
@@ -283,6 +307,18 @@
   <message><source>Shorter animations, nothing slides.</source><translation>Animace budou kratší a nic nepřejíždí.</translation></message>
 </context>
 <context><name>ScreenPage</name>
+    <message>
+        <source>%1 K</source>
+        <translation>%1 K</translation>
+    </message>
+    <message>
+        <source>Lower values make the screen warmer.</source>
+        <translation>Nižší hodnota udělá obraz teplejší.</translation>
+    </message>
+    <message>
+        <source>Night light warmth</source>
+        <translation>Teplota nočního světla</translation>
+    </message>
     <message>
         <source>Shows the same picture as %1.</source>
         <translation>Ukazuje stejný obraz jako %1.</translation>
