@@ -301,6 +301,16 @@ Window {
                 Character { anchors.centerIn: parent; name: "screen" }
             }
             PushButton {
+                id: visibleToAll
+                visible: Sharing.mode === "everyone"
+                width: visible ? 40 : 0; height: parent.height
+                overhangBottom: window.margin; corner: 0
+                hintLabel: qsTr("Everyone nearby can see this computer. Click to turn it off.")
+                onIsHoveredChanged: isHovered ? above_.wait(visibleToAll, hintLabel, () => []) : above_.leave(visibleToAll)
+                onTapped: { above_.closeUp(); Sharing.setMode("mine") }
+                Character { anchors.centerIn: parent; name: "share" }
+            }
+            PushButton {
                 id: viewer
                 visible: Camera.who.length > 0
                 width: visible ? 40 : 0; height: parent.height
@@ -370,7 +380,14 @@ Window {
                     anchors.fill: parent
                     onContainsDragChanged: { Computer.isDragging = containsDrag; if (containsDrag) hold.restart(); else hold.stop() }
                     onDropped: d => { if (d.hasUrls) Stashed.addFiles(d.urls); else if (d.hasText) Stashed.addText(d.text); d.accept(Qt.CopyAction) }
-                    Timer { id: hold; interval: 400; onTriggered: if (Computer.opened !== "sidebar" || Computer.sidebarPart !== 2) Computer.toggleSidebar(2) }
+                    Timer { id: hold; interval: 400; onTriggered: receiving.openHere() }
+                    // A drag does not move KWin's active screen, so the panel names its own
+                    function openHere() {
+                        Frame.aim(window.screen.name)
+                        if (Computer.opened === "sidebar" && !window.here) Computer.closeUp()
+                        if (Computer.opened !== "sidebar" || Computer.sidebarPart !== 2) Computer.toggleSidebar(2)
+                        Frame.aim("")
+                    }
                 }
             }
             PushButton {

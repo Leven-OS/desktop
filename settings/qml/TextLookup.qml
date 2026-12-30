@@ -42,6 +42,7 @@ QtObject {
         { page: "panel", label: qsTranslate("PanelPage", "Size"), words: qsTr("panel height bigger icons") },
         { page: "panel", label: qsTranslate("PanelPage", "Show date"), words: qsTr("clock day") },
         { page: "panel", label: qsTranslate("PanelPage", "Show seconds"), words: qsTr("clock") },
+        { page: "panel", label: qsTranslate("PanelPage", "Keep the Shelf open"), words: qsTr("shelf clipboard close") },
         { page: "panel", label: qsTranslate("PanelPage", "Most used apps"), words: "" },
         { page: "screen", label: qsTranslate("ScreenPage", "Size of text and controls"), words: qsTr("scale zoom resolution monitor font") },
         { page: "notification", label: qsTranslate("NotificationPage", "Only a thin strip"), words: qsTr("island notch quiet progress popup") },

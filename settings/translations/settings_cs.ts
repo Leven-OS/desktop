@@ -246,6 +246,9 @@
   <message><source>Day and date under the time.</source><translation>Den a datum pod časem.</translation></message>
   <message><source>Show seconds</source><translation>Zobrazit sekundy</translation></message>
   <message><source>Uses slightly more battery.</source><translation>O něco víc zatěžuje baterii.</translation></message>
+  <message><source>Shelf</source><translation>Odkladiště</translation></message>
+  <message><source>Keep the Shelf open</source><translation>Nechat Odkladiště otevřené</translation></message>
+  <message><source>It stays open when you switch to another window.</source><translation>Zůstane otevřené, i když přejdete do jiného okna.</translation></message>
   <message><source>Menu</source><translation>Menu</translation></message>
   <message><source>Most used apps</source><translation>Nejčastější aplikace</translation></message>
   <message><source>Shows five apps you open most, above the alphabetical list.</source><translation>Nad abecedním seznamem ukáže pět aplikací, které otevíráte nejvíc.</translation></message>
@@ -1096,6 +1099,7 @@
   <message><source>rotate portrait landscape turn</source><translation>otočit otočení na výšku na šířku orientace</translation></message>
   <message><source>uninstall remove program delete all apps</source><translation>odinstalovat odebrat program smazat všechny aplikace</translation></message>
   <message><source>zram ram swap memory</source><translation>zram ram swap paměť komprese</translation></message>
+  <message><source>shelf clipboard close</source><translation>odkladiště schránka zavřít</translation></message>
 </context>
 <context><name>AfterStartup</name>
   <message><source>The change couldn't be saved to the disk.</source><translation>Změnu se nepodařilo uložit na disk.</translation></message>
@@ -1855,7 +1859,6 @@ Hesla a programy přenést nejdou. Pokud máte v prohlížeči ve Windows zapnut
 <context><name>PhonePage</name>
   <message><source>Connecting to phones couldn't be started. Files won't arrive until it works again.</source><translation>Spojení s telefony se nepodařilo spustit. Dokud nezačne fungovat, soubory nepřijdou.</translation></message>
   <message><source>The device couldn't be removed.</source><translation>Zařízení se nepodařilo odebrat.</translation></message>
-  <message><source>Receive from my devices</source><translation>Přijímat z mých zařízení</translation></message>
   <message><source>Photos, files and texts from a connected phone are saved to Downloads and the computer lets you know.</source><translation>Fotky, soubory a texty z připojeného telefonu. Soubory se uloží do Stažených a počítač vám dá vědět.</translation></message>
   <message><source>Turned off, nobody can send anything here.</source><translation>Vypnuto, nikdo sem nic nepošle.</translation></message>
   <message><source>Connected devices</source><translation>Připojená zařízení</translation></message>
@@ -1908,6 +1911,11 @@ Hesla a programy přenést nejdou. Pokud máte v prohlížeči ve Windows zapnut
   <message><source>The server doesn't answer. Is it turned on and is this computer on the same network?</source><translation>Server neodpovídá. Je zapnutý a je počítač ve stejné síti?</translation></message>
   <message><source>The other computer doesn't answer. Is it turned on and on the same network?</source><translation>Druhý počítač neodpovídá. Je zapnutý a ve stejné síti?</translation></message>
   <message><source>It couldn't be connected. Try it again.</source><translation>Připojit se nepovedlo. Zkuste to znovu.</translation></message>
+  <message><source>Sharing</source><translation>Sdílení</translation></message>
+  <message><source>Off</source><translation>Vypnuto</translation></message>
+  <message><source>My devices</source><translation>Moje zařízení</translation></message>
+  <message><source>Everyone</source><translation>Všichni</translation></message>
+  <message><source>Anyone on the same network sees this computer and can offer you files with LocalSend. Each time you are asked first. Turns off when you sign out.</source><translation>Kdokoli ve stejné síti vidí tento počítač a může vám přes LocalSend nabídnout soubory. Pokaždé se vás nejdřív zeptáme. Po odhlášení se vypne.</translation></message>
 </context>
 <context><name>TextLookup</name>
   <message><source>permissions access internet files folders camera microphone block</source><translation>práva oprávnění přístupy povolení zakázat internet soubory složky kamera mikrofon</translation></message>

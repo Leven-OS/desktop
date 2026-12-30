@@ -318,6 +318,18 @@ private Q_SLOTS:
             QCOMPARE(screen, u"two"_s);
             QVERIFY((spot - QPoint(5, 1)).manhattanLength() <= 1);
         }
+        // A widget changes the screen and is remembered there
+        QVERIFY(z.addWidget(u"clock"_s, u"two"_s));
+        z.moveWidget(0, 1, 2, u"one"_s);
+        QCOMPARE(z.widgets().at(0).toMap()[u"screen"_s].toString(), u"one"_s);
+        z.moveWidget(0, 2, 1, u"two"_s);
+        Proxies again(folder, memory);
+        again.setMainScreen(u"one"_s);
+        again.setGrid(10, 5, u"one"_s);
+        again.setGrid(8, 4, u"two"_s);
+        const auto w = again.widgets().at(0).toMap();
+        QCOMPARE(w[u"screen"_s].toString(), u"two"_s);
+        QCOMPARE(w[u"line"_s].toInt(), 1);
     }
     void widgetsOnGrid()
     {

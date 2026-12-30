@@ -94,10 +94,21 @@ Window {
                     }
                 }
                 Chooser {
-                    character: "phone"; label: qsTr("Phone")
-                    is_on: Sharing.somebody && Sharing.is_on
-                    status: !Sharing.somebody ? qsTr("Add") : is_on ? qsTr("Receiving") : qsTr("Off")
-                    onTapped: { if (Sharing.somebody) Sharing.turn_on(!is_on); else { window.closeUp(); Computer.openSettings("phone") } }
+                    id: sharingTile
+                    readonly property string mode: Sharing.mode === "mine" && !Sharing.somebody ? "off" : Sharing.mode
+                    character: "share"; label: qsTr("Sharing")
+                    status: mode === "everyone" ? qsTr("Everyone") : mode === "mine" ? qsTr("My devices") : qsTr("Off")
+                    is_on: mode !== "off"; opensList: true
+                    function choose(m) {
+                        if (m === "mine" && !Sharing.somebody) { window.closeUp(); Computer.openSettings("phone") }
+                        else Sharing.setMode(m)
+                    }
+                    onTapped: {
+                        modeMenu.entries = [["off", qsTr("Off")], ["mine", qsTr("My devices")], ["everyone", qsTr("Everyone")]]
+                            .map(c => ({ text: c[1], isChecked: c[0] === mode, action: () => choose(c[0]) }))
+                            .concat([{ text: qsTr("Sharing settings"), separated: true, action: () => { window.closeUp(); Computer.openSettings("phone") } }])
+                        modeMenu.reveal(sharingTile, 0, sharingTile.height + Tokens.space1, "")
+                    }
                 }
                 Chooser { character: "windows"; label: qsTr("Window gaps"); is_on: Settings.spaces; onTapped: Settings.apply("spaces", !is_on) }
                 Chooser { character: "accessibility"; label: qsTr("Accessibility"); status: qsTr("Open"); onTapped: { window.closeUp(); Computer.openSettings("accessibility") } }

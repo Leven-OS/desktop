@@ -44,6 +44,14 @@ SettingsPage {
         }
     }
     Group {
+        label: qsTr("Shelf")
+        SwitcherRow {
+            width: page.contentBreadth
+            label: qsTr("Keep the Shelf open"); description: qsTr("It stays open when you switch to another window.")
+            is_on: Settings.shelfStays; onChange: yes => Settings.apply("shelfStays", yes)
+        }
+    }
+    Group {
         label: qsTr("Menu")
         SwitcherRow {
             width: page.contentBreadth

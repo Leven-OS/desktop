@@ -44,7 +44,7 @@ Receiving::Receiving(QObject *parent) : QObject(parent)
     });
     // Do not wake the service without a paired phone; delayed so login is not slowed
     QTimer::singleShot(3000, this, [this] {
-        if (Sharing::paired())
+        if (Sharing::needed())
             m_sharing.restore();
         else
             m_afterStartup = false;
@@ -80,6 +80,10 @@ Receiving::Card Receiving::card(const QVariantMap &v, bool uncovered)
         const QUrl u(text);
         return {tr("Link: %1").arg(u.host()), text.left(200).toHtmlEscaped(), u"internet-web-browser"_s, {u"default"_s, tr("Open"), u"openButton"_s, tr("Open"), u"copy"_s, tr("Copy")}};
     }
+    if (kind == "missed"_L1)
+        return {tr("Sending wasn't accepted"), tr("%1 wanted to send something to this computer.").arg(v.value(u"name"_s).toString().toHtmlEscaped()), u"dialog-information"_s, {}};
+    if (kind == "nospace"_L1)
+        return {tr("Not enough space"), tr("%1 wanted to send more than fits on the disk.").arg(v.value(u"name"_s).toString().toHtmlEscaped()), u"dialog-warning"_s, {}};
     const auto files = v.value(u"files"_s).toList();
     const bool program = std::any_of(files.begin(), files.end(), [](const auto &s) { return s.toMap().value(u"program"_s).toBool(); });
     const QStringList folder{u"folder"_s, tr("Show in folder")};
@@ -121,11 +125,16 @@ Receiving::Card Receiving::outgoingCard(const QVariantMap &v)
     const QStringList cancelButton{u"cancelButton"_s, tr("Cancel")};
     if (status == "sent"_L1)
         return {co, tr("Sent"), u"emblem-ok-symbolic"_s, {}};
+    if (status == "asking"_L1)
+        return {co, tr("Waiting for the other device to confirm"), u"document-send"_s, cancelButton};
     if (status == "waiting"_L1)
         return {co, tr("The device can't be reached now. It will be sent as soon as it appears, this computer just has to be on."), u"document-send"_s, cancelButton};
     if (status == "error"_L1) {
         const QString proc = reason == "disappeared"_L1 ? tr("It wasn't sent, the file isn't there any more.") : reason == "drive_full"_L1 ? tr("It wasn't sent, there is no room on the device.")
             : reason == "expired"_L1 ? tr("It wasn't sent, the device didn't appear for 7 days.") : reason == "read_aloud"_L1 ? tr("It wasn't sent, the file can't be read.")
+            : reason == "declined"_L1 ? tr("It wasn't sent, the other side refused it.") : reason == "busy"_L1 ? tr("It wasn't sent, the device is receiving something else right now.")
+            : reason == "unavailable"_L1 ? tr("It wasn't sent, the device can't be reached.") : reason == "pin"_L1 ? tr("It wasn't sent, the device asks for a code.")
+            : reason == "interrupted"_L1 ? tr("It wasn't sent, the computer was turned off.")
             : tr("The device refused it. It may have to be allowed in the app on the phone.");
         return {co, proc, u"dialog-warning"_s, {}};
     }

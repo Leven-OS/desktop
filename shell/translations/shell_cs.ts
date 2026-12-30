@@ -122,6 +122,7 @@
   <message><source>%1 %</source><translation>%1 %</translation></message>
   <message><source>Menu</source><translation>Menu</translation></message>
   <message><source>ddd M/d</source><translation>ddd d. M.</translation></message>
+  <message><source>Everyone nearby can see this computer. Click to turn it off.</source><translation>Všichni v okolí tento počítač vidí. Kliknutím to vypnete.</translation></message>
 </context>
 <context><name>Menu</name>
   <message><source>Pinned</source><translation>Připnuté</translation></message>
@@ -216,9 +217,6 @@
   <message><source>No microphone was found.</source><translation>Nenašel se žádný mikrofon.</translation></message>
 </context>
 <context><name>Quick</name>
-  <message><source>Phone</source><translation>Telefon</translation></message>
-  <message><source>Add</source><translation>Přidat</translation></message>
-  <message><source>Receiving</source><translation>Přijímá</translation></message>
   <message><source>Accessibility</source><translation>Přístupnost</translation></message>
   <message><source>Open</source><translation>Otevřít</translation></message>
   <message><source>Shut down</source><translation>Vypnout</translation></message>
@@ -249,6 +247,10 @@
         <source>Brightness</source>
         <translation>Jas</translation>
     </message>
+  <message><source>Sharing</source><translation>Sdílení</translation></message>
+  <message><source>Everyone</source><translation>Všichni</translation></message>
+  <message><source>My devices</source><translation>Moje zařízení</translation></message>
+  <message><source>Sharing settings</source><translation>Nastavení sdílení</translation></message>
 </context>
 <context><name>Sidebar</name>
   <message><source>Calendar</source><translation>Kalendář</translation></message>
@@ -503,6 +505,16 @@
   <message numerus="yes"><source>%n photo(s)</source><translation><numerusform>%n fotka</numerusform><numerusform>%n fotky</numerusform><numerusform>%n fotek</numerusform></translation></message>
   <message numerus="yes"><source>%n file(s)</source><translation><numerusform>%n soubor</numerusform><numerusform>%n soubory</numerusform><numerusform>%n souborů</numerusform></translation></message>
   <message><source>Saved in Downloads. One of them is a program, open it only if you were expecting it.</source><translation>Uloženo ve Stažených. Je mezi nimi program, otevřete ho, jen když ho čekáte.</translation></message>
+  <message><source>Sending wasn't accepted</source><translation>Nepřijatá zásilka</translation></message>
+  <message><source>%1 wanted to send something to this computer.</source><translation>Zařízení %1 chtělo tomuto počítači něco poslat.</translation></message>
+  <message><source>Not enough space</source><translation>Málo místa</translation></message>
+  <message><source>%1 wanted to send more than fits on the disk.</source><translation>Zařízení %1 chtělo poslat víc, než se vejde na disk.</translation></message>
+  <message><source>Waiting for the other device to confirm</source><translation>Čeká se na potvrzení na druhém zařízení</translation></message>
+  <message><source>It wasn't sent, the other side refused it.</source><translation>Neodesláno, druhá strana to odmítla.</translation></message>
+  <message><source>It wasn't sent, the device is receiving something else right now.</source><translation>Neodesláno, zařízení právě přijímá něco jiného.</translation></message>
+  <message><source>It wasn't sent, the device can't be reached.</source><translation>Neodesláno, zařízení není dostupné.</translation></message>
+  <message><source>It wasn't sent, the device asks for a code.</source><translation>Neodesláno, zařízení chce kód.</translation></message>
+  <message><source>It wasn't sent, the computer was turned off.</source><translation>Neodesláno, počítač se vypnul.</translation></message>
 </context>
 <context><name>Reminders</name>
   <message><source>Today</source><translation>Dnes</translation></message>
@@ -524,5 +536,15 @@
 </context>
 <context><name>WindowCard</name>
   <message><source>Close</source><translation>Zavřít</translation></message>
+</context>
+<context><name>NearbyQuestion</name>
+  <message><source>%1 wants to send you a message</source><translation>%1 vám chce poslat zprávu</translation></message>
+  <message numerus="yes"><source>%1 wants to send you %n file(s)</source><translation><numerusform>%1 vám chce poslat %n soubor</numerusform><numerusform>%1 vám chce poslat %n soubory</numerusform><numerusform>%1 vám chce poslat %n souborů</numerusform></translation></message>
+  <message><source>It is not one of your devices. You will see the message after you accept it.</source><translation>Není to žádné z vašich zařízení. Zprávu uvidíte, až ji přijmete.</translation></message>
+  <message><source>It is not one of your devices. Accept only what you are expecting. %1 will be saved to Downloads.</source><translation>Není to žádné z vašich zařízení. Přijměte jen to, co čekáte. Do Stažených se uloží %1.</translation></message>
+  <message numerus="yes"><source>and %n more</source><translation><numerusform>a ještě %n</numerusform><numerusform>a ještě %n</numerusform><numerusform>a ještě %n</numerusform></translation></message>
+  <message><source>Turn off sharing</source><translation>Vypnout sdílení</translation></message>
+  <message><source>Reject</source><translation>Odmítnout</translation></message>
+  <message><source>Accept</source><translation>Přijmout</translation></message>
 </context>
 </TS>

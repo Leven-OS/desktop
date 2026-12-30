@@ -340,21 +340,24 @@ void Proxies::removeWidget(int i)
     save();
 }
 
-QRect Proxies::widgetPlace(int i, int column, int line) const
+QRect Proxies::widgetPlace(int i, int column, int line, const QString &screen) const
 {
     if (i < 0 || i >= m_widgets.size())
         return {};
-    const QString on = m_widgets[i].shownOn;
+    const QString on = shown(screen);
+    const bool stays = on == m_widgets[i].shownOn;
     QSet<QPoint> taken = occupied(on);
-    for (const QPoint &p : cells(m_widgets[i].area))
-        taken.remove(p);
+    if (stays)
+        for (const QPoint &p : cells(m_widgets[i].area))
+            taken.remove(p);
     const QRect r = freeBlock(on, m_widgets[i].area.size(), {column, line}, taken);
-    return r.isNull() ? m_widgets[i].area : r;
+    // Without room on another screen the widget does not move there
+    return r.isNull() && stays ? m_widgets[i].area : r;
 }
 
-void Proxies::moveWidget(int i, int column, int line)
+void Proxies::moveWidget(int i, int column, int line, const QString &screen)
 {
-    const QRect r = widgetPlace(i, column, line);
+    const QRect r = widgetPlace(i, column, line, screen);
     if (r.isNull())
         return;
     // Icons hold their places, or unsaved ones would fill the gap left behind
@@ -362,6 +365,8 @@ void Proxies::moveWidget(int i, int column, int line)
         if (!m_spots.contains(v.file))
             m_spots.insert(v.file, {v.spot, stored(v.screen)});
     m_widgets[i].area = r;
+    m_widgets[i].shownOn = shown(screen);
+    m_widgets[i].screen = stored(m_widgets[i].shownOn);
     m_widgets[i].right = grid(m_widgets[i].shownOn).width() - r.width() - r.x();
     m_widgets[i].line = r.y();
     setPlacing(true);

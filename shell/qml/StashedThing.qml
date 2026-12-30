@@ -25,6 +25,7 @@ Item {
     signal copy()
     signal doPin()
     signal removeButton()
+    signal taken(bool yes)
     readonly property bool revealActions: above.hovered || marked || pin.activeFocus || remove.activeFocus
     visible: texts === (text !== "")
     height: texts ? 62 : 142
@@ -75,6 +76,8 @@ Item {
     }
     DragHandler { target: null; onActiveChanged: if (active) card.grabToImage(o => { vec.Drag.imageSource = o.url; vec.Drag.active = true }); else vec.Drag.active = false }
     Drag.dragType: Drag.Automatic
+    Drag.onDragStarted: taken(true)
+    Drag.onDragFinished: taken(false)
     Drag.supportedActions: Qt.CopyAction
     Drag.mimeData: vec.text ? { "text/plain": vec.text, "application/x-leven-shelf": "1" } : { "text/uri-list": vec.address.toString(), "application/x-leven-shelf": "1" }
 }
