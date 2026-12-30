@@ -45,6 +45,11 @@ SettingsPage {
             sliderBar { withoutDefault: true; step: 2; value: page.microphone ? page.microphone.loudness : 0 }
             onChange: h => page.microphone.apply(h)
         }
+        CardRow {
+            visible: !!page.microphone && page.microphone.output !== null
+            label: qsTr("Input level meter"); description: qsTr("Speak into the microphone to test it.")
+            Indicator { width: Math.min(180, page.contentBreadth * 0.35); anchors.verticalCenter: parent.verticalCenter; ratio: page.microphone ? page.microphone.level : 0 }
+        }
         SoundOutputs { visible: !!page.microphone && page.microphone.output !== null; width: page.contentBreadth; sound: page.microphone }
     }
 }

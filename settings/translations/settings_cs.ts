@@ -254,6 +254,14 @@
   <message><source>Shows five apps you open most, above the alphabetical list.</source><translation>Nad abecedním seznamem ukáže pět aplikací, které otevíráte nejvíc.</translation></message>
 </context>
 <context><name>SoundPage</name>
+    <message>
+        <source>Speak into the microphone to test it.</source>
+        <translation>Promluvte do mikrofonu, abyste ho vyzkoušeli.</translation>
+    </message>
+    <message>
+        <source>Input level meter</source>
+        <translation>Ukazatel úrovně mikrofonu</translation>
+    </message>
   <message><source>Volume</source><translation>Hlasitost</translation></message>
   <message><source>No sound device was found.</source><translation>Nenašlo se žádné zvukové zařízení.</translation></message>
   <message><source>Muted</source><translation>Ztlumeno</translation></message>
@@ -952,6 +960,170 @@
   <message><source>The change didn't work. Try it again.</source><translation>Změna se nepovedla. Zkuste to znovu.</translation></message>
 </context>
 <context><name>TextLookup</name>
+    <message>
+        <source>session restore startup</source>
+        <translation>obnovení relace spuštění okna</translation>
+    </message>
+    <message>
+        <source>default apps browser mail music video pictures pdf</source>
+        <translation>výchozí aplikace prohlížeč pošta hudba video obrázky pdf</translation>
+    </message>
+    <message>
+        <source>manual date time clock</source>
+        <translation>ruční datum čas hodiny</translation>
+    </message>
+    <message>
+        <source>timezone city clock</source>
+        <translation>časové pásmo město hodiny</translation>
+    </message>
+    <message>
+        <source>per window keyboard layout switch mode</source>
+        <translation>rozložení pro každé okno klávesnice</translation>
+    </message>
+    <message>
+        <source>key repeat rate</source>
+        <translation>rychlost opakování kláves</translation>
+    </message>
+    <message>
+        <source>key repeat delay</source>
+        <translation>prodleva opakování kláves</translation>
+    </message>
+    <message>
+        <source>login keyboard layout</source>
+        <translation>přihlášení rozložení klávesnice</translation>
+    </message>
+    <message>
+        <source>keyboard layout toggle</source>
+        <translation>přepínání rozložení klávesnice</translation>
+    </message>
+    <message>
+        <source>format region locale</source>
+        <translation>formát oblast region</translation>
+    </message>
+    <message>
+        <source>bounce keys filter keys</source>
+        <translation>filtr kláves opakované stisky</translation>
+    </message>
+    <message>
+        <source>mouse keys numpad</source>
+        <translation>klávesy myši numerická klávesnice</translation>
+    </message>
+    <message>
+        <source>orca narrator voice blind</source>
+        <translation>orca předčítání čtečka obrazovky hlas</translation>
+    </message>
+    <message>
+        <source>quiet silence popups focus assist</source>
+        <translation>ticho klid oznámení soustředění</translation>
+    </message>
+    <message>
+        <source>battery saving fast quiet fan power mode</source>
+        <translation>úspora baterie výkon tichý větrák režim napájení</translation>
+    </message>
+    <message>
+        <source>lid laptop notebook sleep</source>
+        <translation>víko notebook uspání</translation>
+    </message>
+    <message>
+        <source>shutdown button</source>
+        <translation>vypnutí tlačítko</translation>
+    </message>
+    <message>
+        <source>screen black timeout</source>
+        <translation>zhasnutí obrazovky čas</translation>
+    </message>
+    <message>
+        <source>primary selection middle button paste</source>
+        <translation>vkládání prostředním tlačítkem výběr schránka</translation>
+    </message>
+    <message>
+        <source>touchpad trackpad</source>
+        <translation>touchpad trackpad klepnutí</translation>
+    </message>
+    <message>
+        <source>scrolling natural</source>
+        <translation>posouvání přirozené kolečko</translation>
+    </message>
+    <message>
+        <source>disable touchpad external mouse</source>
+        <translation>vypnout touchpad vnější myš</translation>
+    </message>
+    <message>
+        <source>natural scrolling touchpad</source>
+        <translation>přirozené posouvání touchpad</translation>
+    </message>
+    <message>
+        <source>enable disable trackpad</source>
+        <translation>zapnout vypnout touchpad trackpad</translation>
+    </message>
+    <message>
+        <source>recent files history activity</source>
+        <translation>nedávné soubory historie aktivita</translation>
+    </message>
+    <message>
+        <source>microphone test voice level</source>
+        <translation>zkouška mikrofonu hlas úroveň</translation>
+    </message>
+    <message>
+        <source>headphones speakers playback device</source>
+        <translation>sluchátka reproduktory výstupní zařízení</translation>
+    </message>
+    <message>
+        <source>loudness audio</source>
+        <translation>hlasitost zvuk</translation>
+    </message>
+    <message>
+        <source>blue light evening night color</source>
+        <translation>modré světlo večer noční barva</translation>
+    </message>
+    <message>
+        <source>arrange displays monitor position</source>
+        <translation>uspořádání obrazovek poloha monitoru</translation>
+    </message>
+    <message>
+        <source>second monitor two displays primary</source>
+        <translation>druhý monitor dvě obrazovky hlavní primární</translation>
+    </message>
+    <message>
+        <source>scale zoom resolution monitor font dpi</source>
+        <translation>měřítko zvětšení rozlišení monitor písmo dpi</translation>
+    </message>
+    <message>
+        <source>frequent start menu</source>
+        <translation>nejčastější nabídka start</translation>
+    </message>
+    <message>
+        <source>autohide taskbar panel</source>
+        <translation>skrývání panel lišta</translation>
+    </message>
+    <message>
+        <source>snap layouts bar</source>
+        <translation>rozvržení lišta přetahování</translation>
+    </message>
+    <message>
+        <source>aero snap tile windows</source>
+        <translation>přichytávání okraj dlaždice okna</translation>
+    </message>
+    <message>
+        <source>animations effects</source>
+        <translation>animace efekty pohyb</translation>
+    </message>
+    <message>
+        <source>icon theme symbols</source>
+        <translation>ikony motiv symboly</translation>
+    </message>
+    <message>
+        <source>typeface text family</source>
+        <translation>písmo font text</translation>
+    </message>
+    <message>
+        <source>frosted glass background</source>
+        <translation>rozmazání sklo pozadí</translation>
+    </message>
+    <message>
+        <source>acrylic glass opacity</source>
+        <translation>akryl sklo průhlednost</translation>
+    </message>
   <message><source>code security chip TPM unlock</source><translation>kód bezpečnostní čip TPM odemknutí</translation></message>
 <message><source>ZimaOS server NAS network drive online</source><translation>ZimaOS server NAS síťový disk účet online</translation></message>
   <message><source>permissions access internet files folders camera microphone block</source><translation>práva oprávnění přístupy povolení zakázat internet soubory složky kamera mikrofon</translation></message>
@@ -1347,6 +1519,14 @@
         </message>
 </context>
 <context><name>MousePage</name>
+    <message>
+        <source>Pastes the last selected text when you click the middle button.</source>
+        <translation>Po kliknutí prostředním tlačítkem vloží naposledy označený text.</translation>
+    </message>
+    <message>
+        <source>Paste with middle click</source>
+        <translation>Vkládat prostředním tlačítkem</translation>
+    </message>
   <message><source>Pointer speed</source><translation>Rychlost ukazatele</translation></message>
   <message><source>%1 %</source><translation>%1 %</translation></message>
   <message><source>No mouse or touchpad is connected.</source><translation>Není připojená žádná myš ani touchpad.</translation></message>

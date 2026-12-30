@@ -2,4 +2,4 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 import Design
 
-Sound { input: true }
+Sound { input: true; monitorActive: true }

@@ -9,7 +9,7 @@ SettingsPage {
     readonly property var mouse: Mice.mouse
     readonly property var touchpad: Mice.touchpad
     parts: ({ more: qsTr("More options") })
-    whereToSearch: ({ [qsTr("Middle click with both buttons")]: "more", [qsTr("Scroll while holding the middle button")]: "more", [qsTr("Left-handed touchpad")]: "more",
+    whereToSearch: ({ [qsTr("Middle click with both buttons")]: "more", [qsTr("Scroll while holding the middle button")]: "more", [qsTr("Paste with middle click")]: "more", [qsTr("Left-handed touchpad")]: "more",
                       [qsTr("Tap and drag")]: "more", [qsTr("Keep dragging after lifting the finger")]: "more", [qsTr("Scroll along the edge")]: "more" })
 
     // [touchpad, property, property holding its default]
@@ -20,12 +20,14 @@ SettingsPage {
         const d = r[0] ? touchpad : mouse
         return d[r[2]] !== undefined && !!d[r[1]] !== !!d[r[2]]
     })
+    readonly property int changedCount: changedRare.length + (Mice.middleClickPaste ? 0 : 1)
     function restore() {
         for (const r of changedRare) {
             const on = !!(r[0] ? touchpad : mouse)[r[2]]
             if (r[1] === "scrollEdge" && !on) Mice.apply(true, "scrollTwoFinger", true)
             else Mice.apply(r[0], r[1], on)
         }
+        if (!Mice.middleClickPaste) Mice.middleClickPaste = true
     }
 
     // KWin speed is -1 to 1, here 50 is the middle
@@ -96,7 +98,7 @@ SettingsPage {
             visible: !!page.mouse.name || !!page.touchpad.name
             CardRow {
                 label: qsTr("More options"); description: qsTr("Middle click, dragging and scrolling"); further: true
-                value: page.changedRare.length ? qsTr("Changed: %1").arg(page.changedRare.length) : qsTr("Default")
+                value: page.changedCount ? qsTr("Changed: %1").arg(page.changedCount) : qsTr("Default")
                 onTapped: page.cast = "more"
             }
         }
@@ -108,6 +110,7 @@ SettingsPage {
             first: true; label: qsTr("Mouse")
             ChoiceRow { visible: page.mouse.supportsMiddleEmulation === true; label: qsTr("Middle click with both buttons"); description: qsTr("Press left and right at once."); propertyValue: "middleEmulation" }
             ChoiceRow { visible: page.mouse.supportsScrollOnButtonDown === true; label: qsTr("Scroll while holding the middle button"); description: qsTr("Move the mouse to scroll, for mice without a good wheel."); propertyValue: "scrollOnButtonDown" }
+            SwitcherRow { width: page.contentBreadth; label: qsTr("Paste with middle click"); description: qsTr("Pastes the last selected text when you click the middle button."); is_on: Mice.middleClickPaste; onChange: yes => Mice.middleClickPaste = yes }
         }
         Group {
             visible: !!page.touchpad.name
@@ -122,7 +125,7 @@ SettingsPage {
             }
         }
         Item {
-            visible: page.changedRare.length > 0; width: parent.width; height: restoreButton.height + Tokens.space3
+            visible: page.changedCount > 0; width: parent.width; height: restoreButton.height + Tokens.space3
             TextButton { id: restoreButton; anchors.bottom: parent.bottom; character: "back"; text: qsTr("Restore defaults"); onTapped: page.restore() }
         }
     }
