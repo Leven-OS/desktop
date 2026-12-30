@@ -27,3 +27,5 @@ usr/share/dbus-1/services/org.levenos.Devices.service
 usr/share/dbus-1/services/org.levenos.Accounts.service
 usr/share/polkit-1/actions/org.levenos.phone.policy
 usr/share/polkit-1/actions/org.levenos.zerotier.policy
+usr/lib/*/libexec/leven-sharing
+usr/share/polkit-1/actions/org.levenos.sharing.policy
