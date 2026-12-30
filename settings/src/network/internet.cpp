@@ -38,6 +38,20 @@ void Internet::build()
 {
     m_networks = buildNetworks();
     m_cables = buildCables();
+    m_hotspotActive = false;
+    m_hotspotProfile.clear();
+    const auto &profiles = m_network->profiles();
+    for (auto p = profiles.cbegin(); p != profiles.cend(); ++p) {
+        if (p->value(Connection_).value(u"type"_s) == Radio && p->value(Radio).value(u"mode"_s) == u"ap"_s) {
+            const QString active = m_network->is_active(p.key());
+            if (!active.isEmpty() && m_network->status(active) == Sit::TurnedOn) {
+                m_hotspotActive = true;
+                m_hotspotProfile = p.key();
+                m_hotspotName = networkName(p->value(Radio).value(u"ssid"_s).toByteArray());
+                break;
+            }
+        }
+    }
     Q_EMIT changed();
 }
 
@@ -164,6 +178,74 @@ void Internet::connectHidden(const QString &label, const QString &protection, co
 {
     setError({});
     establish(label, protection, secret, {}, true);
+}
+
+void Internet::connectEnterprise(const QString &label, const QString &eap, const QString &identity, const QString &password, const QString &anonymousIdentity, const QString &domainMatch)
+{
+    setError({});
+    const QString devices = m_network->devices(Sit::Wifi).value(0);
+    if (devices.isEmpty())
+        return;
+    QString accessPoint;
+    for (const auto &v : std::as_const(m_networks))
+        if (v.toMap()[u"label"_s] == label) {
+            accessPoint = v.toMap()[u"accessPoint"_s].toString();
+            break;
+        }
+    m_waitingOn = label;
+    remember(devices);
+    Q_EMIT changed();
+    Partitions s;
+    s[Connection_] = {{u"id"_s, label}, {u"type"_s, Radio}};
+    s[Radio] = {{u"ssid"_s, label.toUtf8()}, {u"mode"_s, u"infrastructure"_s}};
+    s[Security] = {{u"key-mgmt"_s, u"wpa-eap"_s}};
+    QVariantMap eapMap{{u"eap"_s, QStringList{eap.isEmpty() ? u"peap"_s : eap}},
+                       {u"identity"_s, identity},
+                       {u"password"_s, password},
+                       {u"phase2-auth"_s, eap == u"ttls"_s ? u"pap"_s : u"mschapv2"_s}};
+    if (!anonymousIdentity.trimmed().isEmpty())
+        eapMap.insert(u"anonymous-identity"_s, anonymousIdentity.trimmed());
+    if (!domainMatch.trimmed().isEmpty())
+        eapMap.insert(u"domain-suffix-match"_s, domainMatch.trimmed());
+    s[u"802-1x"_s] = eapMap;
+    Bus::call(this, {Sit::Service, Sit::PathBar, Sit::Service}, u"AddAndActivateConnection"_s,
+              {QVariant::fromValue(s), QVariant::fromValue(QDBusObjectPath(devices)), QVariant::fromValue(QDBusObjectPath(accessPoint.isEmpty() ? u"/"_s : accessPoint))},
+              [this](const QDBusMessage &o) {
+        if (Bus::failed(o))
+            return hasFailed(Bus::proc(o));
+        track(o.arguments().value(1).value<QDBusObjectPath>().path(), o.arguments().value(0).value<QDBusObjectPath>().path());
+    });
+}
+
+void Internet::startHotspot(const QString &name, const QString &password)
+{
+    setError({});
+    const QString devices = m_network->devices(Sit::Wifi).value(0);
+    if (devices.isEmpty())
+        return;
+    const QString ssid = name.trimmed().isEmpty() ? u"Leven OS"_s : name.trimmed();
+    m_hotspotName = ssid;
+    m_hotspotPassword = password;
+    Partitions s;
+    s[Connection_] = {{u"id"_s, u"Hotspot"_s}, {u"type"_s, Radio}, {u"autoconnect"_s, false}};
+    s[Radio] = {{u"ssid"_s, ssid.toUtf8()}, {u"mode"_s, u"ap"_s}, {u"band"_s, u"bg"_s}};
+    s[Security] = {{u"key-mgmt"_s, u"wpa-psk"_s}, {u"psk"_s, password}};
+    s[u"ipv4"_s] = {{u"method"_s, u"shared"_s}};
+    s[u"ipv6"_s] = {{u"method"_s, u"ignore"_s}};
+    Bus::call(this, {Sit::Service, Sit::PathBar, Sit::Service}, u"AddAndActivateConnection"_s,
+              {QVariant::fromValue(s), QVariant::fromValue(QDBusObjectPath(devices)), QVariant::fromValue(QDBusObjectPath(u"/"_s))},
+              [this](const QDBusMessage &o) {
+        if (Bus::failed(o))
+            setError(tr("Hotspot couldn't be started.") + u' ' + Bus::proc(o));
+        Q_EMIT changed();
+    });
+}
+
+void Internet::stopHotspot()
+{
+    setError({});
+    if (!m_hotspotProfile.isEmpty())
+        disconnect(m_hotspotProfile);
 }
 
 void Internet::establish(const QString &label, const QString &protection, const QString &secret, const QString &accessPoint, bool hiddenOne)

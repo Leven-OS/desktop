@@ -49,6 +49,17 @@ SettingsPage {
         ChoiceRow { visible: Accessibility.hasScreenReader; option: "imageReader"; label: qsTr("Screen reader"); description: qsTr("Reads aloud what is on the screen.") }
     }
     Group {
+        label: qsTr("Hearing")
+        ChoiceRow { option: "monoAudio"; label: qsTr("Mono audio"); description: qsTr("Combines left and right sound into both ears.") }
+        SliderRow {
+            width: page.contentBreadth
+            label: qsTr("Sound balance"); description: qsTr("Shifts sound toward the left or right speaker.")
+            sliderBar { least: -100; most: 100; step: 10; defaults: 0; value: Accessibility.options.audioBalance ?? 0 }
+            valueText: sliderBar.value === 0 ? qsTr("Center") : sliderBar.value < 0 ? qsTr("Left %1 %").arg(-sliderBar.value) : qsTr("Right %1 %").arg(sliderBar.value)
+            onChange: h => Accessibility.apply("audioBalance", h)
+        }
+    }
+    Group {
         label: qsTr("Pointer")
         Selection { option: "indicator"; label: qsTr("Pointer size"); entries: [{ id: "24", label: qsTr("Normal") }, { id: "36", label: qsTr("Large") }, { id: "48", label: qsTr("Larger") }, { id: "72", label: qsTr("Huge") }] }
         ChoiceRow { option: "find"; label: qsTr("Shake to find the pointer"); description: qsTr("Move the mouse quickly from side to side and the pointer grows for a moment.") }

@@ -19,6 +19,9 @@ class Internet : public QObject
     // devices, label, profile, status (disconnected, switchedOff, connecting, attached)
     Q_PROPERTY(QVariantList cables MEMBER m_cables NOTIFY changed)
     Q_PROPERTY(QString waitingOn MEMBER m_waitingOn NOTIFY changed)
+    Q_PROPERTY(bool hotspotActive MEMBER m_hotspotActive NOTIFY changed)
+    Q_PROPERTY(QString hotspotName MEMBER m_hotspotName NOTIFY changed)
+    Q_PROPERTY(QString hotspotPassword MEMBER m_hotspotPassword NOTIFY changed)
     Q_PROPERTY(QString error MEMBER m_error NOTIFY errorChanged)
 public:
     explicit Internet(QObject *parent = nullptr);
@@ -32,6 +35,9 @@ public:
     Q_INVOKABLE void search();
     Q_INVOKABLE void attach(const QString &label, const QString &secret = {});
     Q_INVOKABLE void connectHidden(const QString &label, const QString &protection, const QString &secret);
+    Q_INVOKABLE void connectEnterprise(const QString &label, const QString &eap, const QString &identity, const QString &password, const QString &anonymousIdentity, const QString &domainMatch);
+    Q_INVOKABLE void startHotspot(const QString &name, const QString &password);
+    Q_INVOKABLE void stopHotspot();
     Q_INVOKABLE void connectCable(const QString &devices);
     Q_INVOKABLE void disconnect(const QString &profile);
     Q_INVOKABLE void forget(const QString &profile);
@@ -53,7 +59,8 @@ private:
     static Partitions passwordPartition(const QString &protection, const QString &secret);
     Sit *m_network;
     QVariantList m_networks, m_cables;
-    QString m_waitingOn, m_error;
+    QString m_waitingOn, m_error, m_hotspotProfile, m_hotspotName, m_hotspotPassword;
+    bool m_hotspotActive = false;
     // Connection in progress: watched, newly created, and where to return
     QString m_tracked, m_fresh, m_before, m_previousDevice;
 };

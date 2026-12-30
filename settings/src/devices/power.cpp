@@ -5,6 +5,8 @@
 #include <KSharedConfig>
 #include <QDBusConnectionInterface>
 #include <QDBusServiceWatcher>
+#include <QDir>
+#include <QFile>
 
 using namespace Qt::StringLiterals;
 
@@ -35,6 +37,51 @@ Power::Power(QObject *parent) : QObject(parent)
         Q_EMIT changed();
     });
     loadOptions();
+    loadChargeLimit();
+}
+
+void Power::loadChargeLimit()
+{
+    m_hasChargeLimit = false;
+    m_chargeLimitPath.clear();
+    const QDir ps(u"/sys/class/power_supply"_s);
+    for (const QString &entry : ps.entryList(QDir::Dirs | QDir::NoDotAndDotDot)) {
+        const QString p = ps.filePath(entry + u"/charge_control_end_threshold"_s);
+        QFile f(p);
+        if (f.exists() && f.open(QIODevice::ReadOnly)) {
+            bool ok = false;
+            const int v = QString::fromLatin1(f.readAll()).trimmed().toInt(&ok);
+            if (ok && v >= 50 && v <= 100) {
+                m_hasChargeLimit = true;
+                m_chargeLimitPath = p;
+                m_chargeLimit = v;
+                break;
+            }
+        }
+    }
+    Q_EMIT changed();
+}
+
+void Power::setChargeLimit(int percent)
+{
+    if (!m_hasChargeLimit)
+        return;
+    const int p = qBound(60, percent, 100);
+    // Ask PowerDevil charge threshold helper when available, fallback to direct sysfs write
+    QFile f(m_chargeLimitPath);
+    if (f.open(QIODevice::WriteOnly | QIODevice::Truncate)) {
+        f.write(QByteArray::number(p) + '\n');
+        f.close();
+        m_chargeLimit = p;
+        Q_EMIT changed();
+        return;
+    }
+    auto cfg = file();
+    cfg->group(u"BatteryManagement"_s).writeEntry("BatteryStopThreshold", p);
+    cfg->sync();
+    m_chargeLimit = p;
+    Q_EMIT changed();
+    Bus::call(this, PowerDevil, u"refreshStatus"_s, {}, {}, QDBusConnection::sessionBus());
 }
 
 void Power::loadBattery()
@@ -65,6 +112,7 @@ void Power::loadOptions()
     }
     const auto u = group(u"AC"_s, u"SuspendAndShutdown"_s);
     m_options[u"lid"_s] = u.readEntry("LidAction", int(Suspend));
+    m_options[u"lidExternal"_s] = u.readEntry("InhibitLidActionWhenExternalMonitorPresent", true) ? 1 : 0;
     m_options[u"button"_s] = u.readEntry("PowerButtonAction", int(Ask));
     // Screen locker defaults: on, after 5 minutes
     locker()->reparseConfiguration();
@@ -97,6 +145,9 @@ void Power::apply(const QString &option, int value)
         u.writeEntry("AutoSuspendAction", int(value > 0 ? Suspend : Nothing));
         if (value > 0)
             u.writeEntry("AutoSuspendIdleTimeoutSec", value);
+    } else if (option == u"lidExternal"_s) {
+        for (const auto &p : {u"AC"_s, u"Battery"_s, u"LowBattery"_s})
+            group(p, u"SuspendAndShutdown"_s).writeEntry("InhibitLidActionWhenExternalMonitorPresent", value != 0);
     } else {
         // Lid and power button behave the same on AC and battery
         for (const auto &p : {u"AC"_s, u"Battery"_s, u"LowBattery"_s})

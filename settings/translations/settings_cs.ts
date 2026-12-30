@@ -183,6 +183,30 @@
   <message><source>Shorter animations, nothing slides.</source><translation>Animace budou kratší a nic nepřejíždí.</translation></message>
 </context>
 <context><name>ScreenPage</name>
+    <message>
+        <source>Shows the same picture as %1.</source>
+        <translation>Ukazuje stejný obraz jako %1.</translation>
+    </message>
+    <message>
+        <source>Mirror main display</source>
+        <translation>Zrcadlit hlavní obrazovku</translation>
+    </message>
+    <message>
+        <source>Portrait (270°)</source>
+        <translation>Na výšku (270°)</translation>
+    </message>
+    <message>
+        <source>Landscape (flipped)</source>
+        <translation>Na šířku (vzhůru nohama)</translation>
+    </message>
+    <message>
+        <source>Portrait (90°)</source>
+        <translation>Na výšku (90°)</translation>
+    </message>
+    <message>
+        <source>Rotate the picture for a vertical monitor or projector.</source>
+        <translation>Otočí obraz pro svislý monitor nebo projektor.</translation>
+    </message>
   <message><source>Picture</source><translation>Obraz</translation></message>
   <message><source>Use this display</source><translation>Používat tuhle obrazovku</translation></message>
   <message><source>Resolution</source><translation>Rozlišení</translation></message>
@@ -381,6 +405,26 @@
     </message>
 </context>
 <context><name>Wifi</name>
+    <message>
+        <source>Server domain (optional, e.g. radius.school.cz)</source>
+        <translation>Doména serveru (nepovinné, např. radius.skola.cz)</translation>
+    </message>
+    <message>
+        <source>Anonymous identity (optional)</source>
+        <translation>Anonymní identita (nepovinné)</translation>
+    </message>
+    <message>
+        <source>Password</source>
+        <translation>Heslo</translation>
+    </message>
+    <message>
+        <source>Username or school e-mail</source>
+        <translation>Uživatelské jméno nebo školní e-mail</translation>
+    </message>
+    <message>
+        <source>Sign in with your company or school account (802.1X / eduroam).</source>
+        <translation>Přihlaste se firemním nebo školním účtem (802.1X / eduroam).</translation>
+    </message>
         <message>
             <source>No other networks nearby.</source>
             <translation>V okolí žádná další síť není.</translation>
@@ -436,6 +480,42 @@
     </message>
 </context>
 <context><name>InternetPage</name>
+    <message>
+        <source>Password, at least 8 characters</source>
+        <translation>Heslo, alespoň 8 znaků</translation>
+    </message>
+    <message>
+        <source>Hotspot name</source>
+        <translation>Název hotspotu</translation>
+    </message>
+    <message>
+        <source>Start hotspot</source>
+        <translation>Spustit hotspot</translation>
+    </message>
+    <message>
+        <source>Other devices can connect to this computer using the name and password below.</source>
+        <translation>Ostatní zařízení se připojí k tomuto počítači pomocí jména a hesla níže.</translation>
+    </message>
+    <message>
+        <source>Stop</source>
+        <translation>Zastavit</translation>
+    </message>
+    <message>
+        <source>Start…</source>
+        <translation>Spustit…</translation>
+    </message>
+    <message>
+        <source>Share this computer's internet over Wi-Fi.</source>
+        <translation>Nasdílí internet z tohoto počítače přes Wi-Fi.</translation>
+    </message>
+    <message>
+        <source>Sharing internet as %1</source>
+        <translation>Sdílí internet jako %1</translation>
+    </message>
+    <message>
+        <source>Wi-Fi hotspot</source>
+        <translation>Wi-Fi hotspot</translation>
+    </message>
         <message>
             <source>Advanced</source>
             <translation>Pokročilé</translation>
@@ -961,6 +1041,34 @@
 </context>
 <context><name>TextLookup</name>
     <message>
+        <source>left right balance audio hearing</source>
+        <translation>vyvážení levý pravý zvuk sluch</translation>
+    </message>
+    <message>
+        <source>mono sound hearing one ear</source>
+        <translation>mono zvuk sluch jedno ucho</translation>
+    </message>
+    <message>
+        <source>battery threshold health 80 limit</source>
+        <translation>limit nabíjení baterie ochrana 80</translation>
+    </message>
+    <message>
+        <source>lid external monitor dock clamshell</source>
+        <translation>víko externí monitor dokovací stanice</translation>
+    </message>
+    <message>
+        <source>hotspot tethering share internet access point</source>
+        <translation>hotspot sdílení internetu přístupový bod</translation>
+    </message>
+    <message>
+        <source>duplicate clone projector mirror</source>
+        <translation>zrcadlit duplikovat projektor stejný obraz</translation>
+    </message>
+    <message>
+        <source>rotate portrait landscape vertical monitor</source>
+        <translation>otočení na výšku na šířku svislý monitor</translation>
+    </message>
+    <message>
         <source>session restore startup</source>
         <translation>obnovení relace spuštění okna</translation>
     </message>
@@ -1296,6 +1404,10 @@
   <message><source>The language of the sign-in screen couldn't be changed.</source><translation>Jazyk přihlašovací obrazovky se nepodařilo změnit.</translation></message>
 </context>
 <context><name>Internet</name>
+    <message>
+        <source>Hotspot couldn't be started.</source>
+        <translation>Hotspot se nepodařilo spustit.</translation>
+    </message>
   <message><source>Wi-Fi couldn't be switched.</source><translation>Wi-Fi se nepodařilo přepnout.</translation></message>
   <message><source>The cable couldn't be connected.</source><translation>Připojení kabelem se nepodařilo.</translation></message>
   <message><source>The password is probably wrong.</source><translation>Heslo je nejspíš špatně.</translation></message>
@@ -1628,6 +1740,38 @@
   <message><source>The change didn't work. Try unplugging the device and plugging it in again.</source><translation>Změna se nepovedla. Zkuste zařízení odpojit a znovu připojit.</translation></message>
 </context>
 <context><name>AccessibilityPage</name>
+    <message>
+        <source>Right %1 %</source>
+        <translation>Vpravo %1 %</translation>
+    </message>
+    <message>
+        <source>Left %1 %</source>
+        <translation>Vlevo %1 %</translation>
+    </message>
+    <message>
+        <source>Center</source>
+        <translation>Uprostřed</translation>
+    </message>
+    <message>
+        <source>Shifts sound toward the left or right speaker.</source>
+        <translation>Posune zvuk víc do levého nebo pravého reproduktoru.</translation>
+    </message>
+    <message>
+        <source>Sound balance</source>
+        <translation>Vyvážení zvuku</translation>
+    </message>
+    <message>
+        <source>Combines left and right sound into both ears.</source>
+        <translation>Spojí levý a pravý kanál do obou uší stejně.</translation>
+    </message>
+    <message>
+        <source>Mono audio</source>
+        <translation>Mono zvuk</translation>
+    </message>
+    <message>
+        <source>Hearing</source>
+        <translation>Sluch</translation>
+    </message>
   <message><source>Seeing</source><translation>Vidění</translation></message>
   <message><source>Bigger text and buttons</source><translation>Větší písmo a tlačítka</translation></message>
   <message><source>Magnifier</source><translation>Lupa</translation></message>
@@ -1790,6 +1934,34 @@
   <message><source>The change wasn't saved. Try it again.</source><translation>Změna se neuložila. Zkuste to znovu.</translation></message>
 </context>
 <context><name>PowerPage</name>
+    <message>
+        <source>Closing the lid does nothing while another screen is plugged in.</source>
+        <translation>Zavření víka nic neudělá, dokud je připojený jiný monitor.</translation>
+    </message>
+    <message>
+        <source>Keep awake with an external monitor</source>
+        <translation>Neuspávat s připojeným monitorem</translation>
+    </message>
+    <message>
+        <source>60 % (always plugged in)</source>
+        <translation>60 % (stále v zásuvce)</translation>
+    </message>
+    <message>
+        <source>80 % (recommended)</source>
+        <translation>80 % (doporučeno)</translation>
+    </message>
+    <message>
+        <source>100 % (full)</source>
+        <translation>100 % (naplno)</translation>
+    </message>
+    <message>
+        <source>Stops charging early to help the battery last longer.</source>
+        <translation>Zastaví nabíjení dřív, aby baterie déle vydržela.</translation>
+    </message>
+    <message>
+        <source>Battery charge limit</source>
+        <translation>Limit nabíjení baterie</translation>
+    </message>
   <message><source>After %1</source><translation>Po %1</translation></message>
   <message><source>Never</source><translation>Nikdy</translation></message>
   <message><source>%1 %</source><translation>%1 %</translation></message>
