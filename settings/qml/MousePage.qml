@@ -124,16 +124,16 @@ SettingsPage {
                 onChange: yes => { if (!yes) Mice.apply(true, "scrollTwoFinger", true) }
             }
         }
-        Item {
-            visible: page.changedCount > 0; width: parent.width; height: restoreButton.height + Tokens.space3
-            TextButton { id: restoreButton; anchors.bottom: parent.bottom; character: "back"; text: qsTr("Restore defaults"); onTapped: page.restore() }
-        }
         KdeLinks {
             links: [
                 { id: "kcm_tablet", label: qsTr("Drawing tablet"), description: qsTr("Pen pressure, mapping and buttons."), when: Mice.hasTablet },
                 { id: "kcm_touchscreen", label: qsTr("Touchscreen"), description: qsTr("Enable or assign to a display."), when: Mice.hasTouchscreen },
                 { id: "kcm_gamecontroller", label: qsTr("Game controllers"), description: qsTr("Test buttons and sticks.") },
             ]
+        }
+        Item {
+            visible: page.changedCount > 0; width: parent.width; height: restoreButton.height + Tokens.space3
+            TextButton { id: restoreButton; anchors.bottom: parent.bottom; character: "back"; text: qsTr("Restore defaults"); onTapped: page.restore() }
         }
     }
 }

@@ -120,10 +120,6 @@ SettingsPage {
                 onChosenCount: id => WindowBehavior.apply("altTabScope", id)
             }
         }
-        Item {
-            visible: WindowBehavior.changedCount > 0; width: parent.width; height: restoreWinButton.height + Tokens.space3
-            TextButton { id: restoreWinButton; anchors.bottom: parent.bottom; character: "back"; text: qsTr("Restore defaults"); onTapped: WindowBehavior.restore() }
-        }
         KdeLinks {
             links: [
                 { id: "kcm_kwinoptions", label: qsTr("Window behavior"), description: qsTr("Focus, placement and titlebar actions.") },
@@ -131,6 +127,10 @@ SettingsPage {
                 { id: "kcm_kwin_virtualdesktops", label: qsTr("Virtual desktops"), description: qsTr("Names and arrangement of virtual desktops.") },
                 { id: "kcm_kwinxwayland", label: qsTr("Legacy X11 apps"), description: qsTr("Scaling and keyboard access for older X11 apps.") },
             ]
+        }
+        Item {
+            visible: WindowBehavior.changedCount > 0; width: parent.width; height: restoreWinButton.height + Tokens.space3
+            TextButton { id: restoreWinButton; anchors.bottom: parent.bottom; character: "back"; text: qsTr("Restore defaults"); onTapped: WindowBehavior.restore() }
         }
     }
 }

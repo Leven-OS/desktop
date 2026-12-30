@@ -144,15 +144,15 @@ SettingsPage {
             SelectionRow { label: qsTr("Units of measurement"); enabled: !Language.working && entries.length > 0; entries: page.languageOffer; picked: Language.separateFormats.LC_MEASUREMENT ?? Language.formats; valueTitle: Language.label(picked); onChosenCount: id => Language.setFormatKey("LC_MEASUREMENT", id) }
             SelectionRow { label: qsTr("Paper size"); enabled: !Language.working && entries.length > 0; entries: page.languageOffer; picked: Language.separateFormats.LC_PAPER ?? Language.formats; valueTitle: Language.label(picked); onChosenCount: id => Language.setFormatKey("LC_PAPER", id) }
         }
-        Item {
-            visible: page.moreChanges > 0; width: parent.width; height: restoreButton.height + Tokens.space3
-            TextButton { id: restoreButton; anchors.bottom: parent.bottom; character: "back"; text: qsTr("Restore defaults"); onTapped: { Keyboard.restoreTyping(); Language.resetSeparateFormats() } }
-        }
         KdeLinks {
             links: [
                 { id: "kcm_keys", label: qsTr("Keyboard shortcuts"), description: qsTr("View and change system shortcuts.") },
                 { id: "kcmspellchecking", label: qsTr("Spell checking"), description: qsTr("Languages and dictionary options.") },
             ]
+        }
+        Item {
+            visible: page.moreChanges > 0; width: parent.width; height: restoreButton.height + Tokens.space3
+            TextButton { id: restoreButton; anchors.bottom: parent.bottom; character: "back"; text: qsTr("Restore defaults"); onTapped: { Keyboard.restoreTyping(); Language.resetSeparateFormats() } }
         }
     }
     SelectionList { id: layoutList; headline: qsTr("Add a layout"); entries: Keyboard.allLayouts; onChosenCount: id => Keyboard.add(id) }
