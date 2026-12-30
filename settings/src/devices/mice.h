@@ -12,6 +12,8 @@ class Mice : public QObject
     // Properties of the first device of that type, empty = none
     Q_PROPERTY(QVariantMap mouse READ mouse NOTIFY changed)
     Q_PROPERTY(QVariantMap touchpad READ touchpad NOTIFY changed)
+    Q_PROPERTY(bool hasTablet MEMBER m_hasTablet NOTIFY changed)
+    Q_PROPERTY(bool hasTouchscreen MEMBER m_hasTouchscreen NOTIFY changed)
     Q_PROPERTY(bool middleClickPaste READ middleClickPaste WRITE setMiddleClickPaste NOTIFY changed)
     Q_PROPERTY(QString error MEMBER m_error NOTIFY changed)
 public:
@@ -32,5 +34,7 @@ private:
     QString m_error;
     int m_roundNumber = 0;
     bool m_loaded = false;
+    bool m_hasTablet = false;
+    bool m_hasTouchscreen = false;
     bool m_middleClickPaste = true;
 };

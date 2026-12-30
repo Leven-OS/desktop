@@ -50,15 +50,25 @@ void Mice::load()
             return;
         }
         auto newer = std::make_shared<QMap<QString, QVariantMap>>();
+        auto tablet = std::make_shared<bool>(false);
+        auto touchscreen = std::make_shared<bool>(false);
         auto remaining = std::make_shared<qsizetype>(names.size());
         for (const QString &j : names)
-            Bus::call(this, {KWin, Root + u'/' + j, Properties}, u"GetAll"_s, {Devices}, [this, roundNumber, newer, remaining, j](const QDBusMessage &o) {
-                if (!Bus::failed(o))
-                    if (const auto v = qdbus_cast<QVariantMap>(o.arguments().value(0)); v[u"pointer"_s].toBool())
+            Bus::call(this, {KWin, Root + u'/' + j, Properties}, u"GetAll"_s, {Devices}, [this, roundNumber, newer, tablet, touchscreen, remaining, j](const QDBusMessage &o) {
+                if (!Bus::failed(o)) {
+                    const auto v = qdbus_cast<QVariantMap>(o.arguments().value(0));
+                    if (v[u"pointer"_s].toBool())
                         newer->insert(j, v);
+                    if (v[u"tabletTool"_s].toBool() || v[u"tabletPad"_s].toBool())
+                        *tablet = true;
+                    if (v[u"touch"_s].toBool())
+                        *touchscreen = true;
+                }
                 if (--*remaining || roundNumber != m_roundNumber)
                     return;
                 m_devices = *newer;
+                m_hasTablet = *tablet;
+                m_hasTouchscreen = *touchscreen;
                 m_loaded = true;
                 Q_EMIT changed();
             }, QDBusConnection::sessionBus());

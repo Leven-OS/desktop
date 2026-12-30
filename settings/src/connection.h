@@ -5,22 +5,21 @@
 
 class QQuickWindow;
 
-// System glue: a second launch shows the open window, and opening Plasma settings
+// System glue: a second launch shows the open window, and opening vetted KDE modules
 class Connection : public QObject
 {
     Q_OBJECT
     Q_PROPERTY(QString page READ page NOTIFY pageChanged)
-    Q_PROPERTY(bool hasAdvanced READ hasAdvanced CONSTANT)
     Q_PROPERTY(QString name READ name CONSTANT)
 public:
     using QObject::QObject;
     // Returns false if Settings is already running; that one is told to show up
     bool signIn(const QString &page);
     void setWindow(QQuickWindow *window) { m_window = window; }
-    bool hasAdvanced() const;
     QString name() const;
     QString page() const { return m_page; }
-    Q_INVOKABLE void openAdvanced();
+    Q_INVOKABLE bool hasKdeModule(const QString &id) const;
+    Q_INVOKABLE void openKdeModule(const QString &id) const;
 public Q_SLOTS:
     Q_SCRIPTABLE void reveal(const QString &grant, const QString &page);
 Q_SIGNALS:

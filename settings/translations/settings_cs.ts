@@ -189,6 +189,42 @@
 </context>
 <context><name>WindowsPage</name>
     <message>
+        <source>Window behavior, rules and virtual desktops</source>
+        <translation>Chování oken, pravidla a virtuální plochy</translation>
+    </message>
+    <message>
+        <source>Window behavior</source>
+        <translation>Chování oken</translation>
+    </message>
+    <message>
+        <source>Focus, placement and titlebar actions.</source>
+        <translation>Zaměření, umístění a klikání na lištu okna.</translation>
+    </message>
+    <message>
+        <source>Window rules</source>
+        <translation>Pravidla oken</translation>
+    </message>
+    <message>
+        <source>Special size or position rules for individual apps.</source>
+        <translation>Vlastní velikost nebo poloha pro vybrané programy.</translation>
+    </message>
+    <message>
+        <source>Virtual desktops</source>
+        <translation>Virtuální plochy</translation>
+    </message>
+    <message>
+        <source>Names and arrangement of virtual desktops.</source>
+        <translation>Názvy a rozvržení virtuálních ploch.</translation>
+    </message>
+    <message>
+        <source>Legacy X11 apps</source>
+        <translation>Starší aplikace X11</translation>
+    </message>
+    <message>
+        <source>Scaling and keyboard access for older X11 apps.</source>
+        <translation>Zvětšení a přístup ke klávesnici pro starší programy X11.</translation>
+    </message>
+    <message>
         <source>More options</source>
         <translation>Další možnosti</translation>
     </message>
@@ -315,6 +351,12 @@
   <message><source>Shorter animations, nothing slides.</source><translation>Animace budou kratší a nic nepřejíždí.</translation></message>
 </context>
 <context><name>ScreenPage</name>
+  <message><source>Where it stands</source><translation>Kde stojí</translation></message>
+  <message><source>Seen from the main display, so the pointer goes the right way.</source><translation>Při pohledu na hlavní obrazovku, aby ukazatel přejížděl správným směrem.</translation></message>
+  <message><source>Left</source><translation>Vlevo</translation></message>
+  <message><source>Right</source><translation>Vpravo</translation></message>
+  <message><source>Above</source><translation>Nahoře</translation></message>
+  <message><source>Below</source><translation>Dole</translation></message>
     <message>
         <source>%1 K</source>
         <translation>%1 K</translation>
@@ -422,6 +464,22 @@
   <message><source>Shows five apps you open most, above the alphabetical list.</source><translation>Nad abecedním seznamem ukáže pět aplikací, které otevíráte nejvíc.</translation></message>
 </context>
 <context><name>SoundPage</name>
+    <message>
+        <source>More options</source>
+        <translation>Další možnosti</translation>
+    </message>
+    <message>
+        <source>Default</source>
+        <translation>Výchozí</translation>
+    </message>
+    <message>
+        <source>Audio profiles and ports</source>
+        <translation>Zvukové profily a porty</translation>
+    </message>
+    <message>
+        <source>Switch HDMI, headset and speaker profiles.</source>
+        <translation>Přepínání profilů pro HDMI, sluchátka a reproduktory.</translation>
+    </message>
     <message>
         <source>Speak into the microphone to test it.</source>
         <translation>Promluvte do mikrofonu, abyste ho vyzkoušeli.</translation>
@@ -864,6 +922,22 @@
 </context>
 <context><name>LanguagePage</name>
     <message>
+        <source>Keyboard shortcuts</source>
+        <translation>Klávesové zkratky</translation>
+    </message>
+    <message>
+        <source>View and change system shortcuts.</source>
+        <translation>Zobrazení a úprava klávesových zkratek systému.</translation>
+    </message>
+    <message>
+        <source>Spell checking</source>
+        <translation>Kontrola pravopisu</translation>
+    </message>
+    <message>
+        <source>Languages and dictionary options.</source>
+        <translation>Jazyky a nastavení slovníku.</translation>
+    </message>
+    <message>
         <source>Paper size</source>
         <translation>Formát papíru</translation>
     </message>
@@ -1143,6 +1217,7 @@
   <message><source>Part of the system</source><translation>součást systému</translation></message>
 </context>
 <context><name>SinglePermissions</name>
+  <message><source>It's installed as part of the system and it can do everything you can.</source><translation>Je součástí systému a smí všechno, co vy.</translation></message>
   <message><source>It has to ask you first</source><translation>Nejdřív se vás musí zeptat</translation></message>
   <message><source>You allowed it</source><translation>Povolili jste</translation></message>
   <message><source>You don't allow it</source><translation>Nepovolili jste</translation></message>
@@ -1217,6 +1292,22 @@
   <message><source>The report couldn't be saved to Documents. Copy it instead.</source><translation>Zprávu se nepodařilo uložit do Dokumentů. Zkopírujte ji.</translation></message>
 </context>
 <context><name>ComputerPage</name>
+    <message>
+        <source>More options</source>
+        <translation>Další možnosti</translation>
+    </message>
+    <message>
+        <source>Default</source>
+        <translation>Výchozí</translation>
+    </message>
+    <message>
+        <source>User folder locations</source>
+        <translation>Umístění složek</translation>
+    </message>
+    <message>
+        <source>Change where Documents, Downloads and Pictures are stored.</source>
+        <translation>Změna umístění složek Dokumenty, Stažené a Obrázky.</translation>
+    </message>
   <message><source>Report for a helper</source><translation>Zpráva pro pomocníka</translation></message>
   <message><source>A readable report about the computer and its errors, for whoever helps you.</source><translation>Čitelná zpráva o počítači a jeho chybách pro toho, kdo vám pomáhá.</translation></message>
   <message><source>What takes up space</source><translation>Co zabírá místo</translation></message>
@@ -1896,6 +1987,30 @@
 </context>
 <context><name>MousePage</name>
     <message>
+        <source>Drawing tablet</source>
+        <translation>Grafický tablet</translation>
+    </message>
+    <message>
+        <source>Pen pressure, mapping and buttons.</source>
+        <translation>Přítlak pera, mapování a tlačítka.</translation>
+    </message>
+    <message>
+        <source>Touchscreen</source>
+        <translation>Dotyková obrazovka</translation>
+    </message>
+    <message>
+        <source>Enable or assign to a display.</source>
+        <translation>Zapnutí nebo přiřazení k obrazovce.</translation>
+    </message>
+    <message>
+        <source>Game controllers</source>
+        <translation>Herní ovladače</translation>
+    </message>
+    <message>
+        <source>Test buttons and sticks.</source>
+        <translation>Vyzkoušení tlačítek a páček.</translation>
+    </message>
+    <message>
         <source>Pastes the last selected text when you click the middle button.</source>
         <translation>Po kliknutí prostředním tlačítkem vloží naposledy označený text.</translation>
     </message>
@@ -2473,6 +2588,7 @@ Hesla a programy přenést nejdou. Pokud máte v prohlížeči ve Windows zapnut
   <message><source>Some previews couldn't be deleted.</source><translation>Některé náhledy se nepodařilo smazat.</translation></message>
 </context>
 <context><name>PhonePage</name>
+  <message><source>Receive from my devices</source><translation>Přijímat z mých zařízení</translation></message>
   <message><source>Connecting to phones couldn't be started. Files won't arrive until it works again.</source><translation>Spojení s telefony se nepodařilo spustit. Dokud nezačne fungovat, soubory nepřijdou.</translation></message>
   <message><source>The device couldn't be removed.</source><translation>Zařízení se nepodařilo odebrat.</translation></message>
   <message><source>Photos, files and texts from a connected phone are saved to Downloads and the computer lets you know.</source><translation>Fotky, soubory a texty z připojeného telefonu. Soubory se uloží do Stažených a počítač vám dá vědět.</translation></message>
@@ -2698,6 +2814,13 @@ Hesla a programy přenést nejdou. Pokud máte v prohlížeči ve Windows zapnut
     <message>
         <source>The change couldn't be saved. The disk may be full.</source>
         <translation>Změnu se nepodařilo uložit. Možná je plný disk.</translation>
+    </message>
+</context>
+<context>
+    <name>KdeLinks</name>
+    <message>
+        <source>More in KDE settings</source>
+        <translation>Další v nastavení KDE</translation>
     </message>
 </context>
 </TS>
