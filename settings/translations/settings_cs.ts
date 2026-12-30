@@ -2605,10 +2605,10 @@ Hesla a programy přenést nejdou. Pokud máte v prohlížeči ve Windows zapnut
   <message><source>Get the app on your phone</source><translation>Aplikace do telefonu</translation></message>
   <message><source>Connect the phone</source><translation>Spojit s telefonem</translation></message>
   <message><source>Connected: %1</source><translation>Připojeno: %1</translation></message>
-  <message><source>Point your phone's camera at the code. A page with the Zima Connect app opens. So far it's only for Android.</source><translation>Namiřte na kód foťák telefonu. Otevře se stránka s aplikací Zima Connect. Zatím je jen pro Android.</translation></message>
+  <message><source>Point your phone's camera at the code. A page with the Leven Connect app opens. So far it's only for Android.</source><translation>Namiřte na kód foťák telefonu. Otevře se stránka s aplikací Leven Connect. Zatím je jen pro Android.</translation></message>
   <message><source>Copy the code and send it to your phone, for example in a message to yourself. Paste it in the app under “Enter code”. It works only once and for 15 minutes.</source><translation>Zkopírujte kód a pošlete si ho do telefonu, třeba zprávou sami sobě. V aplikaci ho vložte pod „Enter code“. Platí jen jednou a 15 minut.</translation></message>
   <message><source>In the app choose “Enter code”, then “Scan QR code”, and point the phone here. Both have to be on the same Wi-Fi.</source><translation>V aplikaci zvolte „Enter code“, potom „Scan QR code“ a namiřte telefon sem. Obojí musí být na stejné Wi-Fi.</translation></message>
-  <message><source>Try it: in the phone open a photo, tap Share and choose this computer. It will be saved to Downloads.</source><translation>Vyzkoušejte to: v telefonu otevřete fotku, klepněte na Sdílet a vyberte Zima Connect. Uloží se do Stažených.</translation></message>
+  <message><source>Try it: in the phone open a photo, tap Share and choose this computer. It will be saved to Downloads.</source><translation>Vyzkoušejte to: v telefonu otevřete fotku, klepněte na Sdílet a vyberte Leven Connect. Uloží se do Stažených.</translation></message>
   <message><source>I have the app</source><translation>Aplikaci mám</translation></message>
   <message><source>Done</source><translation>Hotovo</translation></message>
   <message><source>Cancel</source><translation>Zrušit</translation></message>
@@ -2620,7 +2620,7 @@ Hesla a programy přenést nejdou. Pokud máte v prohlížeči ve Windows zapnut
   <message><source>Can't scan it</source><translation>Nejde to naskenovat</translation></message>
   <message><source>%1 · may send files, texts and links</source><translation>%1 · smí posílat soubory, texty a odkazy</translation></message>
   <message><source>Server and computers</source><translation>Server a počítače</translation></message>
-  <message><source>Zima Connect server</source><translation>Server Zima Connect</translation></message>
+  <message><source>Leven Connect server</source><translation>Server Leven Connect</translation></message>
   <message><source>This computer belongs to %1. The devices of everyone on the server are in the list above.</source><translation>Počítač tu patří k člověku %1. Zařízení všech lidí na serveru jsou v seznamu výš.</translation></message>
   <message><source>If you have one at home, all devices of the family connect at once.</source><translation>Máte-li ho doma, připojí se všechna zařízení rodiny najednou.</translation></message>
   <message><source>Disconnect</source><translation>Odpojit</translation></message>
@@ -2638,7 +2638,7 @@ Hesla a programy přenést nejdou. Pokud máte v prohlížeči ve Windows zapnut
   <message><source>On the other computer open Settings, Devices, Phone and choose Add a phone, then Can't scan it. Copy the code from there.</source><translation>Na druhém počítači otevřete Nastavení › Zařízení › Telefon, zvolte „Přidat telefon“ a pak „Nejde to naskenovat“. Kód odtud zkopírujte.</translation></message>
   <message><source>Connecting…</source><translation>Připojuji…</translation></message>
   <message><source>Code</source><translation>Kód</translation></message>
-  <message><source>This isn't a Zima Connect code. Copy the whole code again.</source><translation>Tohle není kód ze Zima Connect. Zkopírujte ho znovu celý.</translation></message>
+  <message><source>This isn't a Leven Connect code. Copy the whole code again.</source><translation>Tohle není kód z Leven Connect. Zkopírujte ho znovu celý.</translation></message>
   <message><source>The code was already used or has expired. Create a new one.</source><translation>Kód už někdo použil nebo vypršel. Vytvořte nový.</translation></message>
   <message><source>The server doesn't answer. Is it turned on and is this computer on the same network?</source><translation>Server neodpovídá. Je zapnutý a je počítač ve stejné síti?</translation></message>
   <message><source>The other computer doesn't answer. Is it turned on and on the same network?</source><translation>Druhý počítač neodpovídá. Je zapnutý a ve stejné síti?</translation></message>

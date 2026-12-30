@@ -52,7 +52,7 @@ SettingsPage {
         label: qsTr("Server and computers")
         CardRow {
             readonly property bool je: !!Sharing.household.label
-            character: "home"; label: je ? Sharing.household.label : qsTr("Zima Connect server")
+            character: "home"; label: je ? Sharing.household.label : qsTr("Leven Connect server")
             description: je ? qsTr("This computer belongs to %1. The devices of everyone on the server are in the list above.").arg(Sharing.household.person) : qsTr("If you have one at home, all devices of the family connect at once.")
             TextButton { text: parent.parent.je ? qsTr("Disconnect") : qsTr("Connect"); onTapped: Sharing.household.label ? leave.open_up() : byCode.reveal(true) }
         }
@@ -95,7 +95,7 @@ SettingsPage {
             TextLabel {
                 visible: byCode.proc !== ""; width: parent.width; wrapMode: Text.WordWrap; color: Tokens.error
                 Accessible.role: Accessible.AlertMessage; Accessible.name: text
-                text: ({ code: qsTr("This isn't a Zima Connect code. Copy the whole code again."), is_not_valid: qsTr("The code was already used or has expired. Create a new one."),
+                text: ({ code: qsTr("This isn't a Leven Connect code. Copy the whole code again."), is_not_valid: qsTr("The code was already used or has expired. Create a new one."),
                          unavailable: byCode.server ? qsTr("The server doesn't answer. Is it turned on and is this computer on the same network?") : qsTr("The other computer doesn't answer. Is it turned on and on the same network?") })[byCode.proc] ?? qsTr("It couldn't be connected. Try it again.")
             }
         }
@@ -116,7 +116,7 @@ SettingsPage {
         closeItself: false
         onOpened: { step = "app"; manual = false; Sharing.requestCode() }
         headline: step === "app" ? qsTr("Get the app on your phone") : step === "connect" ? qsTr("Connect the phone") : qsTr("Connected: %1").arg(who)
-        text: step === "app" ? qsTr("Point your phone's camera at the code. A page with the Zima Connect app opens. So far it's only for Android.")
+        text: step === "app" ? qsTr("Point your phone's camera at the code. A page with the Leven Connect app opens. So far it's only for Android.")
             : step === "connect" ? manual ? qsTr("Copy the code and send it to your phone, for example in a message to yourself. Paste it in the app under “Enter code”. It works only once and for 15 minutes.") : qsTr("In the app choose “Enter code”, then “Scan QR code”, and point the phone here. Both have to be on the same Wi-Fi.")
             : qsTr("Try it: in the phone open a photo, tap Share and choose this computer. It will be saved to Downloads.")
         confirmButton: step === "app" ? qsTr("I have the app") : step === "done" ? qsTr("Done") : ""
