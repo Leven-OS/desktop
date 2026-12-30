@@ -124,5 +124,13 @@ SettingsPage {
             visible: WindowBehavior.changedCount > 0; width: parent.width; height: restoreWinButton.height + Tokens.space3
             TextButton { id: restoreWinButton; anchors.bottom: parent.bottom; character: "back"; text: qsTr("Restore defaults"); onTapped: WindowBehavior.restore() }
         }
+        KdeLinks {
+            links: [
+                { id: "kcm_kwinoptions", label: qsTr("Window behavior"), description: qsTr("Focus, placement and titlebar actions.") },
+                { id: "kcm_kwinrules", label: qsTr("Window rules"), description: qsTr("Special size or position rules for individual apps.") },
+                { id: "kcm_kwin_virtualdesktops", label: qsTr("Virtual desktops"), description: qsTr("Names and arrangement of virtual desktops.") },
+                { id: "kcm_kwinxwayland", label: qsTr("Legacy X11 apps"), description: qsTr("Scaling and keyboard access for older X11 apps.") },
+            ]
+        }
     }
 }
