@@ -76,6 +76,10 @@ SettingsPage {
                 }
             }
         }
+        Explanation { headline: qsTr("Does somebody need to connect from the internet?"); text: qsTr("Then the port has to be opened on your router too. Its address is usually in the details of your network on the Internet page as Router.") }
+    }
+    Column {
+        width: parent.width
         Group {
             visible: SystemExtras.hasSharing
             label: qsTr("Folders shared with Windows")
@@ -100,7 +104,6 @@ SettingsPage {
                 { id: "kcm_krdpserver", label: qsTr("Remote desktop"), description: qsTr("See and control this computer from another one. Off until you set it up.") },
             ]
         }
-        Explanation { headline: qsTr("Does somebody need to connect from the internet?"); text: qsTr("Then the port has to be opened on your router too. Its address is usually in the details of your network on the Internet page as Router.") }
     }
 
     FolderDialog { id: sharedFolder; title: qsTr("Choose a folder to share"); onAccepted: { shareForm.folder = selectedFolder; shareForm.open_up() } }
