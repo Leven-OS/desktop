@@ -100,6 +100,9 @@ int main(int argc, char **argv)
     qmlRegisterSingletonInstance("Shell.Core", 1, 0, "Daily", &daily);
 
     Drives drives(true);
+    const auto followArrival = [&] { drives.setArrival(settings->driveAction()); };
+    followArrival();
+    QObject::connect(settings, &Settings::changed, &drives, followArrival);
     qmlRegisterSingletonInstance("Shell.Core", 1, 0, "Drives", &drives);
     QObject::connect(&drives, &Drives::ready, &app, [](const QByteArray &path) { (new KIO::OpenUrlJob(QUrl::fromLocalFile(QFile::decodeName(path))))->start(); });
 

@@ -231,9 +231,9 @@ FocusScope {
                 }
                 onClicked: u => {
                     if (u.button === Qt.RightButton) { menu.entries = area.iconOffer(); menu.reveal(mouse, u.x, u.y, icon_.file) }
-                    else if (!(u.modifiers & Qt.ControlModifier)) area.selection(icon_.file, false)
+                    else if (!(u.modifiers & Qt.ControlModifier)) { area.selection(icon_.file, false); if (Application.styleHints.singleClickActivation && !(u.modifiers & Qt.ShiftModifier)) Icons.open_up([icon_.file]) }
                 }
-                onDoubleClicked: u => { if (u.button === Qt.LeftButton) Icons.open_up([icon_.file]) }
+                onDoubleClicked: u => { if (u.button === Qt.LeftButton && !Application.styleHints.singleClickActivation) Icons.open_up([icon_.file]) }
                 DragSource {
                     grip: mouse
                     picture: body
