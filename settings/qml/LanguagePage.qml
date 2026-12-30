@@ -13,7 +13,7 @@ SettingsPage {
                       [qsTr("Time format")]: "more", [qsTr("Numbers format")]: "more", [qsTr("Currency format")]: "more", [qsTr("Units of measurement")]: "more", [qsTr("Paper size")]: "more",
                       [qsTr("Keyboard shortcuts")]: "shortcuts", [qsTr("Edit keyboard shortcuts")]: "editShortcuts" })
     parentPart: cast === "editShortcuts" ? "more" : ""
-    readonly property int moreChanges: Keyboard.typingChanges + Language.separateFormatChanges
+    readonly property int moreChanges: Keyboard.typingChanges + Language.separateFormatChanges + Shortcuts.changedCount
     readonly property var typing: Keyboard.typing
     readonly property var languageOffer: Language.languages.map(j => ({ id: j.id, label: j.label, description: j.finished ? j.description : qsTr("will be downloaded") }))
     readonly property var hotkeys: [
@@ -160,7 +160,7 @@ SettingsPage {
         }
         Item {
             visible: page.moreChanges > 0; width: parent.width; height: restoreButton.height + Tokens.space3
-            TextButton { id: restoreButton; anchors.bottom: parent.bottom; character: "back"; text: qsTr("Restore defaults"); onTapped: { Keyboard.restoreTyping(); Language.resetSeparateFormats() } }
+            TextButton { id: restoreButton; anchors.bottom: parent.bottom; character: "back"; text: qsTr("Restore defaults"); onTapped: { Keyboard.restoreTyping(); Language.resetSeparateFormats(); Shortcuts.resetAll() } }
         }
     }
     Loader { width: parent.width; active: page.cast === "shortcuts"; visible: active; sourceComponent: ShortcutsView { width: page.contentBreadth; editable: false } }
