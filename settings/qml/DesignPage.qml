@@ -41,23 +41,35 @@ SettingsPage {
         }
     }
 
-    Row {
-        visible: page.cast === "wallpaper"
-        spacing: Tokens.space4
-        Choice {
-            width: (page.contentBreadth - Tokens.space4) / 2; previewHeight: 220
-            text: qsTr("Matches the color"); chosen: !page.ownWallpaper
-            onTapped: Settings.apply("wallpaper", "")
-            Image { anchors.fill: parent; source: Tokens.wallpaper; sourceSize.width: 840; fillMode: Image.PreserveAspectCrop; asynchronous: true; retainWhileLoading: true }
+    Column {
+        visible: page.cast === "wallpaper"; width: parent.width; spacing: Tokens.space4
+        Row {
+            spacing: Tokens.space4
+            Choice {
+                width: (page.contentBreadth - Tokens.space4) / 2; previewHeight: 220
+                text: qsTr("Matches the color"); chosen: !page.ownWallpaper
+                onTapped: Settings.apply("wallpaper", "")
+                Image { anchors.fill: parent; source: Tokens.wallpaper; sourceSize.width: 840; fillMode: Image.PreserveAspectCrop; asynchronous: true; retainWhileLoading: true }
+            }
+            Choice {
+                width: (page.contentBreadth - Tokens.space4) / 2; previewHeight: 220
+                text: page.ownWallpaper ? qsTr("Your picture") : qsTr("Choose a picture…"); chosen: page.ownWallpaper
+                onTapped: selection.open()
+                Rectangle { anchors.fill: parent; color: Tokens.lowered }
+                Image { id: mine; anchors.fill: parent; source: Settings.wallpaper; sourceSize.width: 840; fillMode: Image.PreserveAspectCrop; asynchronous: true }
+                Character { visible: !page.ownWallpaper; anchors.centerIn: parent; name: "addButton"; extent: 28 }
+                TextLabel { visible: mine.status === Image.Error; anchors.fill: parent; anchors.margins: 12; text: qsTr("The picture can't be opened. Choose another one."); wrapMode: Text.WordWrap; horizontalAlignment: Text.AlignHCenter; verticalAlignment: Text.AlignVCenter }
+            }
         }
-        Choice {
-            width: (page.contentBreadth - Tokens.space4) / 2; previewHeight: 220
-            text: page.ownWallpaper ? qsTr("Your picture") : qsTr("Choose a picture…"); chosen: page.ownWallpaper
-            onTapped: selection.open()
-            Rectangle { anchors.fill: parent; color: Tokens.lowered }
-            Image { id: mine; anchors.fill: parent; source: Settings.wallpaper; sourceSize.width: 840; fillMode: Image.PreserveAspectCrop; asynchronous: true }
-            Character { visible: !page.ownWallpaper; anchors.centerIn: parent; name: "addButton"; extent: 28 }
-            TextLabel { visible: mine.status === Image.Error; anchors.fill: parent; anchors.margins: 12; text: qsTr("The picture can't be opened. Choose another one."); wrapMode: Text.WordWrap; horizontalAlignment: Text.AlignHCenter; verticalAlignment: Text.AlignVCenter }
+        Group {
+            visible: page.ownWallpaper
+            SelectionRow {
+                width: page.contentBreadth
+                label: qsTr("Wallpaper placement"); description: qsTr("How your picture fits on the screen.")
+                picked: Settings.wallpaperFit
+                entries: [{ id: "crop", label: qsTr("Fill screen") }, { id: "fit", label: qsTr("Fit whole picture") }, { id: "center", label: qsTr("Center") }, { id: "tile", label: qsTr("Tile") }]
+                onChosenCount: id => Settings.apply("wallpaperFit", id)
+            }
         }
     }
 

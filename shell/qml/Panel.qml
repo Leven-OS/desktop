@@ -427,7 +427,7 @@ Window {
                     id: clock
                     x: Tokens.space3 + 1; anchors.verticalCenter: parent.verticalCenter
                     readonly property date ted: Minutes.ted
-                    TextLabel { id: time; anchors.right: parent.right; styleName: "emphasis"; text: clock.ted.toLocaleTimeString(Qt.locale(), Settings.clockSeconds ? "H:mm:ss" : "H:mm"); font.features: ({ "tnum": 1 }) }
+                    TextLabel { id: time; anchors.right: parent.right; styleName: "emphasis"; text: clock.ted.toLocaleTimeString(Qt.locale(), Settings.clock12h ? (Settings.clockSeconds ? "h:mm:ss AP" : "h:mm AP") : (Settings.clockSeconds ? "H:mm:ss" : "H:mm")); font.features: ({ "tnum": 1 }) }
                     TextLabel { id: dayDate; visible: Settings.clockDate; anchors.right: parent.right; styleName: "male"; text: clock.ted.toLocaleDateString(Qt.locale(), qsTr("ddd M/d")); font.features: ({ "tnum": 1 }) }
                 }
             }

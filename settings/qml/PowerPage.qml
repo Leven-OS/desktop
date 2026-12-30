@@ -41,6 +41,14 @@ SettingsPage {
             label: qsTr("Battery"); description: Power.batteryStatus; value: qsTr("%1 %").arg(Power.battery)
         }
         SelectionRow {
+            visible: Power.hasChargeLimit
+            width: page.contentBreadth
+            label: qsTr("Battery charge limit"); description: qsTr("Stops charging early to help the battery last longer.")
+            picked: String(Power.chargeLimit)
+            entries: [{ id: "100", label: qsTr("100 % (full)") }, { id: "80", label: qsTr("80 % (recommended)") }, { id: "60", label: qsTr("60 % (always plugged in)") }]
+            onChosenCount: id => Power.setChargeLimit(Number(id))
+        }
+        SelectionRow {
             visible: Power.performanceLevels.length > 1
             width: page.contentBreadth
             readonly property var titles: ({ "power-saver": qsTr("Save energy"), "balanced": qsTr("Balanced"), "performance": qsTr("Full power") })
@@ -70,5 +78,11 @@ SettingsPage {
         label: qsTr("Button and lid")
         Activity { option: "button"; label: qsTr("Power button"); activities: [[Power.Ask, qsTr("Ask what to do")], [Power.Suspend, qsTr("Sleep")], [Power.TurnOff, qsTr("Shut down")], [Power.Nothing, qsTr("Do nothing")]] }
         Activity { visible: Power.hasLid; option: "lid"; label: qsTr("Closing the lid"); activities: [[Power.Suspend, qsTr("Sleep")], [Power.Lock, qsTr("Lock")], [Power.Dim, qsTr("Turn off the display")], [Power.Nothing, qsTr("Do nothing")]] }
+        SwitcherRow {
+            visible: Power.hasLid; width: page.contentBreadth
+            label: qsTr("Keep awake with an external monitor"); description: qsTr("Closing the lid does nothing while another screen is plugged in.")
+            is_on: (Power.options.lidExternal ?? 1) !== 0
+            onChange: yes => Power.apply("lidExternal", yes ? 1 : 0)
+        }
     }
 }

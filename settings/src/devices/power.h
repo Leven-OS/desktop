@@ -18,6 +18,8 @@ class Power : public QObject
     // "Charging, full in 1 h 20 min"
     Q_PROPERTY(QString batteryStatus READ batteryStatus NOTIFY changed)
     Q_PROPERTY(bool hasLid MEMBER m_hasLid NOTIFY changed)
+    Q_PROPERTY(bool hasChargeLimit MEMBER m_hasChargeLimit NOTIFY changed)
+    Q_PROPERTY(int chargeLimit MEMBER m_chargeLimit NOTIFY changed)
     // power-saver, balanced, performance; empty = not supported
     Q_PROPERTY(QStringList performanceLevels MEMBER m_performanceLevels NOTIFY changed)
     Q_PROPERTY(QString performance MEMBER m_performance NOTIFY changed)
@@ -32,6 +34,7 @@ public:
     int battery() const { return qRound(m_battery.value(QStringLiteral("Percentage")).toDouble()); }
     QString batteryStatus() const;
     Q_INVOKABLE void apply(const QString &option, int value);
+    Q_INVOKABLE void setChargeLimit(int percent);
     Q_INVOKABLE void setPerformance(const QString &performance);
     Q_INVOKABLE static QString duration(int seconds);
     Q_INVOKABLE void closeError() { m_error.clear(); Q_EMIT changed(); }
@@ -42,8 +45,10 @@ private Q_SLOTS:
     void loadPerformance();
 private:
     void loadOptions();
+    void loadChargeLimit();
     QVariantMap m_battery, m_options;
     QStringList m_performanceLevels;
-    QString m_performance, m_error;
-    bool m_isRunning = false, m_loaded = false, m_canSuspend = true, m_hasLid = false;
+    QString m_performance, m_error, m_chargeLimitPath;
+    int m_chargeLimit = 100;
+    bool m_isRunning = false, m_loaded = false, m_canSuspend = true, m_hasLid = false, m_hasChargeLimit = false;
 };

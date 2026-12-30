@@ -76,7 +76,7 @@ Item {
         Item {
             Column {
                 anchors.centerIn: parent
-                Text { anchors.horizontalCenter: parent.horizontalCenter; text: overlay.ted.toLocaleTimeString(Qt.locale(), "H:mm"); color: Tokens.text; font { family: Tokens.strongFont; pixelSize: 72; weight: Tokens.weightClock; features: ({ "tnum": 1 }) } }
+                Text { anchors.horizontalCenter: parent.horizontalCenter; text: overlay.ted.toLocaleTimeString(Qt.locale(), Settings.clock12h ? "h:mm AP" : "H:mm"); color: Tokens.text; font { family: Tokens.strongFont; pixelSize: 72; weight: Tokens.weightClock; features: ({ "tnum": 1 }) } }
                 TextLabel { anchors.horizontalCenter: parent.horizontalCenter; text: overlay.ted.toLocaleDateString(Qt.locale(), qsTr("dddd, MMMM d")); color: Tokens.text2 }
             }
         }

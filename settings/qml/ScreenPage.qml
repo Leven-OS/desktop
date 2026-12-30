@@ -128,6 +128,14 @@ SettingsPage {
             is_on: Settings.nightMode; onChange: yes => Settings.apply("nightMode", yes)
         }
         TimeRange { prefix: "night" }
+        SliderRow {
+            width: page.contentBreadth
+            enabled: Settings.nightMode; opacity: enabled ? 1 : 0.45
+            label: qsTr("Night light warmth"); description: qsTr("Lower values make the screen warmer.")
+            sliderBar { least: 1700; most: 6500; step: 100; defaults: 4000; value: Settings.nightTemperature }
+            valueText: qsTr("%1 K").arg(sliderBar.value)
+            onChange: h => Settings.apply("nightTemperature", h)
+        }
         TextLabel {
             visible: text !== ""
             x: Tokens.space4; width: page.contentBreadth - 2 * x; height: visible ? 48 : 0; verticalAlignment: Text.AlignVCenter; wrapMode: Text.WordWrap

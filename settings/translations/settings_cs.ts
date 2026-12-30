@@ -75,6 +75,30 @@
   <message><source>The sign-in screen couldn't be changed. It stays as it was.</source><translation>Přihlašovací obrazovku se nepovedlo změnit. Zůstala, jaká byla.</translation></message>
 </context>
 <context><name>DesignPage</name>
+    <message>
+        <source>Tile</source>
+        <translation>Dlaždice</translation>
+    </message>
+    <message>
+        <source>Center</source>
+        <translation>Na střed</translation>
+    </message>
+    <message>
+        <source>Fit whole picture</source>
+        <translation>Přizpůsobit celý obrázek</translation>
+    </message>
+    <message>
+        <source>Fill screen</source>
+        <translation>Vyplnit obrazovku</translation>
+    </message>
+    <message>
+        <source>How your picture fits on the screen.</source>
+        <translation>Jak se váš obrázek přizpůsobí obrazovce.</translation>
+    </message>
+    <message>
+        <source>Wallpaper placement</source>
+        <translation>Umístění tapety</translation>
+    </message>
   <message><source>Another screen greets you after turning on: %1.</source><translation>Po zapnutí vítá jiná obrazovka: %1.</translation></message>
   <message><source>It can't be told which screen greets you after turning on.</source><translation>Nejde zjistit, která obrazovka po zapnutí vítá.</translation></message>
   <message><source>Ours isn't installed in this system.</source><translation>Naše v tomhle systému není.</translation></message>
@@ -164,6 +188,114 @@
   <message><source>Pictures</source><translation>Obrázky</translation></message>
 </context>
 <context><name>WindowsPage</name>
+    <message>
+        <source>More options</source>
+        <translation>Další možnosti</translation>
+    </message>
+    <message>
+        <source>Default</source>
+        <translation>Výchozí</translation>
+    </message>
+    <message>
+        <source>Restore defaults</source>
+        <translation>Obnovit výchozí</translation>
+    </message>
+    <message>
+        <source>Only current display</source>
+        <translation>Jen aktuální obrazovku</translation>
+    </message>
+    <message>
+        <source>Only current desktop</source>
+        <translation>Jen aktuální plochu</translation>
+    </message>
+    <message>
+        <source>All windows</source>
+        <translation>Všechna okna</translation>
+    </message>
+    <message>
+        <source>Which windows appear when you switch with Alt + Tab.</source>
+        <translation>Která okna se ukážou při přepínání klávesami Alt + Tab.</translation>
+    </message>
+    <message>
+        <source>Alt + Tab shows</source>
+        <translation>Alt + Tab ukazuje</translation>
+    </message>
+    <message>
+        <source>Switching windows</source>
+        <translation>Přepínání oken</translation>
+    </message>
+    <message>
+        <source>Hold Super and drag anywhere inside a window to move it.</source>
+        <translation>Podržením klávesy Super a tažením kdekoli v okně ho přesunete.</translation>
+    </message>
+    <message>
+        <source>Move window with Super + drag</source>
+        <translation>Přesouvat okno pomocí Super + tažení</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Zavřít</translation>
+    </message>
+    <message>
+        <source>Send to back</source>
+        <translation>Poslat dozadu</translation>
+    </message>
+    <message>
+        <source>Middle-click on title bar</source>
+        <translation>Prostřední klik na lištu okna</translation>
+    </message>
+    <message>
+        <source>Do nothing</source>
+        <translation>Nedělat nic</translation>
+    </message>
+    <message>
+        <source>Minimize</source>
+        <translation>Skrýt do panelu</translation>
+    </message>
+    <message>
+        <source>Maximize</source>
+        <translation>Zvětšit na obrazovku</translation>
+    </message>
+    <message>
+        <source>Double-click on title bar</source>
+        <translation>Dvojklik na lištu okna</translation>
+    </message>
+    <message>
+        <source>Brings the window under the pointer to the front after a moment.</source>
+        <translation>Po chvilce přenese okno pod myší do popředí.</translation>
+    </message>
+    <message>
+        <source>Raise window on hover</source>
+        <translation>Zvednout okno najetím</translation>
+    </message>
+    <message>
+        <source>Focus follows mouse</source>
+        <translation>Podle ukazatele myši</translation>
+    </message>
+    <message>
+        <source>Click to focus</source>
+        <translation>Kliknutím</translation>
+    </message>
+    <message>
+        <source>How a window becomes active.</source>
+        <translation>Jak se okno stane aktivním.</translation>
+    </message>
+    <message>
+        <source>Window focus</source>
+        <translation>Zaměření okna</translation>
+    </message>
+    <message>
+        <source>Focus and clicks</source>
+        <translation>Zaměření a klikání</translation>
+    </message>
+    <message>
+        <source>Changed: %1</source>
+        <translation>Změněno: %1</translation>
+    </message>
+    <message>
+        <source>Focus, title bar clicks and Alt + Tab</source>
+        <translation>Zaměření, klikání na záhlaví a Alt + Tab</translation>
+    </message>
   <message><source>Arranging windows</source><translation>Rozmístění oken</translation></message>
   <message><source>Snap to edges</source><translation>Přichytávat k okrajům</translation></message>
   <message><source>Drag a window to an edge or corner to fill that part of the screen.</source><translation>Okno přetažené ke kraji nebo do rohu vyplní tu část obrazovky.</translation></message>
@@ -183,6 +315,42 @@
   <message><source>Shorter animations, nothing slides.</source><translation>Animace budou kratší a nic nepřejíždí.</translation></message>
 </context>
 <context><name>ScreenPage</name>
+    <message>
+        <source>%1 K</source>
+        <translation>%1 K</translation>
+    </message>
+    <message>
+        <source>Lower values make the screen warmer.</source>
+        <translation>Nižší hodnota udělá obraz teplejší.</translation>
+    </message>
+    <message>
+        <source>Night light warmth</source>
+        <translation>Teplota nočního světla</translation>
+    </message>
+    <message>
+        <source>Shows the same picture as %1.</source>
+        <translation>Ukazuje stejný obraz jako %1.</translation>
+    </message>
+    <message>
+        <source>Mirror main display</source>
+        <translation>Zrcadlit hlavní obrazovku</translation>
+    </message>
+    <message>
+        <source>Portrait (270°)</source>
+        <translation>Na výšku (270°)</translation>
+    </message>
+    <message>
+        <source>Landscape (flipped)</source>
+        <translation>Na šířku (vzhůru nohama)</translation>
+    </message>
+    <message>
+        <source>Portrait (90°)</source>
+        <translation>Na výšku (90°)</translation>
+    </message>
+    <message>
+        <source>Rotate the picture for a vertical monitor or projector.</source>
+        <translation>Otočí obraz pro svislý monitor nebo projektor.</translation>
+    </message>
   <message><source>Picture</source><translation>Obraz</translation></message>
   <message><source>Use this display</source><translation>Používat tuhle obrazovku</translation></message>
   <message><source>Resolution</source><translation>Rozlišení</translation></message>
@@ -254,6 +422,14 @@
   <message><source>Shows five apps you open most, above the alphabetical list.</source><translation>Nad abecedním seznamem ukáže pět aplikací, které otevíráte nejvíc.</translation></message>
 </context>
 <context><name>SoundPage</name>
+    <message>
+        <source>Speak into the microphone to test it.</source>
+        <translation>Promluvte do mikrofonu, abyste ho vyzkoušeli.</translation>
+    </message>
+    <message>
+        <source>Input level meter</source>
+        <translation>Ukazatel úrovně mikrofonu</translation>
+    </message>
   <message><source>Volume</source><translation>Hlasitost</translation></message>
   <message><source>No sound device was found.</source><translation>Nenašlo se žádné zvukové zařízení.</translation></message>
   <message><source>Muted</source><translation>Ztlumeno</translation></message>
@@ -373,6 +549,26 @@
     </message>
 </context>
 <context><name>Wifi</name>
+    <message>
+        <source>Server domain (optional, e.g. radius.school.cz)</source>
+        <translation>Doména serveru (nepovinné, např. radius.skola.cz)</translation>
+    </message>
+    <message>
+        <source>Anonymous identity (optional)</source>
+        <translation>Anonymní identita (nepovinné)</translation>
+    </message>
+    <message>
+        <source>Password</source>
+        <translation>Heslo</translation>
+    </message>
+    <message>
+        <source>Username or school e-mail</source>
+        <translation>Uživatelské jméno nebo školní e-mail</translation>
+    </message>
+    <message>
+        <source>Sign in with your company or school account (802.1X / eduroam).</source>
+        <translation>Přihlaste se firemním nebo školním účtem (802.1X / eduroam).</translation>
+    </message>
         <message>
             <source>No other networks nearby.</source>
             <translation>V okolí žádná další síť není.</translation>
@@ -428,6 +624,42 @@
     </message>
 </context>
 <context><name>InternetPage</name>
+    <message>
+        <source>Password, at least 8 characters</source>
+        <translation>Heslo, alespoň 8 znaků</translation>
+    </message>
+    <message>
+        <source>Hotspot name</source>
+        <translation>Název hotspotu</translation>
+    </message>
+    <message>
+        <source>Start hotspot</source>
+        <translation>Spustit hotspot</translation>
+    </message>
+    <message>
+        <source>Other devices can connect to this computer using the name and password below.</source>
+        <translation>Ostatní zařízení se připojí k tomuto počítači pomocí jména a hesla níže.</translation>
+    </message>
+    <message>
+        <source>Stop</source>
+        <translation>Zastavit</translation>
+    </message>
+    <message>
+        <source>Start…</source>
+        <translation>Spustit…</translation>
+    </message>
+    <message>
+        <source>Share this computer's internet over Wi-Fi.</source>
+        <translation>Nasdílí internet z tohoto počítače přes Wi-Fi.</translation>
+    </message>
+    <message>
+        <source>Sharing internet as %1</source>
+        <translation>Sdílí internet jako %1</translation>
+    </message>
+    <message>
+        <source>Wi-Fi hotspot</source>
+        <translation>Wi-Fi hotspot</translation>
+    </message>
         <message>
             <source>Advanced</source>
             <translation>Pokročilé</translation>
@@ -631,6 +863,70 @@
     </message>
 </context>
 <context><name>LanguagePage</name>
+    <message>
+        <source>Paper size</source>
+        <translation>Formát papíru</translation>
+    </message>
+    <message>
+        <source>Units of measurement</source>
+        <translation>Jednotky měření</translation>
+    </message>
+    <message>
+        <source>Currency format</source>
+        <translation>Formát měny</translation>
+    </message>
+    <message>
+        <source>Numbers format</source>
+        <translation>Formát čísel</translation>
+    </message>
+    <message>
+        <source>Time format</source>
+        <translation>Formát času</translation>
+    </message>
+    <message>
+        <source>Separate formats</source>
+        <translation>Oddělené formáty</translation>
+    </message>
+    <message>
+        <source>Held keys, Caps Lock, special characters and separate formats</source>
+        <translation>Podržené klávesy, Caps Lock, zvláštní znaky a oddělené formáty</translation>
+    </message>
+    <message>
+        <source>Sunday</source>
+        <translation>Neděle</translation>
+    </message>
+    <message>
+        <source>Monday</source>
+        <translation>Pondělí</translation>
+    </message>
+    <message>
+        <source>Automatic (by region)</source>
+        <translation>Automaticky (podle oblasti)</translation>
+    </message>
+    <message>
+        <source>Applies to the calendar in the side panel and the Calendar app.</source>
+        <translation>Platí pro kalendář v bočním panelu i v aplikaci Kalendář.</translation>
+    </message>
+    <message>
+        <source>First day of week</source>
+        <translation>První den týdne</translation>
+    </message>
+    <message>
+        <source>12-hour (2:30 PM)</source>
+        <translation>12 hodin (2:30 PM)</translation>
+    </message>
+    <message>
+        <source>24-hour (14:30)</source>
+        <translation>24 hodin (14:30)</translation>
+    </message>
+    <message>
+        <source>Applies to the panel, side panel and desktop clock.</source>
+        <translation>Platí pro hodiny v panelu, bočním panelu i na ploše.</translation>
+    </message>
+    <message>
+        <source>Clock format</source>
+        <translation>Formát hodin</translation>
+    </message>
   <message><source>Language of the system</source><translation>Jazyk systému</translation></message>
   <message><source>Dates, numbers and currency</source><translation>Datum, čísla a měna</translation></message>
   <message><source>Add a layout</source><translation>Přidat rozložení</translation></message>
@@ -952,6 +1248,254 @@
   <message><source>The change didn't work. Try it again.</source><translation>Změna se nepovedla. Zkuste to znovu.</translation></message>
 </context>
 <context><name>TextLookup</name>
+    <message>
+        <source>night color temperature warmer colder</source>
+        <translation>noční barvy teplota teplejší studenější</translation>
+    </message>
+    <message>
+        <source>lc_paper a4 letter</source>
+        <translation>formát papíru a4 tisk lc_paper</translation>
+    </message>
+    <message>
+        <source>lc_measurement metric imperial</source>
+        <translation>jednotky metrické palce lc_measurement</translation>
+    </message>
+    <message>
+        <source>lc_monetary money currency</source>
+        <translation>formát měny peníze lc_monetary</translation>
+    </message>
+    <message>
+        <source>lc_numeric decimal separator</source>
+        <translation>formát čísel desetinná čárka lc_numeric</translation>
+    </message>
+    <message>
+        <source>lc_time date time format</source>
+        <translation>formát času data lc_time</translation>
+    </message>
+    <message>
+        <source>monday sunday calendar week</source>
+        <translation>pondělí neděle první den týdne kalendář</translation>
+    </message>
+    <message>
+        <source>12 24 hour am pm clock</source>
+        <translation>12 24 hodin hodiny čas</translation>
+    </message>
+    <message>
+        <source>task switcher desktop screen alt tab</source>
+        <translation>přepínač oken plocha obrazovka alt tab</translation>
+    </message>
+    <message>
+        <source>meta drag move window</source>
+        <translation>super tažení přesun okna</translation>
+    </message>
+    <message>
+        <source>titlebar lower close</source>
+        <translation>lišta okna prostřední klik zavřít dozadu</translation>
+    </message>
+    <message>
+        <source>titlebar maximize minimize</source>
+        <translation>lišta okna dvojklik zvětšit skrýt</translation>
+    </message>
+    <message>
+        <source>auto raise hover front</source>
+        <translation>zvednutí okna najetím popředí</translation>
+    </message>
+    <message>
+        <source>focus follows mouse click to focus active window</source>
+        <translation>zaměření okna myší aktivní okno</translation>
+    </message>
+    <message>
+        <source>left right balance audio hearing</source>
+        <translation>vyvážení levý pravý zvuk sluch</translation>
+    </message>
+    <message>
+        <source>mono sound hearing one ear</source>
+        <translation>mono zvuk sluch jedno ucho</translation>
+    </message>
+    <message>
+        <source>battery threshold health 80 limit</source>
+        <translation>limit nabíjení baterie ochrana 80</translation>
+    </message>
+    <message>
+        <source>lid external monitor dock clamshell</source>
+        <translation>víko externí monitor dokovací stanice</translation>
+    </message>
+    <message>
+        <source>hotspot tethering share internet access point</source>
+        <translation>hotspot sdílení internetu přístupový bod</translation>
+    </message>
+    <message>
+        <source>duplicate clone projector mirror</source>
+        <translation>zrcadlit duplikovat projektor stejný obraz</translation>
+    </message>
+    <message>
+        <source>rotate portrait landscape vertical monitor</source>
+        <translation>otočení na výšku na šířku svislý monitor</translation>
+    </message>
+    <message>
+        <source>session restore startup</source>
+        <translation>obnovení relace spuštění okna</translation>
+    </message>
+    <message>
+        <source>default apps browser mail music video pictures pdf</source>
+        <translation>výchozí aplikace prohlížeč pošta hudba video obrázky pdf</translation>
+    </message>
+    <message>
+        <source>manual date time clock</source>
+        <translation>ruční datum čas hodiny</translation>
+    </message>
+    <message>
+        <source>timezone city clock</source>
+        <translation>časové pásmo město hodiny</translation>
+    </message>
+    <message>
+        <source>per window keyboard layout switch mode</source>
+        <translation>rozložení pro každé okno klávesnice</translation>
+    </message>
+    <message>
+        <source>key repeat rate</source>
+        <translation>rychlost opakování kláves</translation>
+    </message>
+    <message>
+        <source>key repeat delay</source>
+        <translation>prodleva opakování kláves</translation>
+    </message>
+    <message>
+        <source>login keyboard layout</source>
+        <translation>přihlášení rozložení klávesnice</translation>
+    </message>
+    <message>
+        <source>keyboard layout toggle</source>
+        <translation>přepínání rozložení klávesnice</translation>
+    </message>
+    <message>
+        <source>format region locale</source>
+        <translation>formát oblast region</translation>
+    </message>
+    <message>
+        <source>bounce keys filter keys</source>
+        <translation>filtr kláves opakované stisky</translation>
+    </message>
+    <message>
+        <source>mouse keys numpad</source>
+        <translation>klávesy myši numerická klávesnice</translation>
+    </message>
+    <message>
+        <source>orca narrator voice blind</source>
+        <translation>orca předčítání čtečka obrazovky hlas</translation>
+    </message>
+    <message>
+        <source>quiet silence popups focus assist</source>
+        <translation>ticho klid oznámení soustředění</translation>
+    </message>
+    <message>
+        <source>battery saving fast quiet fan power mode</source>
+        <translation>úspora baterie výkon tichý větrák režim napájení</translation>
+    </message>
+    <message>
+        <source>lid laptop notebook sleep</source>
+        <translation>víko notebook uspání</translation>
+    </message>
+    <message>
+        <source>shutdown button</source>
+        <translation>vypnutí tlačítko</translation>
+    </message>
+    <message>
+        <source>screen black timeout</source>
+        <translation>zhasnutí obrazovky čas</translation>
+    </message>
+    <message>
+        <source>primary selection middle button paste</source>
+        <translation>vkládání prostředním tlačítkem výběr schránka</translation>
+    </message>
+    <message>
+        <source>touchpad trackpad</source>
+        <translation>touchpad trackpad klepnutí</translation>
+    </message>
+    <message>
+        <source>scrolling natural</source>
+        <translation>posouvání přirozené kolečko</translation>
+    </message>
+    <message>
+        <source>disable touchpad external mouse</source>
+        <translation>vypnout touchpad vnější myš</translation>
+    </message>
+    <message>
+        <source>natural scrolling touchpad</source>
+        <translation>přirozené posouvání touchpad</translation>
+    </message>
+    <message>
+        <source>enable disable trackpad</source>
+        <translation>zapnout vypnout touchpad trackpad</translation>
+    </message>
+    <message>
+        <source>recent files history activity</source>
+        <translation>nedávné soubory historie aktivita</translation>
+    </message>
+    <message>
+        <source>microphone test voice level</source>
+        <translation>zkouška mikrofonu hlas úroveň</translation>
+    </message>
+    <message>
+        <source>headphones speakers playback device</source>
+        <translation>sluchátka reproduktory výstupní zařízení</translation>
+    </message>
+    <message>
+        <source>loudness audio</source>
+        <translation>hlasitost zvuk</translation>
+    </message>
+    <message>
+        <source>blue light evening night color</source>
+        <translation>modré světlo večer noční barva</translation>
+    </message>
+    <message>
+        <source>arrange displays monitor position</source>
+        <translation>uspořádání obrazovek poloha monitoru</translation>
+    </message>
+    <message>
+        <source>second monitor two displays primary</source>
+        <translation>druhý monitor dvě obrazovky hlavní primární</translation>
+    </message>
+    <message>
+        <source>scale zoom resolution monitor font dpi</source>
+        <translation>měřítko zvětšení rozlišení monitor písmo dpi</translation>
+    </message>
+    <message>
+        <source>frequent start menu</source>
+        <translation>nejčastější nabídka start</translation>
+    </message>
+    <message>
+        <source>autohide taskbar panel</source>
+        <translation>skrývání panel lišta</translation>
+    </message>
+    <message>
+        <source>snap layouts bar</source>
+        <translation>rozvržení lišta přetahování</translation>
+    </message>
+    <message>
+        <source>aero snap tile windows</source>
+        <translation>přichytávání okraj dlaždice okna</translation>
+    </message>
+    <message>
+        <source>animations effects</source>
+        <translation>animace efekty pohyb</translation>
+    </message>
+    <message>
+        <source>icon theme symbols</source>
+        <translation>ikony motiv symboly</translation>
+    </message>
+    <message>
+        <source>typeface text family</source>
+        <translation>písmo font text</translation>
+    </message>
+    <message>
+        <source>frosted glass background</source>
+        <translation>rozmazání sklo pozadí</translation>
+    </message>
+    <message>
+        <source>acrylic glass opacity</source>
+        <translation>akryl sklo průhlednost</translation>
+    </message>
   <message><source>code security chip TPM unlock</source><translation>kód bezpečnostní čip TPM odemknutí</translation></message>
 <message><source>ZimaOS server NAS network drive online</source><translation>ZimaOS server NAS síťový disk účet online</translation></message>
   <message><source>permissions access internet files folders camera microphone block</source><translation>práva oprávnění přístupy povolení zakázat internet soubory složky kamera mikrofon</translation></message>
@@ -1124,6 +1668,10 @@
   <message><source>The language of the sign-in screen couldn't be changed.</source><translation>Jazyk přihlašovací obrazovky se nepodařilo změnit.</translation></message>
 </context>
 <context><name>Internet</name>
+    <message>
+        <source>Hotspot couldn't be started.</source>
+        <translation>Hotspot se nepodařilo spustit.</translation>
+    </message>
   <message><source>Wi-Fi couldn't be switched.</source><translation>Wi-Fi se nepodařilo přepnout.</translation></message>
   <message><source>The cable couldn't be connected.</source><translation>Připojení kabelem se nepodařilo.</translation></message>
   <message><source>The password is probably wrong.</source><translation>Heslo je nejspíš špatně.</translation></message>
@@ -1347,6 +1895,14 @@
         </message>
 </context>
 <context><name>MousePage</name>
+    <message>
+        <source>Pastes the last selected text when you click the middle button.</source>
+        <translation>Po kliknutí prostředním tlačítkem vloží naposledy označený text.</translation>
+    </message>
+    <message>
+        <source>Paste with middle click</source>
+        <translation>Vkládat prostředním tlačítkem</translation>
+    </message>
   <message><source>Pointer speed</source><translation>Rychlost ukazatele</translation></message>
   <message><source>%1 %</source><translation>%1 %</translation></message>
   <message><source>No mouse or touchpad is connected.</source><translation>Není připojená žádná myš ani touchpad.</translation></message>
@@ -1448,6 +2004,38 @@
   <message><source>The change didn't work. Try unplugging the device and plugging it in again.</source><translation>Změna se nepovedla. Zkuste zařízení odpojit a znovu připojit.</translation></message>
 </context>
 <context><name>AccessibilityPage</name>
+    <message>
+        <source>Right %1 %</source>
+        <translation>Vpravo %1 %</translation>
+    </message>
+    <message>
+        <source>Left %1 %</source>
+        <translation>Vlevo %1 %</translation>
+    </message>
+    <message>
+        <source>Center</source>
+        <translation>Uprostřed</translation>
+    </message>
+    <message>
+        <source>Shifts sound toward the left or right speaker.</source>
+        <translation>Posune zvuk doleva nebo doprava.</translation>
+    </message>
+    <message>
+        <source>Sound balance</source>
+        <translation>Vyvážení zvuku</translation>
+    </message>
+    <message>
+        <source>Combines left and right sound into both ears.</source>
+        <translation>Spojí levý a pravý kanál do obou uší stejně.</translation>
+    </message>
+    <message>
+        <source>Mono audio</source>
+        <translation>Mono zvuk</translation>
+    </message>
+    <message>
+        <source>Hearing</source>
+        <translation>Sluch</translation>
+    </message>
   <message><source>Seeing</source><translation>Vidění</translation></message>
   <message><source>Bigger text and buttons</source><translation>Větší písmo a tlačítka</translation></message>
   <message><source>Magnifier</source><translation>Lupa</translation></message>
@@ -1610,6 +2198,34 @@
   <message><source>The change wasn't saved. Try it again.</source><translation>Změna se neuložila. Zkuste to znovu.</translation></message>
 </context>
 <context><name>PowerPage</name>
+    <message>
+        <source>Closing the lid does nothing while another screen is plugged in.</source>
+        <translation>Zavření víka nic neudělá, dokud je připojený jiný monitor.</translation>
+    </message>
+    <message>
+        <source>Keep awake with an external monitor</source>
+        <translation>Neuspávat s připojeným monitorem</translation>
+    </message>
+    <message>
+        <source>60 % (always plugged in)</source>
+        <translation>60 % (stále v zásuvce)</translation>
+    </message>
+    <message>
+        <source>80 % (recommended)</source>
+        <translation>80 % (doporučeno)</translation>
+    </message>
+    <message>
+        <source>100 % (full)</source>
+        <translation>100 % (naplno)</translation>
+    </message>
+    <message>
+        <source>Stops charging early to help the battery last longer.</source>
+        <translation>Zastaví nabíjení dřív, aby baterie déle vydržela.</translation>
+    </message>
+    <message>
+        <source>Battery charge limit</source>
+        <translation>Limit nabíjení baterie</translation>
+    </message>
   <message><source>After %1</source><translation>Po %1</translation></message>
   <message><source>Never</source><translation>Nikdy</translation></message>
   <message><source>%1 %</source><translation>%1 %</translation></message>
@@ -2076,5 +2692,12 @@ Hesla a programy přenést nejdou. Pokud máte v prohlížeči ve Windows zapnut
 <message><source>The drives will be disconnected and the password forgotten. Nothing is deleted on the server.</source><translation>Disky se odpojí a heslo se zapomene. Na serveru se nic nesmaže.</translation></message>
 <message><source>Remove</source><translation>Odebrat</translation></message>
 <message><source>By ID %1, through the server&apos;s private network (ZeroTier). This computer stays in it until you remove the account.</source><translation>Podle ID %1, přes soukromou síť serveru (ZeroTier). Počítač v ní zůstává, dokud účet neodeberete.</translation></message>
+</context>
+<context>
+    <name>WindowBehavior</name>
+    <message>
+        <source>The change couldn't be saved. The disk may be full.</source>
+        <translation>Změnu se nepodařilo uložit. Možná je plný disk.</translation>
+    </message>
 </context>
 </TS>

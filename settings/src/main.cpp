@@ -31,6 +31,7 @@
 #include "devices/printers.h"
 #include "devices/cleanup.h"
 #include "devices/accessibility.h"
+#include "devices/window-behavior.h"
 #include "apps/notifiers.h"
 #include "apps/updates.h"
 #include "apps/system.h"
@@ -116,6 +117,7 @@ int main(int argc, char **argv)
     expose<Mice>("Mice");
     expose<Power>("Power");
     expose<Accessibility>("Accessibility");
+    expose<WindowBehavior>("WindowBehavior");
     expose<Printers>("Printers");
     expose<Cleanup>("Cleanup");
     expose<Notifiers>("Notifiers");

@@ -16,7 +16,8 @@ Column {
     function hiddenNetwork() { hiddenOne.open_up() }
     function isEncrypted(s) { return s.protection !== "none" && s.protection !== "owe" }
     function click(s) {
-        if (s.protection === "company" && !s.profile || s.protection === "former") unavailable.reveal(s)
+        if (s.protection === "company" && !s.profile) enterpriseForm.reveal(s.label)
+        else if (s.protection === "former") unavailable.reveal(s)
         else if (s.profile || !isEncrypted(s)) Internet.attach(s.label)
         else prompt(s.label, false)
     }
@@ -82,8 +83,25 @@ Column {
         }
     }
     Form {
+        id: enterpriseForm
+        property string ssid
+        property string eap: "peap"
+        function reveal(label) { ssid = label; eap = "peap"; entIdentity.text = ""; entPassword.text = ""; entPassword.revealed = false; entAnon.text = ""; entDomain.text = ""; headline = label; open_up(); entIdentity.takeFocus() }
+        text: qsTr("Sign in with your company or school account (802.1X / eduroam).")
+        confirmButton: qsTr("Connect"); canConfirm: entIdentity.text.trim() !== "" && entPassword.text !== ""
+        onConfirmed: { Internet.connectEnterprise(ssid, eap, entIdentity.text.trim(), entPassword.text, entAnon.text, entDomain.text); entPassword.text = "" }
+        Column {
+            x: Tokens.space5; width: parent.width - 2 * x; spacing: Tokens.space2
+            Switching { options: [["peap", "PEAP"], ["ttls", "TTLS"]]; value: enterpriseForm.eap; onChosenCount: h => enterpriseForm.eap = h }
+            Field { id: entIdentity; width: parent.width; hint: qsTr("Username or school e-mail"); onConfirmed: entPassword.takeFocus(); onCancelled: enterpriseForm.closeUp() }
+            PasswordField { id: entPassword; width: parent.width; hint: qsTr("Password"); onConfirmed: if (enterpriseForm.canConfirm) enterpriseForm.confirm(); onCancelled: enterpriseForm.closeUp() }
+            Field { id: entAnon; width: parent.width; hint: qsTr("Anonymous identity (optional)"); onConfirmed: entDomain.takeFocus(); onCancelled: enterpriseForm.closeUp() }
+            Field { id: entDomain; width: parent.width; hint: qsTr("Server domain (optional, e.g. radius.school.cz)"); onConfirmed: if (enterpriseForm.canConfirm) enterpriseForm.confirm(); onCancelled: enterpriseForm.closeUp() }
+        }
+    }
+    Form {
         id: unavailable
-        function reveal(s) { headline = s.label; text = s.protection === "company" ? !Connection.hasAdvanced ? qsTr("This network asks for a company or school account. It can't be set up here yet.") : qsTr("This network asks for a company or school account. It can't be set up here yet, Advanced system settings can do it.") : qsTr("This network uses outdated protection (WEP) that anyone can break in a few minutes. Ask its owner to switch the router to WPA2 or WPA3."); open_up() }
+        function reveal(s) { headline = s.label; text = qsTr("This network uses outdated protection (WEP) that anyone can break in a few minutes. Ask its owner to switch the router to WPA2 or WPA3."); open_up() }
         cancelButton: qsTr("Close")
     }
 }
