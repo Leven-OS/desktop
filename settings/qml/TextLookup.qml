@@ -151,8 +151,6 @@ QtObject {
         { page: "language", label: qsTranslate("LanguagePage", "Paper size"), words: qsTr("lc_paper a4 letter") },
         { page: "language", label: qsTranslate("LanguagePage", "Add a layout"), words: "qwerty qwertz" },
         { page: "language", label: qsTranslate("LanguagePage", "Shortcut for switching"), words: qsTr("keyboard layout toggle") },
-        { page: "language", label: qsTranslate("LanguagePage", "Keyboard shortcuts"), words: qsTr("hotkeys keybindings shortcuts list") },
-        { page: "language", label: qsTranslate("LanguagePage", "Edit keyboard shortcuts"), words: qsTr("custom shortcut launch command hotkey") },
         { page: "language", label: qsTranslate("LanguagePage", "Keyboard of the sign-in screen"), words: qsTr("login keyboard layout") },
         { page: "language", label: qsTranslate("LanguagePage", "Repeat a held key"), words: qsTr("key repeat delay speed") },
         { page: "language", label: qsTranslate("LanguagePage", "Wait before repeating"), words: qsTr("key repeat delay") },
