@@ -6,6 +6,7 @@
 #include <KSharedConfig>
 #include <QDir>
 #include <QFile>
+#include <QDBusPendingCall>
 #include <QStandardPaths>
 
 using namespace Qt::StringLiterals;
@@ -18,6 +19,7 @@ static const Switcher Toggles[] = {
     {u"bounceKeys"_s, u"Keyboard"_s, u"BounceKeys"_s},
     {u"mouseKeys"_s, u"Mouse"_s, u"MouseKeys"_s},
     {u"imageReader"_s, u"ScreenReader"_s, u"Enabled"_s},
+    {u"visualBell"_s, u"Bell"_s, u"VisibleBell"_s},
 };
 static const QString FilterMode = u"colorblindnesscorrection"_s, Find = u"shakecursor"_s;
 
@@ -40,6 +42,7 @@ Accessibility::Accessibility(QObject *parent) : QObject(parent), m_hasScreenRead
     const auto audio = file(u"kaccessrc"_s)->group(u"Audio"_s);
     m_options[u"monoAudio"_s] = audio.readEntry("MonoAudio", false);
     m_options[u"audioBalance"_s] = audio.readEntry("Balance", 0);
+    m_options[u"virtualKeyboard"_s] = !kwin->group(u"Wayland"_s).readEntry("InputMethod", QString()).isEmpty();
 }
 
 static void applyMonoConfig(bool on)
@@ -80,6 +83,14 @@ void Accessibility::apply(const QString &key, const QVariant &value)
             s->group(u"Audio"_s).writeEntry("Balance", qBound(-100, value.toInt(), 100), KConfig::Notify);
         }
         s->sync();
+        return;
+    }
+    if (key == u"virtualKeyboard"_s) {
+        auto s = file(u"kwinrc"_s);
+        const QString desk = QStandardPaths::locate(QStandardPaths::GenericDataLocation, u"applications/com.github.maliit.keyboard.desktop"_s);
+        s->group(u"Wayland"_s).writeEntry("InputMethod", value.toBool() ? (desk.isEmpty() ? u"/usr/share/applications/com.github.maliit.keyboard.desktop"_s : desk) : QString());
+        s->sync();
+        QDBusConnection::sessionBus().asyncCall(QDBusMessage::createMethodCall(u"org.kde.KWin"_s, u"/KWin"_s, u"org.kde.KWin"_s, u"reconfigure"_s));
         return;
     }
     if (key == u"indicator"_s) {

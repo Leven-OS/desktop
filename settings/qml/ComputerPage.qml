@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 import QtQuick
 import Design
+import Design.Core
 import SettingsApp.Core
 
 SettingsPage {
@@ -13,9 +14,39 @@ SettingsPage {
     Loader { width: parent.width; active: page.cast === "spot"; visible: active; sourceComponent: DiskSpace { width: page.contentBreadth } }
     Column {
         visible: page.cast === "more"; width: parent.width
+        Notice { text: SystemExtras.error; onClosed: SystemExtras.closeError() }
+        Group {
+            first: true; label: qsTr("Devices and startup")
+            SelectionRow {
+                width: page.contentBreadth
+                label: qsTr("When a drive is plugged in"); description: qsTr("What happens when you plug in a USB stick or memory card.")
+                picked: Settings.driveAction
+                entries: [{ id: "ask", label: qsTr("Ask what to do") }, { id: "open", label: qsTr("Open in Files") }, { id: "nothing", label: qsTr("Do nothing") }]
+                onChosenCount: id => Settings.apply("driveAction", id)
+            }
+            CardRow {
+                visible: SystemExtras.canRebootFirmware
+                label: qsTr("Restart into firmware setup (UEFI)"); description: qsTr("Restarts the computer directly into the BIOS / UEFI menu.")
+                TextButton { text: qsTr("Restart…"); onTapped: firmwareConfirmation.open_up() }
+            }
+        }
+        Group {
+            visible: SystemExtras.thunderbolt.length > 0
+            label: qsTr("Thunderbolt devices")
+            Repeater {
+                model: SystemExtras.thunderbolt.length
+                delegate: CardRow {
+                    id: tbRow
+                    required property int index
+                    readonly property var details: SystemExtras.thunderbolt[index] ?? ({})
+                    label: details.name ?? ""
+                    description: details.status === "authorized" ? qsTr("Allowed") : details.status === "connected" ? qsTr("Waiting for your permission") : details.status === "disconnected" ? qsTr("Not connected") : qsTr("Connecting…")
+                    TextButton { visible: tbRow.details.status === "connected"; text: qsTr("Allow"); onTapped: SystemExtras.authorizeThunderbolt(tbRow.details.uid) }
+                }
+            }
+        }
         KdeLinks {
             id: kdeMore
-            first: true
             links: [
                 { id: "kcm_desktoppaths", label: qsTr("User folder locations"), description: qsTr("Change where Documents, Downloads and Pictures are stored.") },
             ]
@@ -66,8 +97,7 @@ SettingsPage {
             CardRow { further: true; character: "info"; label: qsTr("Asking for help?"); description: qsTr("A readable report about the computer and its errors, for whoever helps you."); onTapped: page.cast = "message" }
         }
         Group {
-            visible: kdeMore.shown.length > 0
-            CardRow { further: true; label: qsTr("More options"); description: qsTr("User folder locations"); value: qsTr("Default"); onTapped: page.cast = "more" }
+            CardRow { further: true; label: qsTr("More options"); description: qsTr("Plugged-in drives, firmware setup and folder locations"); value: Settings.driveAction !== "ask" ? qsTr("Changed: %1").arg(1) : qsTr("Default"); onTapped: page.cast = "more" }
         }
     }
 
@@ -82,5 +112,10 @@ SettingsPage {
             Field { id: pole; width: parent.width; hint: qsTr("For example Living room PC"); onConfirmed: name.confirm(); onCancelled: name.closeUp() }
             TextLabel { styleName: "male"; text: Computer.forNetwork(pole.text) ? qsTr("In the network: %1").arg(Computer.forNetwork(pole.text)) : qsTr("The name needs at least one letter without accents or a digit.") }
         }
+    }
+    Form {
+        id: firmwareConfirmation
+        headline: qsTr("Restart into firmware setup?"); text: qsTr("The computer restarts now. Save your work first.")
+        confirmButton: qsTr("Restart"); onConfirmed: SystemExtras.rebootToFirmware()
     }
 }

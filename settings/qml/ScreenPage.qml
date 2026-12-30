@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 import QtQml.Models
 import QtQuick
+import QtQuick.Dialogs
 import Design
 import Design.Core
 import SettingsApp.Core
@@ -76,6 +77,25 @@ SettingsPage {
             entries: [{ id: "0", label: qsTr("Landscape") }, { id: "1", label: qsTr("Portrait") }, { id: "2", label: qsTr("Landscape, upside down") }, { id: "3", label: qsTr("Portrait, upside down") }]
             onChosenCount: id => Screens.setTurn(page.details.id, Number(id))
         }
+        SelectionRow {
+            visible: page.details.isOn && page.details.supportsVrr === true; width: page.contentBreadth
+            label: qsTr("Variable refresh rate"); description: qsTr("Matches the refresh rate to what is on screen, for smoother games.")
+            picked: String(page.details.vrrPolicy ?? 0)
+            entries: [{ id: "0", label: qsTr("Never") }, { id: "2", label: qsTr("Automatic") }, { id: "1", label: qsTr("Always") }]
+            onChosenCount: id => Screens.setVrrPolicy(page.details.id, Number(id))
+        }
+        SwitcherRow {
+            visible: page.details.isOn && page.details.supportsHdr === true; width: page.contentBreadth
+            label: qsTr("HDR"); description: qsTr("Wider brightness and color range on displays that support it.")
+            is_on: !!page.details.hdr; onChange: yes => Screens.setHdr(page.details.id, yes)
+        }
+        CardRow {
+            visible: page.details.isOn && page.details.supportsIcc === true
+            label: qsTr("Color profile"); description: page.details.iccProfile ? page.details.iccProfile.split("/").pop() : qsTr("From a calibration file (.icc).")
+            TextButton { text: qsTr("Choose a file…"); onTapped: profileFile.open() }
+            IconButton { visible: !!page.details.iccProfile; character: "back"; hintLabel: qsTr("Remove the color profile"); onTapped: Screens.setIccProfile(page.details.id, "") }
+        }
+        FileDialog { id: profileFile; title: qsTr("Choose a color profile"); nameFilters: [qsTr("Color profiles") + " (*.icc *.icm)"]; onAccepted: Screens.setIccProfile(page.details.id, selectedFile) }
     }
     Group {
         visible: page.screens.length > 0 && page.details.isOn

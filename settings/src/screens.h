@@ -6,6 +6,7 @@
 #include <QQuickWindow>
 #include <functional>
 #include <QSize>
+#include <QUrl>
 #include <QStringList>
 #include <QVariantList>
 #include <memory>
@@ -56,6 +57,10 @@ public:
     Q_INVOKABLE void keep();
     Q_INVOKABLE void undoButton();
     Q_INVOKABLE void setHighestFrequency(uint id);
+    Q_INVOKABLE void setVrrPolicy(uint id, int policy);
+    Q_INVOKABLE void setHdr(uint id, bool yes);
+    // An empty path returns to the display's own colors
+    Q_INVOKABLE void setIccProfile(uint id, const QUrl &file);
 Q_SIGNALS:
     void changed();
 private:
@@ -66,7 +71,9 @@ private:
         kde_output_device_v2 *devices;
         QString label, connector, uuid, source;
         double scaleFactor = 1;
-        bool isOn = true;
+        bool isOn = true, hdr = false;
+        uint32_t capabilities = 0, vrrPolicy = 0;
+        QString iccProfile;
         QPoint spot;
         int turn_angle = 0;
         kde_output_device_mode_v2 *mode = nullptr;

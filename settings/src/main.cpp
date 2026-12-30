@@ -20,6 +20,9 @@
 #include "compressed-memory.h"
 #include "connection.h"
 #include "account/accounts.h"
+#include "account/fingerprint.h"
+#include "devices/system-extras.h"
+#include "language/shortcuts.h"
 #include "account/online.h"
 #include "devices/bluetooth.h"
 #include "devices/computer.h"
@@ -99,6 +102,9 @@ int main(int argc, char **argv)
     expose<Proxy>("Proxy");
     expose<Protection>("Protection");
     expose<Accounts>("Accounts");
+    expose<Fingerprint>("Fingerprint");
+    expose<SystemExtras>("SystemExtras");
+    expose<Shortcuts>("Shortcuts");
     expose<Hello>("Hello");
     expose<Online>("Online");
     expose<Welcome>("Welcome");

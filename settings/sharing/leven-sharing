@@ -1,0 +1,64 @@
+#!/bin/sh
+# SPDX-FileCopyrightText: 2026 Leven OS contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Run through pkexec. Shares a folder of the calling user with Windows computers, protected by a password.
+set -eu
+export PATH=/usr/sbin:/usr/bin:/sbin:/bin LC_ALL=C.UTF-8
+fail() { echo "$1" >&2; exit 1; }
+
+[ -n "${PKEXEC_UID:-}" ] || fail "Only for use through pkexec."
+user=$(id -nu "$PKEXEC_UID")
+dir=/etc/samba/leven.d
+list=/etc/samba/leven-shares.conf
+
+publish() {
+    mkdir -p "$dir"; chmod 755 "$dir"
+    cat /dev/null "$dir"/*.conf >"$list.new" 2>/dev/null || :
+    chmod 644 "$list.new"; mv "$list.new" "$list"
+    grep -qxF "include = $list" /etc/samba/smb.conf || printf '\ninclude = %s\n' "$list" >>/etc/samba/smb.conf
+}
+
+case "${1:-}" in
+share)
+    path=$(realpath -e -- "$2") || fail "The folder does not exist."
+    [ -d "$path" ] || fail "That is not a folder."
+    [ "$(stat -c %u -- "$path")" = "$PKEXEC_UID" ] || fail "Only your own folders can be shared."
+    case "$path" in *'
+'*|*'%'*) fail "The folder name has characters that cannot be shared." ;; esac
+    case "$3" in rw) readonly=no ;; ro) readonly=yes ;; *) fail "Unknown access." ;; esac
+    name=$(basename -- "$path" | tr -cd '[:alnum:] _.-' | cut -c1-32)
+    [ -n "$name" ] || name=Shared
+    mkdir -p "$dir"
+    file="$dir/$PKEXEC_UID-$(printf %s "$path" | sha256sum | cut -c1-12).conf"
+    # Another folder with the same name gets a number
+    base=$name; n=2
+    while grep -lxF "[$name]" "$dir"/*.conf 2>/dev/null | grep -qvxF "$file"; do name="$base $n"; n=$((n + 1)); done
+    IFS= read -r password || fail "No password given."
+    printf '%s\n%s\n' "$password" "$password" | smbpasswd -s -a "$user" >/dev/null || fail "The password could not be set."
+    printf '[%s]\npath = %s\nvalid users = %s\nread only = %s\nbrowseable = yes\n\n' "$name" "$path" "$user" "$readonly" >"$file"
+    chmod 644 "$file"
+    publish
+    testparm -s >/dev/null 2>&1 || { rm -f "$file"; publish; fail "The folder could not be added."; }
+    systemctl enable --now smbd.service >/dev/null 2>&1 || fail "The sharing service did not start."
+    smbcontrol all reload-config >/dev/null 2>&1 || :
+    # Only networks marked as home
+    if firewall-cmd --state >/dev/null 2>&1; then
+        firewall-cmd --quiet --permanent --zone=home --add-service=samba && firewall-cmd --quiet --reload
+    fi
+    ;;
+unshare)
+    for file in "$dir/$PKEXEC_UID"-*.conf; do
+        [ -e "$file" ] && grep -qxF "[$2]" "$file" && rm -f "$file"
+    done
+    publish
+    if ! ls "$dir"/*.conf >/dev/null 2>&1; then
+        systemctl disable --now smbd.service >/dev/null 2>&1 || :
+        if firewall-cmd --state >/dev/null 2>&1; then
+            firewall-cmd --quiet --permanent --zone=home --remove-service=samba && firewall-cmd --quiet --reload
+        fi
+    else
+        smbcontrol all reload-config >/dev/null 2>&1 || :
+    fi
+    ;;
+*) fail "Usage: leven-sharing share FOLDER ro|rw | unshare NAME" ;;
+esac
