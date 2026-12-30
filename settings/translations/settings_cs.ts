@@ -189,6 +189,14 @@
 </context>
 <context><name>WindowsPage</name>
     <message>
+        <source>More options</source>
+        <translation>Další možnosti</translation>
+    </message>
+    <message>
+        <source>Default</source>
+        <translation>Výchozí</translation>
+    </message>
+    <message>
         <source>Restore defaults</source>
         <translation>Obnovit výchozí</translation>
     </message>
